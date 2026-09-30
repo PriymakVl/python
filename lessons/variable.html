@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python з нуля — інтерактивний урок: Все про Змінні</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#172033;--muted:#667085;--accent:#306998;--accent2:#ffd43b;--line:#e6e8ef;--code:#151823;--warn:#fff7df}
+*{box-sizing:border-box} body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+header{background:linear-gradient(135deg,#306998,#ffd43b);color:#fff;padding:46px 20px}
+header h1, header .lead {text-shadow: 0 1px 3px rgba(0,0,0,0.3);}
+.wrap{max-width:1100px;margin:auto}.hero{display:grid;grid-template-columns:1.4fr .6fr;gap:28px;align-items:center}
+h1{font-size:clamp(32px,5vw,58px);line-height:1.03;margin:0 0 12px}.lead{font-size:19px;opacity:.95}
+.badge{display:inline-block;background:#ffffff22;border:1px solid #ffffff44;padding:7px 12px;border-radius:999px;margin:4px}
+nav{position:sticky;top:0;background:#ffffffee;backdrop-filter:blur(8px);z-index:3;border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:8px;overflow:auto;padding:10px 16px} nav a{white-space:nowrap;text-decoration:none;color:var(--ink);padding:8px 12px;border-radius:10px}nav a:hover{background:#eaf2f8}
+main{padding:28px 16px 60px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;margin:18px 0;box-shadow:0 7px 24px #1720330b}
+h2{margin-top:0;font-size:28px}h3{margin-bottom:8px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.note{background:#eaf2f8;border-left:5px solid var(--accent);padding:14px 16px;border-radius:10px}.teacher{background:var(--warn);border-left:5px solid #f4b400;padding:14px 16px;border-radius:10px}
+pre{background:var(--code);color:#f8f8f2;padding:17px;border-radius:13px;overflow:auto;font-size:15px;line-height:1.5}code{font-family:Consolas,monospace}
+table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid var(--line);padding:11px;text-align:left}th{background:#f8f8fc}
+.task{border:1px dashed #30699888;border-radius:14px;padding:16px;margin:12px 0}.task strong{color:#306998}
+textarea,input[type=text]{width:100%;border:1px solid #ccd0dc;border-radius:10px;padding:12px;font:inherit;margin:7px 0}
+button{border:0;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer;background:var(--accent);color:white}button.alt{background:var(--accent2);color:#172033}button.ghost{background:#eef0f5;color:#273043}
+.answer{display:none;margin-top:10px}.ok{color:#087f5b;font-weight:700}.bad{color:#c92a2a;font-weight:700}
+details{border:1px solid var(--line);padding:12px 14px;border-radius:12px;margin:10px 0}summary{cursor:pointer;font-weight:700}
+.pill{font-size:13px;background:#edf7f5;color:#087f5b;padding:4px 9px;border-radius:999px}
+footer{text-align:center;color:var(--muted);padding:30px}
+@media(max-width:760px){.hero,.grid{grid-template-columns:1fr}.card{padding:18px}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap hero">
+  <div>
+    <h1>Змінні у Python</h1>
+    <p class="lead">Повний інтерактивний урок: динамічна типізація, правильні назви змінних та f-рядки.</p>
+  </div>
+</div>
+</header>
+
+<nav><div class="wrap">
+<a href="#definition">Створення змінної</a><a href="#naming">Правила назв</a><a href="#types">Типи даних</a><a href="#embed">Вставка в рядок</a><a href="#practice">Практика</a><a href="#test">Тест</a>
+</div></nav>
+
+<main class="wrap">
+
+<section class="card" id="definition">
+<h2>1. Створення та ініціалізація змінної</h2>
+<p><b>Змінна</b> — це "ярлик" або ім'я, яке вказує на об'єкт у пам'яті комп'ютера. У Python <b>не потрібно вказувати тип</b> перед змінною (це називається динамічною типізацією). Змінна створюється в момент присвоєння їй значення.</p>
+<pre><code># Створення змінної та надання значення
+age = 15
+
+# Дробові числа та текст
+price = 99.99
+name = "Олексій"
+
+# Множинне присвоєння значення в один рядок
+x, y, z = 1, 2, 3</code></pre>
+<div class="teacher"><b>Пояснення:</b> Оператор <code>=</code> — це <i>присвоєння</i>. Змінна ліворуч починає посилатися на значення, яке обчислюється праворуч.</div>
+</section>
+
+<section class="card" id="naming">
+<h2>2. Символи та правила в назві змінної</h2>
+<p>Ім'я змінної (ідентифікатор) підпорядковується чітким правилам мови Python:</p>
+<table>
+<tr><th>Що можна використовувати</th><th>Приклади дозволених імен</th></tr>
+<tr><td>
+<ul>
+  <li>Латинські літери: <code>a-z</code>, <code>A-Z</code></li>
+  <li>Цифри: <code>0-9</code> (але <b>НЕ</b> на початку!)</li>
+  <li>Знак підкреслення: <code>_</code></li>
+</ul>
+</td><td>
+<code>user_age</code>, <code>score2</code>, <code>_total</code>, <code>player_health</code>
+</td></tr>
+</table>
+
+<h3 style="margin-top:20px;">Критичні правила та обмеження:</h3>
+<ol>
+  <li><b>Не можна починати з цифри:</b> <code>1player</code> — <span class="bad">ПОМИЛКА</span>! (Правильно: <code>player1</code>).</li>
+  <li><b>Спеціальні символи заборонені:</b> Пробіли, дефіси, розділові знаки, знаки <code>$</code>, <code>%</code>, <code>@</code>, <code>#</code>, <code>!</code> — <span class="bad">НЕ МОЖНА</span>. (<code>user-age</code> — помилка, використовуйте <code>user_age</code>).</li>
+  <li><b>Стиль найменування:</b> У Python прийнято використовувати стиль <code>snake_case</code> (слова малими літерами через підкреслення).</li>
+  <li><b>Чутливість до регістру:</b> <code>speed</code>, <code>Speed</code> та <code>SPEED</code> — це три <b>різні</b> змінні!</li>
+  <li><b>Зарезервовані слова:</b> Не можна називати змінну <code>for</code>, <code>if</code>, <code>import</code>, <code>class</code>, <code>def</code>, <code>return</code> тощо.</li>
+</ol>
+
+<div class="task"><strong>Інтерактивна перевірка імені змінної.</strong> Введіть назву змінної, щоб дізнатися, чи вона правильна для Python:
+<input id="varNameInput" type="text" placeholder="Наприклад: my_score1">
+<button onclick="checkVarName()">Перевірити назву</button> 
+<span id="varNameResult"></span></div>
+</section>
+
+<section class="card" id="types">
+<h2>3. Основні типи даних у Python</h2>
+<table><tr><th>Тип</th><th>Назва у Python</th><th>Опис / Значення</th><th>Приклад</th></tr>
+<tr><td>Цілі числа</td><td><code>int</code></td><td>цифри зі знаком <code>-</code> або без</td><td><code>count = 10</code></td></tr>
+<tr><td>Дробові числа</td><td><code>float</code></td><td>числа з крапкою <code>.</code></td><td><code>pi = 3.1415</code></td></tr>
+<tr><td>Текст (рядок)</td><td><code>str</code></td><td>символи у подвійних <code>""</code> або поодиноких <code>''</code> лапках</td><td><code>city = "Київ"</code></td></tr>
+<tr><td>Логічний тип</td><td><code>bool</code></td><td><code>True</code> (істина) або <code>False</code> (хибність) з великої літери</td><td><code>is_online = True</code></td></tr>
+</table>
+</section>
+
+<section class="card" id="embed">
+<h2>4. Як вставити змінну в рядок</h2>
+<p>У Python є кілька зручних способів виведення змінних разом із текстом та поєднання їх у єдиний рядок.</p>
+
+<h3>Спосіб 1: f-рядки (Formatted String Literals — Сучасний стандарт Python 3.6+)</h3>
+<p>Найзручніший та найпопулярніший спосіб. Перед лапками ставиться літера <code>f</code>, а змінні вставляються у фігурні дужки <code>{}</code>:</p>
+<pre><code>name = "Анна"
+age = 16
+score = 98.5
+
+# Вставка змінних напряму в рядок
+print(f"Привіт, мене звати {name}, мені {age} років!")
+print(f"Мій бал: {score} зі 100.")</code></pre>
+
+<h3>Спосіб 2: Метод <code>.format()</code></h3>
+<p>Використовується фігурні дужки <code>{}</code> як заповнювачі, а значення передаються в метод після рядка:</p>
+<pre><code>item = "Яблуко"
+count = 3
+
+text = "Ви купили {} шт. товару: {}.".format(count, item)
+print(text)</code></pre>
+
+<h3>Спосіб 3: Конкатенація (з'єднання через <code>+</code>)</h3>
+<p>З'єднує декілька текстових рядків. Якщо вставляється число, його потрібно явним чином перетворити на рядок за допомогою <code>str()</code>:</p>
+<pre><code>name = "Іван"
+level = 5
+
+# Для додавання числа до str обов'язково потрібне перетворення str(level)
+message = "Гравець " + name + " досяг рівня " + str(level) + "!"
+print(message)</code></pre>
+<div class="note"><b>Зверніть увагу:</b> У Python не можна просто складати текст і число через <code>+</code> (наприклад, <code>"Рівень " + 5</code> викличе помилку <code>TypeError</code>). Обов'язково обгортайте число у <code>str()</code>!</div>
+</section>
+
+<section class="card" id="practice">
+<h2>5. Практичні завдання</h2>
+
+<div class="task"><strong>Завдання 1. Виправлення помилок у назвах.</strong> 
+Які з цих назв змінних написані з помилкою і чому?
+<p><code>1st_place</code>, <code>total-sum</code>, <code>user_age</code>, <code>class</code>, <code>myScore</code></p>
+<details><summary>Перевірити відповідь</summary>
+<ul>
+  <li><span class="bad">1st_place</span> — Помилка: починається з цифри.</li>
+  <li><span class="bad">total-sum</span> — Помилка: дефіс не дозволений (використовуйте <code>total_sum</code>).</li>
+  <li><span class="ok">user_age</span> — Правильно (ідеальний стиль snake_case)!</li>
+  <li><span class="bad">class</span> — Помилка: це зарезервоване слово Python.</li>
+  <li><span class="ok">myScore</span> — Синтаксично правильно, але за стандартом PEP8 у Python краще <code>my_score</code>.</li>
+</ul>
+</details></div>
+
+<div class="task"><strong>Завдання 2. Вставка в f-рядок.</strong> Складіть програму, де оголошено змінні <code>city</code> (місто) та <code>temp</code> (температура), і виведіть фразою: "Сьогодні у місті [city] температура [temp] градусів."
+<details><summary>Показати Python код</summary>
+<pre><code>city = "Київ"
+temp = 22
+
+print(f"Сьогодні у місті {city} температура {temp} градусів.")</code></pre>
+</details></div>
+
+<div class="task"><strong>Завдання 3. Конкатенація через str().</strong> Запишіть у змінну <code>full_info</code> рядок із назвою товару та його ціною за допомогою знака <code>+</code>.
+<details><summary>Показати Python код</summary>
+<pre><code>title = "Ноутбук"
+price = 25500.50
+
+full_info = "Товар: " + title + " | Ціна: " + str(price) + " грн"
+print(full_info)</code></pre>
+</details></div>
+</section>
+
+<section class="card" id="test">
+<h2>6. Міні-тест про змінні</h2>
+<p>1. Який спосіб форматування рядків є найбільш рекомендованим у сучасному Python?</p>
+<label><input type="radio" name="q1" value="a"> Складання через + без str()</label><br>
+<label><input type="radio" name="q1" value="b"> f-рядки (f"текст {змінна}")</label><br>
+<label><input type="radio" name="q1" value="c"> Конкатенація коми</label>
+
+<p>2. Яке ім'я змінної відповідає правильному стилю Python (PEP8)?</p>
+<label><input type="radio" name="q2" value="a"> 2cat</label><br>
+<label><input type="radio" name="q2" value="b"> my cat</label><br>
+<label><input type="radio" name="q2" value="c"> my_cat_2</label>
+
+<p>3. Що станеться при виконанні коду: <code>print("Результат: " + 10)</code>?</p>
+<label><input type="radio" name="q3" value="a"> Надрукується "Результат: 10"</label><br>
+<label><input type="radio" name="q3" value="b"> Виникне помилка типу (TypeError)</label><br>
+<label><input type="radio" name="q3" value="c"> Надрукується "Результат: str(10)"</label><br><br>
+
+<button onclick="quiz()">Перевірити тест</button>
+<p id="quizResult"></p>
+</section>
+
+<section class="card">
+<h2>7. Чек-лист знань <span class="pill">checklist</span></h2>
+<label><input type="checkbox"> Знаю, що тип змінної у Python вказувати не потрібно (динамічна типізація)</label><br>
+<label><input type="checkbox"> Пам'ятаю, що назва НЕ може починатися з цифри і містити дефіс або пробіли</label><br>
+<label><input type="checkbox"> Розумію, що Python чутливий до регістру (<code>age</code> != <code>Age</code>)</label><br>
+<label><input type="checkbox"> Вмію використовувати f-рядки для вставки змінних у текст</label><br>
+<label><input type="checkbox"> Знаю, що для конкатенації числа з текстом через <code>+</code> потрібна функція <code>str()</code></label>
+</section>
+
+</main>
+
+<footer>Інтерактивний навчальний конспект • Python: Змінні та назви</footer>
+
+<script>
+function checkVarName() {
+  const input = document.getElementById('varNameInput').value.trim();
+  const res = document.getElementById('varNameResult');
+  
+  if (!input) {
+    res.textContent = 'Введіть назву!';
+    res.className = 'bad';
+    return;
+  }
+
+  const keywords = ["false", "none", "true", "and", "as", "assert", "async", "await", "break", "class", "continue", "def", "del", "elif", "else", "except", "finally", "for", "from", "global", "if", "import", "in", "is", "lambda", "nonlocal", "not", "or", "pass", "raise", "return", "try", "while", "with", "yield", "int", "str", "float", "list", "dict"];
+  
+  if (keywords.includes(input.toLowerCase())) {
+    res.textContent = '✗ Помилка: це зарезервоване слово або вбудована функція Python!';
+    res.className = 'bad';
+    return;
+  }
+  
+  const validPattern = /^[a-zA-Z_][a-zA-Z0-9_]*$/;
+  if (validPattern.test(input)) {
+    res.textContent = '✓ Чудово! Це правильна назва змінної.';
+    res.className = 'ok';
+  } else {
+    if (/^[0-9]/.test(input)) {
+      res.textContent = '✗ Помилка: назва не може починатися з цифри!';
+    } else if (/\s/.test(input)) {
+      res.textContent = '✗ Помилка: пробіли заборонені!';
+    } else if (/-/.test(input)) {
+      res.textContent = '✗ Помилка: дефіс заборонено, використовуйте підкреслення (_)!';
+    } else {
+      res.textContent = '✗ Помилка: використовуйте тільки латиницю, цифри та _!';
+    }
+    res.className = 'bad';
+  }
+}
+
+function quiz() {
+  let score = 0;
+  const a = document.querySelector('input[name=q1]:checked');
+  const b = document.querySelector('input[name=q2]:checked');
+  const c = document.querySelector('input[name=q3]:checked');
+  
+  if(a && a.value === 'b') score++;
+  if(b && b.value === 'c') score++;
+  if(c && c.value === 'b') score++;
+  
+  const r = document.getElementById('quizResult');
+  r.textContent = 'Результат: ' + score + '/3' + (score === 3 ? ' — Відмінно!' : ' — Спробуйте ще раз!');
+  r.className = score === 3 ? 'ok' : 'bad';
+}
+</script>
+</body>
+</html>

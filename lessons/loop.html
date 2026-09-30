@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Цикли в Python — інтерактивний урок</title>
+
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#172033;--muted:#667085;--accent:#6c5ce7;--accent2:#00a896;--line:#e6e8ef;--code:#151823;--warn:#fff7df}
+*{box-sizing:border-box} body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+header{background:linear-gradient(135deg,#5b4bd8,#7c6cf2);color:#fff;padding:46px 20px}
+.wrap{max-width:1100px;margin:auto}.hero{display:grid;grid-template-columns:1.4fr .6fr;gap:28px;align-items:center}
+h1{font-size:clamp(32px,5vw,58px);line-height:1.03;margin:0 0 12px}.lead{font-size:19px;opacity:.95}
+.badge{display:inline-block;background:#ffffff22;border:1px solid #ffffff44;padding:7px 12px;border-radius:999px;margin:4px}
+nav{position:sticky;top:0;background:#ffffffee;backdrop-filter:blur(8px);z-index:3;border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:8px;overflow:auto;padding:10px 16px} nav a{white-space:nowrap;text-decoration:none;color:var(--ink);padding:8px 12px;border-radius:10px}nav a:hover{background:#efedff}
+main{padding:28px 16px 60px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;margin:18px 0;box-shadow:0 7px 24px #1720330b}
+h2{margin-top:0;font-size:28px}h3{margin-bottom:8px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.note{background:#f0edff;border-left:5px solid var(--accent);padding:14px 16px;border-radius:10px}.teacher{background:var(--warn);border-left:5px solid #f4b400;padding:14px 16px;border-radius:10px}
+pre{background:var(--code);color:#f8f8f2;padding:17px;border-radius:13px;overflow:auto;font-size:15px;line-height:1.5}code{font-family:Consolas,monospace}
+table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid var(--line);padding:11px;text-align:left}th{background:#f8f8fc}
+.task{border:1px dashed #b7b2e9;border-radius:14px;padding:16px;margin:12px 0}.task strong{color:#5145cd}
+textarea,input[type=text]{width:100%;border:1px solid #ccd0dc;border-radius:10px;padding:12px;font:inherit;margin:7px 0}
+button{border:0;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer;background:var(--accent);color:white}button.alt{background:var(--accent2)}button.ghost{background:#eef0f5;color:#273043}
+.answer{display:none;margin-top:10px}.ok{color:#087f5b;font-weight:700}.bad{color:#c92a2a;font-weight:700}
+details{border:1px solid var(--line);padding:12px 14px;border-radius:12px;margin:10px 0}summary{cursor:pointer;font-weight:700}
+.pill{font-size:13px;background:#edf7f5;color:#087f5b;padding:4px 9px;border-radius:999px}
+footer{text-align:center;color:var(--muted);padding:30px}
+@media(max-width:760px){.hero,.grid{grid-template-columns:1fr}.card{padding:18px}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="wrap hero">
+  <div>
+    <h1>Цикли в Python</h1>
+    <p class="lead">Інтерактивний урок з вивчення циклічних конструкцій: <code>for</code>, <code>while</code> та функції <code>range()</code>.</p>
+  </div>
+</div>
+</header>
+
+<nav><div class="wrap">
+<a href="#intro">Вступ</a><a href="#for">Цикл FOR</a><a href="#while">Цикл WHILE</a><a href="#control">break та continue</a><a href="#compare">Порівняння</a><a href="#practice">Практика</a><a href="#test">Міні-тест</a>
+</div></nav>
+
+<main class="wrap">
+
+<section class="card" id="intro">
+<h2>1. Що таке цикл?</h2>
+<p><b>Цикл</b> — це конструкція мови програмування, яка дозволяє багаторазово виконувати один і той самий блок коду.</p>
+<p class="note"><b>Запам'ятай:</b> У Python є 2 основні види циклів:
+  <ul>
+    <li><code>for</code> — цикл для перебору елементів (послідовностей, діапазонів чи списків).</li>
+    <li><code>while</code> — цикл із передумовою (виконується доти, доки умова залишається істинною).</li>
+  </ul>
+</p>
+</section>
+
+<section class="card" id="for">
+<h2>2. Цикл FOR та функція range()</h2>
+<p>Цикл <code>for</code> використовується для послідовного перебору елементів. Найчастіше його поєднують із функцією <code>range()</code>, яка генерує послідовність чисел.</p>
+
+<h3>Синтаксис range(stop):</h3>
+<pre><code># Згенерує числа від 0 до 4 (5 не включається)
+for i in range(5):
+    print("Крок:", i)</code></pre>
+
+<h3>Синтаксис range(start, stop, step):</h3>
+<pre><code># Числа від 10 до 1 у зворотному порядку з кроком -2
+for i in range(10, 0, -2):
+    print("Зворотний відлік:", i)</code></pre>
+
+<div class="teacher"><b>Особливості синтаксису Python:</b> Замість фігурних дужок <code>{ }</code> у Python використовуються <b>відступи (4 пробіли)</b>! Тіло циклу виділяється саме відступами після двокрапки <code>:</code>. Пам'ятай: верхня межа <code>stop</code> у <code>range()</code> <b>ніколи не включається</b> у діапазон.</div>
+
+<div class="task"><strong>Швидка практика.</strong> Напиши заголовок циклу <code>for</code> з <code>range()</code>, який згенерує числа від 10 до 20 включно.
+<textarea id="t1" rows="3" placeholder="for ... in range(...):"></textarea>
+<button onclick="show('a1')">Показати приклад</button>
+<div class="answer" id="a1"><pre><code>for i in range(10, 21):</code></pre></div></div>
+</section>
+
+<section class="card" id="while">
+<h2>3. Цикл із передумовою (WHILE)</h2>
+<p>Цикл виконується <b>поки</b> умова є істинною (<code>True</code>). Умова перевіряється перед кожною ітерацією.</p>
+<pre><code>i = 1
+while i &lt;= 5:
+    print("i =", i)
+    i += 1  # Змінюємо змінну умови, інакше цикл стане нескінченним!</code></pre>
+<p class="note"><b>Важливо:</b> Якщо умова від початку хибна (<code>False</code>), тіло циклу <b>жодного разу</b> не виконається!</p>
+</section>
+
+<section class="card" id="control">
+<h2>4. Інструкції break та continue</h2>
+<p>У Python немає циклу <code>do-while</code>, проте перериванням та пропуском ітерацій можна керувати спеціальними інструкціями:</p>
+
+<pre><code># break — достроково завершує цикл
+while True:
+    password = input("Введіть пароль: ")
+    if password == "1234":
+        print("Доступ дозволено!")
+        break  # Вихід з циклу
+
+# continue — пропускає залишок поточного кроку та переходить до наступного
+for i in range(1, 6):
+    if i == 3:
+        continue  # Число 3 буде пропущено
+    print("Число:", i)</code></pre>
+
+<div class="teacher"><b>Зверни увагу:</b>
+  <ul>
+    <li><code>break</code> повністю зупиняє виконання циклу.</li>
+    <li><code>continue</code> завершує лише поточну ітерацію і одразу переходить до наступного кроку.</li>
+  </ul>
+</div>
+</section>
+
+<section class="card" id="compare">
+<h2>5. Порівняння FOR та WHILE</h2>
+<table>
+  <tr><th>Цикл</th><th>Коли використовувати</th><th>Кількість повторів</th></tr>
+  <tr><td><code>for</code></td><td>Відома кількість повторень або є послідовність/діапазон чисел</td><td>Фіксована (0 або більше)</td></tr>
+  <tr><td><code>while</code></td><td>Кількість повторів невідома, виконуємо до настання умови</td><td>Від 0 до нескінченності</td></tr>
+  <tr><td><code>while True + break</code></td><td>Потрібно виконати дію хоча б 1 раз (аналог do-while)</td><td>Від 1 до нескінченності</td></tr>
+</table>
+</section>
+
+<section class="card" id="practice">
+<h2>6. Практика — пишемо самі</h2>
+
+<div class="task"><strong>Завдання 1. Таблиця множення.</strong> Вивести таблицю множення на 5 для чисел від 1 до 10 за допомогою циклу <code>for</code>.
+<details><summary>Код для вчителя</summary><pre><code>for i in range(1, 11):
+    print(f"5 x {i} = {5 * i}")</code></pre></details></div>
+
+<div class="task"><strong>Завдання 2. Сума чисел.</strong> Обчислити суму всіх цілих чисел від 1 до N (число N вводить користувач).
+<details><summary>Код для вчителя</summary><pre><code>n = int(input("Введіть N: "))
+total_sum = 0
+
+for i in range(1, n + 1):
+    total_sum += i
+
+print(f"Сума від 1 до {n} = {total_sum}")</code></pre></details></div>
+
+<div class="task"><strong>Завдання 3. Перевірка введення.</strong> Запитувати у користувача число, поки воно не стане більше 0.
+<details><summary>Рішення</summary><pre><code>while True:
+    num = int(input("Введіть число більше 0: "))
+    if num > 0:
+        print("Дякуємо! Ви ввели:", num)
+        break</code></pre></details></div>
+</section>
+
+<section class="card" id="test">
+<h2>7. Міні-тест</h2>
+<p>1. Що виведе код <code>for i in range(1, 4): print(i)</code>?</p>
+<label><input type="radio" name="q1" value="a"> 1 2 3 4</label><br>
+<label><input type="radio" name="q1" value="b"> 1 2 3</label><br>
+<label><input type="radio" name="q1" value="c"> 0 1 2 3</label>
+
+<p>2. Яка інструкція негайно перериває виконання всього циклу?</p>
+<label><input type="radio" name="q2" value="a"> stop</label><br>
+<label><input type="radio" name="q2" value="b"> continue</label><br>
+<label><input type="radio" name="q2" value="c"> break</label>
+
+<p>3. Як у Python виділяється тіло циклу?</p>
+<label><input type="radio" name="q3" value="a"> Фігурними дужками { }</label><br>
+<label><input type="radio" name="q3" value="b"> Відступами (4 пробіли або Tab)</label><br>
+<label><input type="radio" name="q3" value="c"> Ключовими словами begin...end</label><br><br>
+
+<button onclick="quiz()">Перевірити тест</button>
+<p id="quizResult"></p>
+</section>
+
+<section class="card">
+<h2>8. Що учень має знати після уроку <span class="pill">чек-лист</span></h2>
+<label><input type="checkbox"> Синтаксис циклу <code>for</code> та роботу функції <code>range(start, stop, step)</code></label><br>
+<label><input type="checkbox"> Принцип роботи циклу <code>while</code> та заходи проти нескінченного циклу</label><br>
+<label><input type="checkbox"> Різницю між інструкціями <code>break</code> та <code>continue</code></label><br>
+<label><input type="checkbox"> Важливість правильних відступів у синтаксисі Python</label><br>
+<label><input type="checkbox"> Як накопичувати суму чи добуток у змінній всередині циклу</label>
+</section>
+</main>
+
+<footer>Інтерактивний навчальний конспект • Python: Цикли</footer>
+
+<script>
+function show(id){
+    document.getElementById(id).style.display = 'block';
+}
+
+function quiz(){
+    let score = 0;
+    const q1 = document.querySelector('input[name=q1]:checked');
+    const q2 = document.querySelector('input[name=q2]:checked');
+    const q3 = document.querySelector('input[name=q3]:checked');
+
+    if(q1 && q1.value === 'b') score++;
+    if(q2 && q2.value === 'c') score++;
+    if(q3 && q3.value === 'b') score++;
+
+    const res = document.getElementById('quizResult');
+    if(score === 3){
+        res.textContent = 'Результат: ' + score + '/3 — Чудово! Всі відповіді правильні.';
+        res.className = 'ok';
+    } else {
+        res.textContent = 'Результат: ' + score + '/3 — Переглянь теорію та спробуй ще раз.';
+        res.className = 'bad';
+    }
+}
+</script>
+</body>
+</html>

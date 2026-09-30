@@ -1,0 +1,256 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python: Умовний оператор (if, elif, else) — інтерактивний урок</title>
+
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#172033;--muted:#667085;--accent:#306998;--accent2:#ffd43b;--line:#e6e8ef;--code:#1e1e2e;--warn:#fff7df}
+*{box-sizing:border-box} body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+header{background:linear-gradient(135deg,#306998,#1e415e);color:#fff;padding:46px 20px}
+.wrap{max-width:1100px;margin:auto}.hero{display:grid;grid-template-columns:1.4fr .6fr;gap:28px;align-items:center}
+h1{font-size:clamp(32px,5vw,58px);line-height:1.03;margin:0 0 12px}.lead{font-size:19px;opacity:.95}
+.badge{display:inline-block;background:#ffffff22;border:1px solid #ffffff44;padding:7px 12px;border-radius:999px;margin:4px}
+nav{position:sticky;top:0;background:#ffffffee;backdrop-filter:blur(8px);z-index:3;border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:8px;overflow:auto;padding:10px 16px} nav a{white-space:nowrap;text-decoration:none;color:var(--ink);padding:8px 12px;border-radius:10px}nav a:hover{background:#eef6ff}
+main{padding:28px 16px 60px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;margin:18px 0;box-shadow:0 7px 24px #1720330b}
+h2{margin-top:0;font-size:28px}h3{margin-bottom:8px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.note{background:#eef6ff;border-left:5px solid var(--accent);padding:14px 16px;border-radius:10px}.teacher{background:var(--warn);border-left:5px solid #f4b400;padding:14px 16px;border-radius:10px}
+pre{background:var(--code);color:#cdd6f4;padding:17px;border-radius:13px;overflow:auto;font-size:15px;line-height:1.5}code{font-family:Consolas,monospace}
+table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid var(--line);padding:11px;text-align:left}th{background:#f8f8fc}
+.task{border:1px dashed #a2c4fd;border-radius:14px;padding:16px;margin:12px 0}.task strong{color:#306998}
+textarea,input[type=text]{width:100%;border:1px solid #ccd0dc;border-radius:10px;padding:12px;font:inherit;margin:7px 0}
+button{border:0;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer;background:var(--accent);color:white}button.alt{background:#2b8a3e}button.ghost{background:#eef0f5;color:#273043}
+.answer{display:none;margin-top:10px}.ok{color:#087f5b;font-weight:700}.bad{color:#c92a2a;font-weight:700}
+details{border:1px solid var(--line);padding:12px 14px;border-radius:12px;margin:10px 0}summary{cursor:pointer;font-weight:700}
+.pill{font-size:13px;background:#edf7f5;color:#087f5b;padding:4px 9px;border-radius:999px}
+footer{text-align:center;color:var(--muted);padding:30px}
+@media(max-width:760px){.hero,.grid{grid-template-columns:1fr}.card{padding:18px}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="wrap hero">
+  <div>
+    <h1>Умови в Python</h1>
+    <p class="lead">Інтерактивний урок з вивчення умовних операторів if, elif, else, тернарного виразу, match-case та логічних операторів.</p>
+  </div>
+</div>
+</header>
+
+<nav><div class="wrap">
+<a href="#intro">Умовний оператор if</a><a href="#operators">Оператори порівняння</a><a href="#logical">Логічні and, or, not</a><a href="#match">Конструкція match-case</a><a href="#practice">Практика</a><a href="#test">Міні-тест</a><a href="#checklist">Чек-лист</a>
+</div></nav>
+
+<main class="wrap">
+
+<section class="card" id="intro">
+<h2>1. Що таке умовний оператор?</h2>
+<p><b>Умовний оператор (галуження)</b> дозволяє програмі приймати рішення: виконувати один блок коду чи інший залежно від того, чи є умова істинною (<code>True</code>) або хибною (<code>False</code>).</p>
+
+<h3>Синтаксис повної форми</h3>
+<pre><code>if умова:
+    # блок коду, якщо умова True
+else:
+    # блок коду, якщо умова False</code></pre>
+
+<h3>Синтаксис неповної форми</h3>
+<pre><code>if умова:
+    # блок коду, якщо умова True</code></pre>
+
+<div class="teacher"><b>Головна особливість Python:</b> Всі блоки коду визначаються <b>відступами (4 пробіли)</b>, а не фігурними дужками `{}`. Також обов’язково ставте двоеточие <code>:</code> після умови!</div>
+
+<h3>Приклад повної форми</h3>
+<pre><code>age = int(input("Введіть ваш вік: "))
+
+if age >= 18:
+    print("Доступ дозволено")
+else:
+    print("Доступ обмежено")</code></pre>
+</section>
+
+<section class="card" id="operators">
+<h2>2. Оператори порівняння</h2>
+<p>Для формування умов використовуються оператори порівняння, які повертають булеве значення (<code>True</code> або <code>False</code>):</p>
+<table><tr><th>Операція</th><th>Знак у Python</th><th>Приклад</th><th>Результат</th></tr>
+<tr><td>Дорівнює</td><td><code>==</code></td><td><code>5 == 5</code></td><td><code>True</code></td></tr>
+<tr><td>Не дорівнює</td><td><code>!=</code></td><td><code>5 != 3</code></td><td><code>True</code></td></tr>
+<tr><td>Більше</td><td><code>></code></td><td><code>10 > 20</code></td><td><code>False</code></td></tr>
+<tr><td>Менше</td><td><code><</code></td><td><code>4 < 8</code></td><td><code>True</code></td></tr>
+<tr><td>Більше або дорівнює</td><td><code>>=</code></td><td><code>7 >= 7</code></td><td><code>True</code></td></tr>
+<tr><td>Менше або дорівнює</td><td><code><=</code></td><td><code>3 <= 2</code></td><td><code>False</code></td></tr></table>
+
+<div class="note"><b>Фішка Python:</b> Ви можете об'єднувати порівняння у подвійну нерівність, наприклад: <code>10 <= x <= 50</code> замість двох окремих умов!</div>
+
+<div class="task"><strong>Швидка перевірка.</strong> Запиши оператор «не дорівнює» у Python:
+<input id="qOp" type="text" placeholder="Введіть знак...">
+<button class="alt" onclick="checkOp()">Перевірити</button> <span id="opResult"></span></div>
+</section>
+
+<section class="card" id="logical">
+<h2>3. Логічні оператори: and, or, not</h2>
+<p>Замість символьних операторів, Python використовує зрозумілі англійські слова:</p>
+<table><tr><th>Оператор</th><th>Назва</th><th>Опис</th><th>Приклад</th></tr>
+<tr><td><code>and</code></td><td>Логічне І (AND)</td><td>Істинно, коли <b>обидві</b> умови істинні</td><td><code>x > 0 and x < 10</code></td></tr>
+<tr><td><code>or</code></td><td>Логічне АБО (OR)</td><td>Істинно, коли хоча б <b>одна</b> умова істинна</td><td><code>age < 6 or age > 65</code></td></tr>
+<tr><td><code>not</code></td><td>Логічне НЕ (NOT)</td><td>Змінює значення на протилежне</td><td><code>not (x == 0)</code></td></tr></table>
+
+<div class="teacher"><b>Коротке обчислення (Short-circuiting):</b> У виразі <code>A and B</code> якщо <code>A</code> дорівнює <code>False</code>, умова <code>B</code> навіть не обчислюється. У виразі <code>A or B</code> якщо <code>A</code> дорівнює <code>True</code>, <code>B</code> ігнорується.</div>
+
+<div class="task"><strong>Швидка практика.</strong> Напишіть умову у стилі Python для перевірки, чи знаходиться число <code>x</code> у діапазоні від 10 до 50 включно.
+<textarea id="t1" rows="3" placeholder="if ...:"></textarea>
+<button onclick="show('a1')">Показати відповідь</button>
+<div class="answer" id="a1"><pre><code># Спосіб 1 (стандартний):
+if x >= 10 and x <= 50:
+    print("Число в діапазоні")
+
+# Спосіб 2 (канонічний для Python):
+if 10 <= x <= 50:
+    print("Число в діапазоні")</code></pre></div></div>
+</section>
+
+<section class="card" id="match">
+<h2>4. Структура match-case та тернарний оператор</h2>
+<p>Починаючи з Python 3.10, для перевірки значення змінної замість багатьох <code>elif</code> можна використовувати сопоставлення з шаблоном <code>match-case</code>.</p>
+
+<pre><code>day = 3
+
+match day:
+    case 1:
+        print("Понеділок")
+    case 2:
+        print("Вівторок")
+    case 3:
+        print("Середа")
+    case _:
+        print("Некоректний день")  # '_' означає варіант за замовчуванням (default)</code></pre>
+
+<div class="note"><b>Зверніть увагу:</b> На відміну від C++, у Python <code>match-case</code> не потребує оператора <code>break</code> — виконується лише один відповідний блок!</div>
+
+<h3>Тернарний вираз (скорочений if-else)</h3>
+<p>Тернарний оператор у Python пишеться дуже природно і близько до розмовної мови:</p>
+<pre><code># Синтаксис: значення_1 if умова else значення_2
+max_num = a if a > b else b</code></pre>
+</section>
+
+<section class="card" id="practice">
+<h2>5. Практика — пишемо самі</h2>
+
+<div class="task"><strong>Завдання 1. Парне чи непарне.</strong> Користувач вводить ціле число. Програма визначає, чи є воно парним.
+<details><summary>Код та розбір</summary><pre><code>num = int(input("Введіть число: "))
+
+if num % 2 == 0:
+    print("Число парне")
+else:
+    print("Число непарне")</code></pre>
+<p><b>Пояснення:</b> Оператор <code>%</code> повертає остачу від ділення. Якщо остача від ділення на 2 дорівнює 0 — число парне.</p></details></div>
+
+<div class="task"><strong>Завдання 2. Пошук максимуму з двох чисел.</strong> Ввести два числа та вивести більше з них.
+<details><summary>Код рішення</summary><pre><code>a = float(input("Введіть перше число: "))
+b = float(input("Введіть друге число: "))
+
+if a > b:
+    print(f"Максимум: {a}")
+else:
+    print(f"Максимум: {b}")</code></pre></details></div>
+
+<div class="task"><strong>Завдання 3. Оцінка за балами (if - elif - else).</strong> Ввести бал учня (1-12). Якщо бал &ge; 10, вивести «Відмінно», якщо &ge; 7 — «Добре», інакше — «Потрібно попрацювати».
+<details><summary>Код з elif</summary><pre><code>score = int(input("Введіть ваш бал (1-12): "))
+
+if score >= 10:
+    print("Відмінно")
+elif score >= 7:
+    print("Добре")
+else:
+    print("Потрібно попрацювати")</code></pre></details></div>
+
+<div class="task"><strong>Завдання 4. Знижка на покупку.</strong> Ввести суму покупки. Якщо сума перевищує 1000 грн, надати знижку 10% та вивести кінцеву суму.
+<details><summary>Рішення</summary><pre><code>sum_val = float(input("Введіть суму покупки: "))
+
+if sum_val > 1000:
+    total = sum_val * 0.9
+    print("Вам надано знижку 10%!")
+else:
+    total = sum_val
+
+print(f"До сплати: {total:.2f} грн")</code></pre></details></div>
+
+<div class="task"><strong>Завдання 5. Існування трикутника.</strong> Дано три сторони a, b, c. Перевірити, чи існує трикутник з такими сторонами (кожна сторона має бути меншою за суму двох інших).
+<details><summary>Рішення</summary><pre><code>a = float(input("Сторона A: "))
+b = float(input("Сторона B: "))
+c = float(input("Сторона C: "))
+
+if a + b > c and a + c > b and b + c > a:
+    print("Трикутник існує")
+else:
+    print("Трикутник НЕ існує")</code></pre></details></div>
+</section>
+
+<section class="card" id="test">
+<h2>6. Міні-тест</h2>
+<p>1. Що буде виведено на екран в результаті виконання коду: <br><code>x = 0</code><br><code>if x: print("A")</code><br><code>else: print("B")</code>?</p>
+<label><input type="radio" name="q1" value="a"> Виведе "A"</label><br>
+<label><input type="radio" name="q1" value="b"> Виведе "B"</label><br>
+<label><input type="radio" name="q1" value="c"> Помилка SyntaxError</label>
+
+<p>2. Який тернарний оператор у Python є правильним?</p>
+<label><input type="radio" name="q12" value="a"> <code>val = x > 0 ? "Так" : "Ні"</code></label><br>
+<label><input type="radio" name="q12" value="b"> <code>val = "Так" if x > 0 else "Ні"</code></label><br>
+<label><input type="radio" name="q12" value="c"> <code>val = if x > 0 then "Так" else "Ні"</code></label>
+
+<p>3. Що означає символ `_` у блоці `case _:` конструкції `match-case`?</p>
+<label><input type="radio" name="q3" value="a"> Змінну, яка приймає значення 0</label><br>
+<label><input type="radio" name="q3" value="b"> Варіант за замовчуванням (якщо жоден інший case не підійшов)</label><br>
+<label><input type="radio" name="q3" value="c"> Помилку в синтаксисі Python</label><br><br>
+
+<button onclick="quiz()">Перевірити тест</button>
+<p id="quizResult"></p>
+</section>
+
+<section class="card" id="checklist">
+<h2>7. Фінальний чек-лист знань <span class="pill">checklist</span></h2>
+<label><input type="checkbox"> Розумію важливість відступів (4 пробіли) та двоеточія <code>:</code> в Python</label><br>
+<label><input type="checkbox"> Знаю синтаксис <code>if</code>, <code>elif</code> та <code>else</code></label><br>
+<label><input type="checkbox"> Вмію використовувати оператори порівняння (<code>==</code>, <code>!=</code>, <code>></code>, <code><</code>, <code>>=</code>, <code><=</code>)</label><br>
+<label><input type="checkbox"> Знаю, як працюють словесні логічні оператори <code>and</code>, <code>or</code>, <code>not</code></label><br>
+<label><input type="checkbox"> Розумію принципи роботи <code>match-case</code> та шаблону `case _:`</label><br>
+<label><input type="checkbox"> Умію використовувати тернарний вираз <code>x if condition else y</code></label>
+</section>
+</main>
+
+<footer>Інтерактивний навчальний конспект • Python: Умовні оператори</footer>
+
+<script>
+function show(id){document.getElementById(id).style.display='block'}
+
+function checkOp(){
+  const v = document.getElementById('qOp').value.trim();
+  const r = document.getElementById('opResult');
+  if(v === '!='){
+    r.textContent = '✓ Правильно!';
+    r.className = 'ok';
+  } else {
+    r.textContent = 'Спробуй ще. Підказка: знак оклику та дорівнює (!=).';
+    r.className = 'bad';
+  }
+}
+
+function quiz(){
+  let s = 0;
+  const a = document.querySelector('input[name=q1]:checked');
+  const b = document.querySelector('input[name=q12]:checked');
+  const c = document.querySelector('input[name=q3]:checked');
+
+  if(a && a.value === 'b') s++;
+  if(b && b.value === 'b') s++;
+  if(c && c.value === 'b') s++;
+
+  const r = document.getElementById('quizResult');
+  r.textContent = 'Результат: ' + s + '/3' + (s === 3 ? ' — чудовий результат! Ти повністю засвоїв умови в Python.' : ' — десь є помилка, переглянь теорію і спробуй ще раз.');
+  r.className = s === 3 ? 'ok' : 'bad';
+}
+</script>
+</body>
+</html>

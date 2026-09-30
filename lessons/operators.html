@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Python з нуля — інтерактивний урок: Оператори</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#172033;--muted:#667085;--accent:#306998;--accent2:#4b8bbe;--line:#e6e8ef;--code:#1e1e2e;--warn:#fff7df;--py-yellow:#ffd43b}
+*{box-sizing:border-box} body{margin:0;font-family:Inter,Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+header{background:linear-gradient(135deg,#1e415e,#306998);color:#fff;padding:46px 20px}
+.wrap{max-width:1100px;margin:auto}.hero{display:grid;grid-template-columns:1.4fr .6fr;gap:28px;align-items:center}
+h1{font-size:clamp(32px,5vw,58px);line-height:1.03;margin:0 0 12px}.lead{font-size:19px;opacity:.95}
+.badge{display:inline-block;background:#ffffff22;border:1px solid #ffffff44;padding:7px 12px;border-radius:999px;margin:4px}
+nav{position:sticky;top:0;background:#ffffffee;backdrop-filter:blur(8px);z-index:3;border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:8px;overflow:auto;padding:10px 16px} nav a{white-space:nowrap;text-decoration:none;color:var(--ink);padding:8px 12px;border-radius:10px}nav a:hover{background:#eaf2f8}
+main{padding:28px 16px 60px}.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:24px;margin:18px 0;box-shadow:0 7px 24px #1720330b}
+h2{margin-top:0;font-size:28px}h3{margin-bottom:8px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.note{background:#eaf2f8;border-left:5px solid var(--accent);padding:14px 16px;border-radius:10px}.teacher{background:var(--warn);border-left:5px solid #f4b400;padding:14px 16px;border-radius:10px}
+pre{background:var(--code);color:#f8f8f2;padding:17px;border-radius:13px;overflow:auto;font-size:15px;line-height:1.5}code{font-family:Consolas,monospace}
+table{width:100%;border-collapse:collapse}th,td{border-bottom:1px solid var(--line);padding:11px;text-align:left}th{background:#f8f8fc}
+.task{border:1px dashed #30699888;border-radius:14px;padding:16px;margin:12px 0}.task strong{color:#306998}
+textarea,input[type=text]{width:100%;border:1px solid #ccd0dc;border-radius:10px;padding:12px;font:inherit;margin:7px 0}
+button{border:0;border-radius:10px;padding:10px 14px;font-weight:700;cursor:pointer;background:var(--accent);color:white}button.alt{background:var(--accent2)}button.ghost{background:#eef0f5;color:#273043}
+.answer{display:none;margin-top:10px}.ok{color:#087f5b;font-weight:700}.bad{color:#c92a2a;font-weight:700}
+details{border:1px solid var(--line);padding:12px 14px;border-radius:12px;margin:10px 0}summary{cursor:pointer;font-weight:700}
+.pill{font-size:13px;background:#edf7f5;color:#087f5b;padding:4px 9px;border-radius:999px}
+footer{text-align:center;color:var(--muted);padding:30px}
+@media(max-width:760px){.hero,.grid{grid-template-columns:1fr}.card{padding:18px}}
+</style>
+</head>
+<body>
+<header>
+<div class="wrap hero">
+  <div>
+    <h1>Основи Python</h1>
+    <p class="lead">Інтерактивний урок з вивчення операторів мови Python: арифметичних, присвоєння, порівняння, логічних, належності та тотожності.</p>
+  </div>
+</div>
+</header>
+
+<nav><div class="wrap">
+<a href="#arithmetic">Арифметичні</a><a href="#compound">Комбіновані</a><a href="#relational">Порівняння</a><a href="#logical">Логічні</a><a href="#membership-identity">Належність та тотожність</a><a href="#precedence">Пріоритет</a><a href="#practice">Практика</a><a href="#test">Міні-тест</a>
+</div></nav>
+
+<main class="wrap">
+
+<section class="card" id="arithmetic">
+<h2>1. Арифметичні оператори</h2>
+<p>Арифметичні оператори виконують математичні обчислення над значеннями (операндами).</p>
+<table><tr><th>Оператор</th><th>Назва</th><th>Приклад</th><th>Результат (якщо a = 10, b = 3)</th></tr>
+<tr><td><code>+</code></td><td>Додавання</td><td><code>a + b</code></td><td>13</td></tr>
+<tr><td><code>-</code></td><td>Віднімання</td><td><code>a - b</code></td><td>7</td></tr>
+<tr><td><code>*</code></td><td>Множення</td><td><code>a * b</code></td><td>30</td></tr>
+<tr><td><code>/</code></td><td>Звичайне ділення</td><td><code>a / b</code></td><td>3.3333... <i>(завжди повертає float)</i></td></tr>
+<tr><td><code>//</code></td><td>Цілочисельне ділення</td><td><code>a // b</code></td><td>3 <i>(відкидає дробову частину)</i></td></tr>
+<tr><td><code>%</code></td><td>Остача від ділення</td><td><code>a % b</code></td><td>1 <i>(10 = 3 * 3 + 1)</i></td></tr>
+<tr><td><code>**</code></td><td>Піднесення до степеня</td><td><code>a ** b</code></td><td>1000 <i>(10 у ступені 3)</i></td></tr></table>
+<div class="teacher"><b>Зверніть увагу!</b> У Python оператор <code>/</code> <b>завжди повертає число з плаваючою крапкою (float)</b>, навіть якщо числа діляться без остачі (наприклад, <code>6 / 2</code> дасть <code>3.0</code>). Для отримання цілого числа використовуйте <code>//</code>.</div>
+<div class="task"><strong>Швидка практика.</strong> Яким буде результат виразу <code>17 % 5</code> у Python?
+<input id="qmod" type="text" placeholder="Введіть число...">
+<button class="alt" onclick="checkMod()">Перевірити</button> <span id="modResult"></span></div>
+</section>
+
+<section class="card" id="compound">
+<h2>2. Оператори присвоєння та комбіновані оператори</h2>
+<p>Базовий оператор присвоєння — це <code>=</code>. Він зберігає значення з правої частини у змінну ліворуч.</p>
+<p>Для скорочення запису стандартних математичних операцій використовуються <b>комбіновані оператори</b>:</p>
+<table><tr><th>Скорочений запис</th><th>Повний еквівалент</th><th>Опис</th></tr>
+<tr><td><code>x += 5</code></td><td><code>x = x + 5</code></td><td>Збільшити x на 5</td></tr>
+<tr><td><code>x -= 3</code></td><td><code>x = x - 3</code></td><td>Зменшити x на 3</td></tr>
+<tr><td><code>x *= 2</code></td><td><code>x = x * 2</code></td><td>Помножити x на 2</td></tr>
+<tr><td><code>x /= 4</code></td><td><code>x = x / 4</code></td><td>Поділити x на 4 (результат float)</td></tr>
+<tr><td><code>x //= 2</code></td><td><code>x = x // 2</code></td><td>Цілочисельно поділити x на 2</td></tr>
+<tr><td><code>x %= 10</code></td><td><code>x = x % 10</code></td><td>Отримати остачу від ділення x на 10</td></tr>
+<tr><td><code>x **= 3</code></td><td><code>x = x ** 3</code></td><td>Піднести x до степеня 3</td></tr></table>
+<pre><code>score = 100
+score += 50   # score тепер 150
+score *= 2    # score тепер 300
+print(f"Score: {score}")</code></pre>
+</section>
+
+<section class="card" id="relational">
+<h2>3. Оператори порівняння (відношення)</h2>
+<p>Використовуються для порівняння двох значень. Результатом завжди є логічне значення: <code>True</code> або <code>False</code>.</p>
+<table><tr><th>Оператор</th><th>Значення</th><th>Приклад</th><th>Результат (якщо x = 5)</th></tr>
+<tr><td><code>==</code></td><td>Рівно</td><td><code>x == 5</code></td><td><code>True</code></td></tr>
+<tr><td><code>!=</code></td><td>Не дорівнює</td><td><code>x != 5</code></td><td><code>False</code></td></tr>
+<tr><td><code>&gt;</code></td><td>Більше</td><td><code>x &gt; 3</code></td><td><code>True</code></td></tr>
+<tr><td><code>&lt;</code></td><td>Менше</td><td><code>x &lt; 10</code></td><td><code>True</code></td></tr>
+<tr><td><code>&gt;=</code></td><td>Більше або дорівнює</td><td><code>x &gt;= 5</code></td><td><code>True</code></td></tr>
+<tr><td><code>&lt;=</code></td><td>Менше або дорівнює</td><td><code>x &lt;= 4</code></td><td><code>False</code></td></tr></table>
+<div class="teacher"><b>Типова помилка початківців:</b> Плутанина між <code>=</code> (присвоєння) та <code>==</code> (перевірка на рівність). Спроба написати <code>if x = 5:</code> у Python викличе синтаксичну помилку <code>SyntaxError</code>!</div>
+</section>
+
+<section class="card" id="logical">
+<h2>4. Логічні оператори</h2>
+<p>Використовуються для поєднання декількох умов. На відміну від багатьох інших мов, Python використовує зрозумілі слова замість символів.</p>
+<table><tr><th>Оператор</th><th>Назва</th><th>Опис</th><th>Приклад</th></tr>
+<tr><td><code>and</code></td><td>Логічне І (AND)</td><td>Повертає <code>True</code>, тільки якщо <b>обидва</b> операнди є <code>True</code></td><td><code>age &gt;= 18 and has_license</code></td></tr>
+<tr><td><code>or</code></td><td>Логічне АБО (OR)</td><td>Повертає <code>True</code>, якщо <b>хоча б один</b> з операндів є <code>True</code></td><td><code>is_weekend or is_holiday</code></td></tr>
+<tr><td><code>not</code></td><td>Логічне НЕ (NOT)</td><td>Змінює значення на протилежне (інверсія)</td><td><code>not (x &gt; 5)</code></td></tr></table>
+<pre><code>age = 20
+has_license = True
+
+if age &gt;= 18 and has_license:
+    print("Ви можете водити авто!")</code></pre>
+</section>
+
+<section class="card" id="membership-identity">
+<h2>5. Оператори належності та тотожності</h2>
+<p>Специфічні оператори Python для роботи з послідовностями та об'єктами в пам'яті.</p>
+
+<h3>Оператори належності (Membership Operators)</h3>
+<p>Перевіряють, чи міститься значення у послідовності (рядку, списку, кортежі тощо):</p>
+<table><tr><th>Оператор</th><th>Опис</th><th>Приклад</th><th>Результат</th></tr>
+<tr><td><code>in</code></td><td>Повертає <code>True</code>, якщо значення є в послідовності</td><td><code>"a" in "apple"</code></td><td><code>True</code></td></tr>
+<tr><td><code>not in</code></td><td>Повертає <code>True</code>, якщо значення немає в послідовності</td><td><code>5 not in [1, 2, 3]</code></td><td><code>True</code></td></tr></table>
+
+<h3>Оператори тотожності (Identity Operators)</h3>
+<p>Порівнюють, чи посилаються дві змінні на <b>один і той самий об'єкт у пам'яті</b> (а не просто мають однакові значення):</p>
+<table><tr><th>Оператор</th><th>Опис</th><th>Приклад</th><th>Примітка</th></tr>
+<tr><td><code>is</code></td><td>Повертає <code>True</code>, якщо обидва операнди є одним об'єктом</td><td><code>a is b</code></td><td>Перевіряє <code>id(a) == id(b)</code></td></tr>
+<tr><td><code>is not</code></td><td>Повертає <code>True</code>, якщо операнди є різними об'єктами</td><td><code>a is not b</code></td><td>Перевіряє <code>id(a) != id(b)</code></td></tr></table>
+<div class="note"><b>Пам'ятайте:</b> Оператор <code>==</code> порівнює <b>значення</b> об'єктів, а оператор <code>is</code> порівнює їхні <b>адреси в пам'яті</b>.</div>
+</section>
+
+<section class="card" id="precedence">
+<h2>6. Пріоритет операторів</h2>
+<p>Оператори виконуються у певному порядку від найвищого пріоритету до найнижчого:</p>
+<table><tr><th>Пріоритет</th><th>Оператори</th><th>Опис</th></tr>
+<tr><td>1 (найвищий)</td><td><code>()</code></td><td>Дужки</td></tr>
+<tr><td>2</td><td><code>**</code></td><td>Піднесення до степеня</td></tr>
+<tr><td>3</td><td><code>+x</code>, <code>-x</code></td><td>Унарний плюс та мінус</td></tr>
+<tr><td>4</td><td><code>*</code>, <code>/</code>, <code>//</code>, <code>%</code></td><td>Множення, ділення, цілочисельне ділення, остача</td></tr>
+<tr><td>5</td><td><code>+</code>, <code>-</code></td><td>Додавання та віднімання</td></tr>
+<tr><td>6</td><td><code>==</code>, <code>!=</code>, <code>&gt;</code>, <code>&gt;=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>is</code>, <code>is not</code>, <code>in</code>, <code>not in</code></td><td>Порівняння, тотожність, належність</td></tr>
+<tr><td>7</td><td><code>not</code></td><td>Логічне НЕ</td></tr>
+<tr><td>8</td><td><code>and</code></td><td>Логічне І</td></tr>
+<tr><td>9</td><td><code>or</code></td><td>Логічне АБО</td></tr>
+<tr><td>10 (найнижчий)</td><td><code>=</code>, <code>+=</code>, <code>-=</code>, <code>*=</code>, <code>/=</code>, <code>//=</code>, <code>%=</code>, <code>**=</code></td><td>Оператори присвоєння</td></tr></table>
+</section>
+
+<section class="card" id="practice">
+<h2>7. Практика — пишемо самі</h2>
+
+<div class="task"><strong>Завдання 1. Парне чи непарне.</strong> Ввести ціле число та перевірити, чи є воно парним (використати оператор <code>%</code>).
+<details><summary>Код для вчителя</summary><pre><code>number = int(input("Введіть число: "))
+
+if number % 2 == 0:
+    print(f"{number} є парним.")
+else:
+    print(f"{number} є непарним.")</code></pre></details></div>
+
+<div class="task"><strong>Завдання 2. Калькулятор остачі та ділення.</strong> Користувач вводить два числа. Програма виводить результат цілочисельного ділення та остачу.
+<details><summary>Код для вчителя</summary><pre><code>a = int(input("a = "))
+b = int(input("b = "))
+
+quotient = a // b
+remainder = a % b
+
+print(f"Частка (цілочисельна): {quotient}")
+print(f"Остача: {remainder}")</code></pre></details></div>
+
+<div class="task"><strong>Завдання 3. Перевірка діапазону.</strong> Ввести число і перевірити, чи належить воно відрізку від 10 до 50 включно.
+<details><summary>Код для вчителя</summary><pre><code>x = int(input("Введіть x: "))
+
+# У Python можна писати коротку форму: 10 &lt;= x &lt;= 50
+if x &gt;= 10 and x &lt;= 50:
+    print("У діапазоні!")
+else:
+    print("Поза діапазоном!")</code></pre></details></div>
+
+<div class="task"><strong>Завдання 4. Розділення трьохзначного числа на цифри.</strong> Ввести тризначне число (наприклад, 357) і вивести суму його цифр.
+<details><summary>Рішення</summary><pre><code>n = int(input("Введіть тризначне число: "))
+
+d1 = n // 100       # Перша цифра (сотні)
+d2 = (n // 10) % 10 # Друга цифра (десятки)
+d3 = n % 10         # Третя цифра (одиниці)
+
+sum_digits = d1 + d2 + d3
+print(f"Сума цифр: {sum_digits}")</code></pre></details></div>
+</section>
+
+<section class="card" id="test">
+<h2>8. Міні-тест</h2>
+<p>1. Яким буде значення змінної <code>x</code> після виконання коду: <code>x = 5; x += 3 * 2</code>?</p>
+<label><input type="radio" name="q1" value="a"> 16</label><br>
+<label><input type="radio" name="q1" value="b"> 11</label><br>
+<label><input type="radio" name="q1" value="c"> 10</label>
+
+<p>2. Який оператор використовується для перевірки на рівність у Python?</p>
+<label><input type="radio" name="q2" value="a"> =</label><br>
+<label><input type="radio" name="q2" value="b"> ==</label><br>
+<label><input type="radio" name="q2" value="c"> is equal</label>
+
+<p>3. Що поверне вираз <code>(5 &gt; 3 and 2 &gt; 8)</code>?</p>
+<label><input type="radio" name="q3" value="a"> True</label><br>
+<label><input type="radio" name="q3" value="b"> False</label><br>
+<label><input type="radio" name="q3" value="c"> SyntaxError</label><br><br>
+
+<button onclick="quiz()">Перевірити тест</button>
+<p id="quizResult"></p>
+</section>
+
+<section class="card">
+<h2>9. Підсумкова програма</h2>
+<p>Напишіть програму «Аналіз часу»: користувач вводить кількість секунд. Програма переводить їх у години, хвилини та залишок секунд за допомогою цілочисельного ділення <code>//</code> та остачі від ділення <code>%</code>.</p>
+<details><summary>Рішення для вчителя</summary><pre><code>total_seconds = int(input("Введіть загальну кількість секунд: "))
+
+hours = total_seconds // 3600
+minutes = (total_seconds % 3600) // 60
+seconds = total_seconds % 60
+
+print(f"{hours}h {minutes}m {seconds}s")</code></pre>
+<p><b>Що перевіряємо:</b> оператори <code>//</code>, <code>%</code>, змінні, форматований вивід через f-рядки.</p></details>
+</section>
+
+<section class="card">
+<h2>10. Що учень має знати після уроку <span class="pill">checklist</span></h2>
+<label><input type="checkbox"> як працюють арифметичні оператори (різницю між діленням <code>/</code> та цілочисельним <code>//</code>, остачу <code>%</code> і піднесення до степеня <code>**</code>)</label><br>
+<label><input type="checkbox"> як скорочувати код за допомогою комбінованих операторів (<code>+=</code>, <code>-=</code>, <code>*=</code>, <code>//=</code> тощо)</label><br>
+<label><input type="checkbox"> різницю між оператором присвоєння <code>=</code> та оператором порівняння <code>==</code></label><br>
+<label><input type="checkbox"> як працюють логічні оператори <code>and</code> (І), <code>or</code> (АБО), <code>not</code> (НЕ)</label><br>
+<label><input type="checkbox"> як працюють оператори належності (<code>in</code>, <code>not in</code>) та тотожності (<code>is</code>, <code>is not</code>)</label><br>
+<label><input type="checkbox"> пріоритет виконання базових операторів у виразах Python</label>
+</section>
+</main>
+
+<footer>Інтерактивний навчальний конспект • Python: урок 2 (Оператори)</footer>
+
+<script>
+function checkMod(){
+ const v=document.getElementById('qmod').value.trim();
+ const r=document.getElementById('modResult');
+ if(v==='2'){r.textContent='✓ Правильно! 17 = 5 * 3 + 2.';r.className='ok'}else{r.textContent='Спробуй ще. Підказка: скільки залишиться від 17 після ділення на 5?';r.className='bad'}
+}
+function quiz(){
+ let s=0;
+ const a=document.querySelector('input[name=q1]:checked');
+ const b=document.querySelector('input[name=q2]:checked');
+ const c=document.querySelector('input[name=q3]:checked');
+ if(a&&a.value==='b')s++; if(b&&b.value==='b')s++; if(c&&c.value==='b')s++;
+ const r=document.getElementById('quizResult');
+ r.textContent='Результат: '+s+'/3'+(s===3?' — чудово!':' — переглянь теорію та спробуй ще раз.');
+ r.className=s===3?'ok':'bad';
+}
+</script>
+</body>
+</html>

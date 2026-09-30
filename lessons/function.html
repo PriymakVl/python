@@ -1,0 +1,360 @@
+<!doctype html>
+<html lang="uk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Функції в Python — інтерактивний урок</title>
+<style>
+:root{--bg:#f8f9fa;--card:#ffffff;--ink:#1e293b;--muted:#64748b;--accent:#306998;--accent2:#ffe873;--accent2-dark:#d4ac0d;--line:#e2e8f0;--code:#1e1e2e;--warn:#fef9c3}
+*{box-sizing:border-box} body{margin:0;font-family:'Inter',Segoe UI,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+header{background:linear-gradient(135deg,#1e425e 0%,#306998 50%,#ffd43b 100%);color:#fff;padding:46px 20px;box-shadow:0 4px 20px rgba(0,0,0,0.15)}
+.wrap{max-width:1100px;margin:auto}.hero{display:grid;grid-template-columns:1.4fr .6fr;gap:28px;align-items:center}
+h1{font-size:clamp(32px,5vw,54px);line-height:1.08;margin:0 0 12px;font-weight:800;letter-spacing:-0.02em;text-shadow:0 2px 4px rgba(0,0,0,0.2)}
+.lead{font-size:19px;opacity:.95;font-weight:400}
+.badge{display:inline-block;background:rgba(255,255,255,0.2);backdrop-filter:blur(4px);border:1px solid rgba(255,255,255,0.4);padding:7px 14px;border-radius:999px;margin:4px;font-weight:600}
+nav{position:sticky;top:0;background:rgba(255,255,255,0.92);backdrop-filter:blur(10px);z-index:10;border-bottom:1px solid var(--line);box-shadow:0 2px 10px rgba(0,0,0,0.03)}
+nav .wrap{display:flex;gap:8px;overflow-x:auto;padding:10px 16px;scrollbar-width:none}
+nav a{white-space:nowrap;text-decoration:none;color:var(--ink);padding:8px 14px;border-radius:10px;font-weight:600;font-size:14px;transition:all .2s}
+nav a:hover{background:#edf4fa;color:var(--accent)}
+main{padding:28px 16px 60px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;margin:20px 0;box-shadow:0 8px 30px rgba(0,0,0,0.04)}
+h2{margin-top:0;font-size:28px;color:var(--accent);display:flex;align-items:center;gap:10px}
+h3{margin-bottom:8px;color:#2c3e50}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.note{background:#eef6fc;border-left:5px solid var(--accent);padding:16px;border-radius:10px;margin:14px 0}
+.teacher{background:var(--warn);border-left:5px solid #eab308;padding:16px;border-radius:10px;margin:14px 0;color:#713f12}
+pre{background:var(--code);color:#cdd6f4;padding:18px;border-radius:14px;overflow-x:auto;font-size:14.5px;line-height:1.5;box-shadow:inset 0 2px 6px rgba(0,0,0,0.3)}
+code{font-family:'Consolas','Fira Code','Courier New',monospace}
+p code, td code{background:#f1f5f9;color:#0f172a;padding:3px 7px;border-radius:6px;font-size:14px;border:1px solid #e2e8f0}
+table{width:100%;border-collapse:collapse;margin:14px 0}
+th,td{border-bottom:1px solid var(--line);padding:12px;text-align:left}
+th{background:#f8fafc;color:var(--accent);font-weight:700}
+.task{border:2px dashed #93c5fd;background:#f0f7ff;border-radius:14px;padding:18px;margin:16px 0}
+.task strong{color:var(--accent)}
+textarea,input[type=text]{width:100%;border:1px solid #cbd5e1;border-radius:10px;padding:12px;font:inherit;margin:8px 0;transition:border .2s}
+textarea:focus,input[type=text]:focus{outline:none;border-color:var(--accent);box-shadow:0 0 0 3px rgba(48,105,152,0.15)}
+button{border:0;border-radius:10px;padding:10px 18px;font-weight:700;cursor:pointer;background:var(--accent);color:white;transition:all .2s;box-shadow:0 2px 6px rgba(0,0,0,0.1)}
+button:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(48,105,152,0.25)}
+button.alt{background:#d97706;color:#ffffff}
+button.alt:hover{background:#b45309}
+button.ghost{background:#e2e8f0;color:#334155}
+button.ghost:hover{background:#cbd5e1}
+.answer{display:none;margin-top:10px}
+.ok{color:#16a34a;font-weight:700;display:inline-block;margin-top:6px}
+.bad{color:#dc2626;font-weight:700;display:inline-block;margin-top:6px}
+details{border:1px solid var(--line);padding:12px 16px;border-radius:12px;margin:10px 0;background:#fafafa}
+summary{cursor:pointer;font-weight:700;color:var(--accent)}
+.pill{font-size:13px;background:#dcfce7;color:#15803d;padding:4px 10px;border-radius:999px;font-weight:600}
+footer{text-align:center;color:var(--muted);padding:30px;font-size:14px}
+.kw{color:#f38ba8;font-weight:bold}
+.fn{color:#89b4fa}
+.str{color:#a6e3a1}
+.num{color:#fab387}
+.cm{color:#6c7086;font-style:italic}
+@media(max-width:760px){.hero,.grid{grid-template-columns:1fr}.card{padding:18px}}
+</style>
+</head>
+<body>
+
+<header>
+<div class="wrap hero">
+  <div>
+    <h1>Функції в Python 🐍</h1>
+    <p class="lead">Інтерактивний урок з вивчення підпрограм, модулів, синтаксису <code>def</code>, областей видимості та передачі аргументів у Python.</p>
+    <span class="badge">Базовий рівень</span>
+    <span class="badge">Python 3.x</span>
+  </div>
+</div>
+</header>
+
+<nav><div class="wrap">
+<a href="#math">Вбудовані функції та math</a>
+<a href="#functions">Створення функцій (def)</a>
+<a href="#none">Функції без return (None)</a>
+<a href="#params">Аргументи та типи</a>
+<a href="#scope">Область видимості</a>
+<a href="#practice">Практика</a>
+<a href="#test">Міні-тест</a>
+<a href="#final">Підсумкова програма</a>
+</div></nav>
+
+<main class="wrap">
+
+<section class="card" id="math">
+<h2>1. Вбудовані функції та модуль math</h2>
+<p><b>Функція</b> — це ізольований блок коду, який приймає аргументи, виконує обчислення та **повертає результат**. У Python є безліч готових вбудованих функцій. Додаткові математичні інструменти знаходяться в модулі <code>math</code>, який підключають через <code>import math</code>.</p>
+
+<table>
+<tr><th>Функція / Модуль</th><th>Що робить</th><th>Приклад</th><th>Результат</th></tr>
+<tr><td><code>pow(x, y)</code></td><td>Підношення до степеня ($x^y$)</td><td><code>pow(5, 2)</code></td><td><code>25</code></td></tr>
+<tr><td><code>abs(x)</code></td><td>Модуль числа ($|x|$)</td><td><code>abs(-7)</code></td><td><code>7</code></td></tr>
+<tr><td><code>len(s)</code></td><td>Довжина рядка або списку</td><td><code>len("Python")</code></td><td><code>6</code></td></tr>
+<tr><td><code>round(x, n)</code></td><td>Округлення до $n$ знаків</td><td><code>round(3.756, 1)</code></td><td><code>3.8</code></td></tr>
+<tr><td><code>math.sqrt(x)</code></td><td>Квадратний корінь ($\sqrt{x}$)</td><td><code>math.sqrt(16)</code></td><td><code>4.0</code> (float)</td></tr>
+<tr><td><code>math.floor(x)</code> / <code>math.ceil(x)</code></td><td>Округлення вниз / вгору</td><td><code>math.floor(3.7)</code> / <code>math.ceil(3.1)</code></td><td><code>3</code> / <code>4</code></td></tr>
+</table>
+
+<div class="task">
+<strong>Швидка перевірка.</strong> Що поверне вираз <code>pow(abs(-3), 2)</code>?
+<div style="display:flex; gap:10px; align-items:center; margin-top:8px;">
+<input id="qbuiltin" type="text" placeholder="Введіть число..." style="max-width:200px;">
+<button class="alt" onclick="checkBuiltin()">Перевірити</button>
+</div>
+<span id="builtinResult"></span>
+</div>
+</section>
+
+<section class="card" id="functions">
+<h2>2. Створення власних функцій (def та return)</h2>
+<p>У Python функції оголошуються за допомогою ключового слова <code>def</code>. Тип повернення вказувати не потрібно (Python визначає його динамічно). Дуже важливими є **відступи (4 пробіли)** для позначення блоку коду всередині функції!</p>
+
+<pre><code><span class="kw">def</span> <span class="fn">назва_функції</span>(параметр1, параметр2):
+    <span class="cm"># Блок коду функції (обов'язково з відступом!)</span>
+    <span class="kw">return</span> результат  <span class="cm"># Повернення значення</span></code></pre>
+
+<h3>Приклад: Функція обчислення площі прямокутника</h3>
+<pre><code><span class="cm"># Оголошення функції</span>
+<span class="kw">def</span> <span class="fn">get_area</span>(a, b):
+    <span class="kw">return</span> a * b  <span class="cm"># Повертаємо результат множення</span>
+
+<span class="cm"># Виклики функції з різними аргументами</span>
+x = <span class="num">5</span>
+y = <span class="num">10</span>
+area = <span class="fn">get_area</span>(x, y)  <span class="cm"># Виклик функції</span>
+<span class="fn">print</span>(<span class="str">f"Площа прямокутника: {area}"</span>)  <span class="cm"># Виведе: 50</span>
+
+<span class="fn">print</span>(<span class="str">"Площа 3x4:"</span>, <span class="fn">get_area</span>(<span class="num">3</span>, <span class="num">4</span>))  <span class="cm"># Виведе: 12</span></code></pre>
+
+<p class="note"><b>Запам'ятай:</b> Виконання функції припиняється одразу після того, як спрацює оператор <code>return</code>. Будь-який код після нього виконуватися не буде.</p>
+</section>
+
+<section class="card" id="none">
+<h2>3. Функції без повернення значення (значення None)</h2>
+<p>Якщо функція лише виконує дію (наприклад, виводить текст на екран) і не містить оператора <code>return</code> (або містить порожній <code>return</code>), вона повертає спеціальне значення <code>None</code> (аналог <code>void</code> у C++).</p>
+
+<div class="grid">
+<div>
+<h3>Функція зі значенням (return)</h3>
+<pre><code><span class="kw">def</span> <span class="fn">cube</span>(x):
+    <span class="kw">return</span> x ** <span class="num">3</span>
+
+<span class="cm"># Можна зберегти у змінну або вивести:</span>
+ans = <span class="fn">cube</span>(<span class="num">3</span>)  <span class="cm"># ans = 27</span>
+<span class="fn">print</span>(<span class="fn">cube</span>(<span class="num">3</span>))  <span class="cm"># Виведе: 27</span></code></pre>
+</div>
+
+<div>
+<h3>Процедурна функція (повертає None)</h3>
+<pre><code><span class="kw">def</span> <span class="fn">print_line</span>():
+    <span class="fn">print</span>(<span class="str">"-"</span> * <span class="num">20</span>)
+
+<span class="cm"># Виклик як окрема команда:</span>
+<span class="fn">print_line</span>()
+
+res = <span class="fn">print_line</span>()
+<span class="fn">print</span>(res)  <span class="cm"># Виведе: None</span></code></pre>
+</div>
+</div>
+
+<div class="teacher">
+<b>Для вчителя:</b> Поясніть учням, що якщо спробувати присвоїти результат роботи функції <code>print()</code> або власної процедурної функції у змінну, ця змінна отримати значення <code>None</code>. В Python все є об'єктом, і навіть "відсутність значення" має свій тип <code>NoneType</code>.
+</div>
+</section>
+
+<section class="card" id="params">
+<h2>4. Передача аргументів та значення за замовчуванням</h2>
+<p>В Python немає явних вказівників чи амперсандів (як <code>&amp;</code> у C++), але поведінка параметрів залежить від того, чи є тип даних <b>змінюваним (mutable)</b> чи <b>незмінюваним (immutable)</b>.</p>
+
+<table>
+<tr><th>Тип даних</th><th>Приклади</th><th>Передача у функцію</th><th>Чи змінює оригінал?</th></tr>
+<tr><td><b>Незмінювані (Immutable)</b></td><td><code>int</code>, <code>float</code>, <code>str</code>, <code>tuple</code>, <code>bool</code></td><td>Передаються як копія значення</td><td>❌ Ні</td></tr>
+<tr><td><b>Змінювані (Mutable)</b></td><td><code>list</code>, <code>dict</code>, <code>set</code></td><td>Передається посилання на об'єкт</td><td>✅ Так! Всі зміни видно зовні</td></tr>
+</table>
+
+<h3>Аргументи за замовчуванням (Default Arguments)</h3>
+<p>Ви можете задати значення параметра за замовчуванням. Якщо під час виклику параметр не передано, буде використано це значення:</p>
+<pre><code><span class="kw">def</span> <span class="fn">say_hello</span>(name=<span class="str">"Гость"</span>):
+    <span class="fn">print</span>(<span class="str">f"Привіт, {name}!"</span>)
+
+<span class="fn">say_hello</span>(<span class="str">"Олексій"</span>)  <span class="cm"># Привіт, Олексій!</span>
+<span class="fn">say_hello</span>()          <span class="cm"># Привіт, Гость!</span></code></pre>
+</section>
+
+<section class="card" id="scope">
+<h2>5. Область видимості (локальні та глобальні змінні)</h2>
+<p>Змінні, створені всередині функції, є **локальними** і доступні тільки в ній. Змінні, створені поза функціями — **глобальні**.</p>
+<p>Щоб **змінити** значення глобальної змінної всередині функції, використовують ключеве слово <code>global</code>.</p>
+
+<pre><code>g = <span class="num">10</span>  <span class="cm"># Глобальна змінна</span>
+
+<span class="kw">def</span> <span class="fn">read_global</span>():
+    <span class="fn">print</span>(<span class="str">"Глобальна g:"</span>, g)  <span class="cm"># Читати глобальну змінну можна вільно</span>
+
+<span class="kw">def</span> <span class="fn">modify_global</span>():
+    <span class="kw">global</span> g  <span class="cm"># Дозволяє змінювати глобальну змінну g</span>
+    g = <span class="num">20</span>
+
+<span class="kw">def</span> <span class="fn">local_demo</span>():
+    l = <span class="num">5</span>  <span class="cm"># Локальна змінна</span>
+    <span class="fn">print</span>(l)
+
+<span class="fn">read_global</span>()    <span class="cm"># 10</span>
+<span class="fn">modify_global</span>()
+<span class="fn">read_global</span>()    <span class="cm"># 20</span>
+<span class="cm"># print(l)  -> ПОМИЛКА NameError! Змінна 'l' тут не існує.</span></code></pre>
+</section>
+
+<section class="card" id="practice">
+<h2>6. Практика — пишемо самі</h2>
+
+<div class="task">
+<strong>Завдання 1. Максимум з двох чисел.</strong> Напишіть функцію <code>get_max(a, b)</code>, яка повертає більше з двох чисел.
+<details>
+<summary>Розв'язок / Код для вчителя</summary>
+<pre><code><span class="kw">def</span> <span class="fn">get_max</span>(a, b):
+    <span class="kw">if</span> a &gt; b:
+        <span class="kw">return</span> a
+    <span class="kw">else</span>:
+        <span class="kw">return</span> b
+
+<span class="cm"># Короткий варіант:</span>
+<span class="cm"># def get_max(a, b):</span>
+<span class="cm">#     return a if a > b else b</span></code></pre>
+</details>
+</div>
+
+<div class="task">
+<strong>Завдання 2. Перевірка парності.</strong> Створіть функцію <code>is_even(n)</code>, яка повертає <code>True</code>, якщо число парне, і <code>False</code>, якщо ні.
+<details>
+<summary>Розв'язок / Код для вчителя</summary>
+<pre><code><span class="kw">def</span> <span class="fn">is_even</span>(n):
+    <span class="kw">return</span> n % <span class="num">2</span> == <span class="num">0</span></code></pre>
+</details>
+</div>
+
+<div class="task">
+<strong>Завдання 3. Привіт автору з параметром за замовчуванням.</strong> Напишіть функцію <code>say_hello(name="Друг")</code>, яка виводить рядок <code>"Вітаю, <ім'я>!"</code>.
+<details>
+<summary>Розв'язок / Код для вчителя</summary>
+<pre><code><span class="kw">def</span> <span class="fn">say_hello</span>(name=<span class="str">"Друг"</span>):
+    <span class="fn">print</span>(<span class="str">f"Вітаю, {name}!"</span>)</code></pre>
+</details>
+</div>
+
+<div class="task">
+<strong>Завдання 4. Модифікація списку.</strong> Створіть функцію <code>double_elements(lst)</code>, яка приймає список чисел та збільшує кожен його елемент у 2 рази (змінює початковий список).
+<details>
+<summary>Розв'язок / Код для вчителя</summary>
+<pre><code><span class="kw">def</span> <span class="fn">double_elements</span>(lst):
+    <span class="kw">for</span> i <span class="kw">in</span> <span class="fn">range</span>(<span class="fn">len</span>(lst)):
+        lst[i] *= <span class="num">2</span>
+
+<span class="cm"># Перевірка:</span>
+nums = [<span class="num">1</span>, <span class="num">2</span>, <span class="num">3</span>]
+<span class="fn">double_elements</span>(nums)
+<span class="fn">print</span>(nums)  <span class="cm"># [2, 4, 6]</span></code></pre>
+</details>
+</div>
+</section>
+
+<section class="card" id="test">
+<h2>7. Міні-тест</h2>
+
+<p><b>1. Яким ключевим словом оголошуються функції в Python?</b></p>
+<label><input type="radio" name="q1" value="a"> <code>function</code></label><br>
+<label><input type="radio" name="q1" value="b"> <code>def</code></label><br>
+<label><input type="radio" name="q1" value="c"> <code>void</code></label>
+
+<p><b>2. Що поверне функція, якщо в ній немає оператора <code>return</code>?</b></p>
+<label><input type="radio" name="q2" value="a"> <code>0</code></label><br>
+<label><input type="radio" name="q2" value="b"> <code>False</code></label><br>
+<label><input type="radio" name="q2" value="c"> <code>None</code></label>
+
+<p><b>3. Що потрібно використати, щоб змінити значення глобальної змінної всередині функції?</b></p>
+<label><input type="radio" name="q3" value="a"> Ключове слово <code>global</code></label><br>
+<label><input type="radio" name="q3" value="b"> Символ <code>&amp;</code> перед назвою змінної</label><br>
+<label><input type="radio" name="q3" value="c"> Ключове слово <code>var</code></label>
+
+<p><b>4. Що буде результатом виконання виклику <code>len([1, 2, 3])</code>?</b></p>
+<label><input type="radio" name="q4" value="a"> <code>3</code></label><br>
+<label><input type="radio" name="q4" value="b"> <code>6</code></label><br>
+<label><input type="radio" name="q4" value="c"> <code>2</code></label><br><br>
+
+<button onclick="quiz()">Перевірити тест</button>
+<p id="quizResult"></p>
+</section>
+
+<section class="card" id="final">
+<h2>8. Підсумкова програма</h2>
+<p>Напишіть програму, яка містить функцію <code>power(base, exp)</code> для обчислення ступеня числа за допомогою циклу або рекурсії (наприклад, $2^3 = 8$).</p>
+
+<details>
+<summary>Рішення для вчителя (Цикл та Рекурсія)</summary>
+<pre><code><span class="cm"># Варіант 1: Через цикл for</span>
+<span class="kw">def</span> <span class="fn">power</span>(base, exp):
+    res = <span class="num">1</span>
+    <span class="kw">for</span> _ <span class="kw">in</span> <span class="fn">range</span>(exp):
+        res *= base
+    <span class="kw">return</span> res
+
+<span class="cm"># Варіант 2: Рекурсивний підхід</span>
+<span class="kw">def</span> <span class="fn">power_rec</span>(base, exp):
+    <span class="kw">if</span> exp == <span class="num">0</span>:
+        <span class="kw">return</span> <span class="num">1</span>
+    <span class="kw">return</span> base * <span class="fn">power_rec</span>(base, exp - <span class="num">1</span>)
+
+<span class="cm"># Основна частина програми</span>
+a = <span class="fn">int</span>(<span class="fn">input</span>(<span class="str">"Основа: "</span>))
+b = <span class="fn">int</span>(<span class="fn">input</span>(<span class="str">"Показник: "</span>))
+
+<span class="fn">print</span>(<span class="str">f"Результат ({a}^{b}):"</span>, <span class="fn">power</span>(a, b))</code></pre>
+<p><b>Що перевіряємо:</b> синтаксис <code>def</code>, роботу оператора <code>return</code>, циклу <code>for</code> або базового випадку рекурсії, а також введення/виведення даних.</p>
+</details>
+</section>
+
+<section class="card">
+<h2>9. Що учень має знати після уроку <span class="pill">checklist</span></h2>
+<label><input type="checkbox"> як оголошувати функцію за допомогою <code>def</code> та повертати значення через <code>return</code></label><br>
+<label><input type="checkbox"> яке значення повертають функції за замовчуванням (<code>None</code>)</label><br>
+<label><input type="checkbox"> як використовувати вбудовані функції (<code>len</code>, <code>abs</code>, <code>pow</code>) та модуль <code>math</code></label><br>
+<label><input type="checkbox"> як працюють аргументи за замовчуванням (<code>def fn(arg="value"):</code>)</label><br>
+<label><input type="checkbox"> як передаються змінювані (списки) та незмінювані (числа, рядки) типи у функції</label><br>
+<label><input type="checkbox"> різницю між локальними та глобальними змінними та призначення <code>global</code></label>
+</section>
+
+</main>
+
+<footer>Інтерактивний навчальний конспект • Python 3: урок «Функції»</footer>
+
+<script>
+function checkBuiltin(){
+    const v = document.getElementById('qbuiltin').value.trim();
+    const r = document.getElementById('builtinResult');
+    if(v === '9'){
+        r.textContent = '✓ Правильно! abs(-3) = 3, а pow(3, 2) = 9.';
+        r.className = 'ok';
+    } else {
+        r.textContent = 'Спробуй ще. Підказка: спочатку abs(-3), потім pow(3, 2).';
+        r.className = 'bad';
+    }
+}
+
+function quiz(){
+    let s = 0;
+    const a = document.querySelector('input[name=q1]:checked');
+    const b = document.querySelector('input[name=q2]:checked');
+    const c = document.querySelector('input[name=q3]:checked');
+    const d = document.querySelector('input[name=q4]:checked');
+    
+    if(a && a.value === 'b') s++;
+    if(b && b.value === 'c') s++;
+    if(c && c.value === 'a') s++;
+    if(d && d.value === 'a') s++;
+    
+    const r = document.getElementById('quizResult');
+    r.textContent = 'Результат: ' + s + '/4' + (s === 4 ? ' — чудово! Ти засвоїв тему!' : ' — переглянь теорію та спробуй ще раз.');
+    r.className = s === 4 ? 'ok' : 'bad';
+}
+</script>
+</body>
+</html>
