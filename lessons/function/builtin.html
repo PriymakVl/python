@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="uk">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>1. Вбудовані функції та модуль math</title>
+    <link rel="stylesheet" href="https://unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-mocha.css">
+    <link rel="stylesheet" href="../assets/theory.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="wrap hero">
+            <div>
+                <h1>Функції в Python</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+
+        <section class="card" id="math">
+            <h2>1. Вбудовані функції та модуль math</h2>
+            <p><b>Функція</b> — це ізольований блок коду, який приймає аргументи, виконує обчислення та <b>повертає
+                результат</b>. У Python є безліч готових вбудованих функцій. Додаткові математичні інструменти знаходяться
+                в модулі <code>math</code>, який підключають через <code>import math</code>.</p>
+
+            <table>
+                <tr>
+                    <th>Функція / Модуль</th>
+                    <th>Що робить</th>
+                    <th>Приклад</th>
+                    <th>Результат</th>
+                </tr>
+                <tr>
+                    <td><code>pow(x, y)</code></td>
+                    <td>Підношення до степеня ($x^y$)</td>
+                    <td><code>pow(5, 2)</code></td>
+                    <td><code>25</code></td>
+                </tr>
+                <tr>
+                    <td><code>abs(x)</code></td>
+                    <td>Модуль числа ($|x|$)</td>
+                    <td><code>abs(-7)</code></td>
+                    <td><code>7</code></td>
+                </tr>
+                <tr>
+                    <td><code>len(s)</code></td>
+                    <td>Довжина рядка або списку</td>
+                    <td><code>len("Python")</code></td>
+                    <td><code>6</code></td>
+                </tr>
+                <tr>
+                    <td><code>round(x, n)</code></td>
+                    <td>Округлення до $n$ знаків</td>
+                    <td><code>round(3.756, 1)</code></td>
+                    <td><code>3.8</code></td>
+                </tr>
+                <tr>
+                    <td><code>math.sqrt(x)</code></td>
+                    <td>Квадратний корінь ($\sqrt{x}$)</td>
+                    <td><code>math.sqrt(16)</code></td>
+                    <td><code>4.0</code> (float)</td>
+                </tr>
+                <tr>
+                    <td><code>math.floor(x)</code> / <code>math.ceil(x)</code></td>
+                    <td>Округлення вниз / вгору</td>
+                    <td><code>math.floor(3.7)</code> / <code>math.ceil(3.1)</code></td>
+                    <td><code>3</code> / <code>4</code></td>
+                </tr>
+            </table>
+        </section>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+</body>
+
+</html>

@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="uk">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Pyton - cтворення власних функцій</title>
+    <link rel="stylesheet" href="https://unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-mocha.css">
+    <link rel="stylesheet" href="../assets/css/theory.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="wrap hero">
+            <div>
+                <h1>Pyton - cтворення власних функцій</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <section class="card" id="functions">
+            <h2>2. Створення власних функцій</h2>
+
+            <ul class="func-rules">
+                <li>Оголошуються за допомогою ключового слова <code>def</code>.</li>
+                <li>Після назви функції ставляться круглі дужки <code>()</code> та двокрапка <code>:</code>.</li>
+                <li>Тип даних вказувати не потрібно — Python визначає його автоматично.</li>
+                <li>Увесь код усередині функції пишеться з <b>відступом (4 пробіли)</b>.</li>
+            </ul>
+
+            <pre><code class="language-python">def назва_функції():
+    # Блок коду функції (обов'язково з відступом!)
+    дії_всередині_функції</code></pre>
+
+            <h3>Приклад: Функція обчислення суми двох чисел</h3>
+            <pre><code class="language-python"># Оголошення функції без аргументів
+def calculate_sum():
+    a = float(input("Введіть перше число: "))
+    b = float(input("Введіть друге число: "))
+    print("Сума чисел:", a + b)
+
+# Виклик функції
+calculate_sum()</code></pre>
+
+            <p class="note"><b>Запам'ятай:</b> Саме оголошення функції через <code>def</code> ще не запускає її код.
+                Щоб функція спрацювала, її потрібно викликати за назвою: <code>calculate_sum()</code>.</p>
+        </section>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+</body>
+
+</html>

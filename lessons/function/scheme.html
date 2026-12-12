@@ -1,0 +1,64 @@
+<!doctype html>
+<html lang="uk">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Схема роботи функції в Python</title>
+    <link rel="stylesheet" href="../assets/css/theory.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="wrap hero">
+            <h1>Схема роботи функції в Python</h1>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <section class="card" id="function-scheme">
+            <h2>Як працює функція?</h2>
+
+            <div class="scheme-layout">
+                <!-- Велике зображення схеми (зменшене по висоті через inline style) -->
+                <div class="scheme-image-box">
+                    <img src="../assets/img/scheme_function_ua.webp" alt="Схема роботи функції в Python" class="responsive-img" style="max-height: 500px; width: auto;">
+                </div>
+
+                <!-- Просте пояснення для початківців (знизу зображення) -->
+                <div class="scheme-explanation">
+                    <h3>Основні етапи зі схеми:</h3>
+                    <ul class="simple-steps">
+                        <li>
+                            <span class="badge">1</span>
+                            <div>
+                                <strong>Створення функції (<code>def add_numbers():</code>)</strong>
+                                <p>Python читає функцію та просто <b>запам'ятовує</b> її код у пам'яті, але поки що не виконує.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="badge">2</span>
+                            <div>
+                                <strong>Виклик функції (<code>add_numbers()</code>)</strong>
+                                <p>Коли в програмі зустрічається назва функції з дужками — Python <b>запускає</b> збережений код.</p>
+                            </div>
+                        </li>
+                        <li>
+                            <span class="badge">3</span>
+                            <div>
+                                <strong>Повторний виклик (<code>add_numbers()</code>)</strong>
+                                <p>На схемі функцію викликали двічі, тому її код виконався двічі (у консоль вивелось 30 та 30).</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+</body>
+
+</html>
