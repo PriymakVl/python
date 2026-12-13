@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="uk">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Python - числові типи даних</title>
+    <link rel="stylesheet" href="https://unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-mocha.css">
+    <link rel="stylesheet" href="../assets/css/theory.css">
+    <style>
+        .teacher {
+            background: #fffbeb;
+            border-left: 4px solid #f59e0b;
+            padding: 14px 16px;
+            border-radius: 8px;
+            margin-top: 20px;
+            margin-bottom: 0;
+            font-size: 14.5px;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="wrap hero">
+            <div>
+                <h1>Python - числові типи даних</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <section class="card" id="numbers">
+            <h2>Числові типи даних</h2>
+            <p class="intro-text">Python автоматично визначає числовий тип під час присвоєння значення:</p>
+
+            <h3>Особливості типів</h3>
+            <ul class="func-rules">
+                <li><code>int</code> — не має обмеження за розміром (довга арифметика за замовчуванням).</li>
+                <li><code>float</code> — дійсні числа, мають обмежену точність (64-біт за стандартом IEEE 754).</li>
+                <li><code>complex</code> — для математичних обчислень із дійсною та уявною частиною.</li>
+            </ul>
+
+            <pre><code class="language-python">x = 100               # int
+big_num = 10 ** 100   # int (довільна точність)
+pi = 3.14159          # float
+z = 2 + 3j            # complex
+
+print(type(x))        # &lt;class 'int'&gt;
+print(type(pi))       # &lt;class 'float'&gt;</code></pre>
+
+            <p class="teacher"><b>Зауваження:</b> При діленні двох <code>int</code> через оператор <code>/</code> результат завжди буде типу <code>float</code>! Для цілочисельного ділення використовуйте <code>//</code>.</p>
+        </section>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+</body>
+
+</html>

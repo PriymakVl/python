@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="uk">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Python - приведення типів (Type Casting)</title>
+    <link rel="stylesheet" href="https://unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-mocha.css">
+    <link rel="stylesheet" href="../assets/css/theory.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="wrap hero">
+            <div>
+                <h1>Python - приведення типів (Type Casting)</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <section class="card" id="casting">
+            <h2>Приведення типів (Type Casting)</h2>
+            <p class="intro-text">Для явного перетворення типів використовуються функції-конструктори: <code>int()</code>, <code>float()</code>, <code>str()</code>, <code>list()</code>, <code>bool()</code>.</p>
+
+            <pre><code class="language-python"># Перетворення рядка на число
+num_str = "123"
+num_int = int(num_str)  # 123 (int)
+
+# Перетворення числа на рядок
+text = str(45.67)       # "45.67" (str)
+
+# Перетворення дробу на ціле (відкидає дробову частину)
+pi_int = int(3.99)      # 3</code></pre>
+        </section>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+</body>
+
+</html>

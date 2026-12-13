@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="uk">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Python - рядки (str)</title>
+    <link rel="stylesheet" href="https://unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-mocha.css">
+    <link rel="stylesheet" href="../assets/css/theory.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="wrap hero">
+            <div>
+                <h1>Python - рядки (str)</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <section class="card" id="strings">
+            <h2>Рядки (str)</h2>
+            <p class="intro-text">Текст у Python створюється за допомогою одинарних (<code>'</code>), подвійних (<code>"</code>) або потрійних (<code>"""</code>) лапок для багаторядкового тексту.</p>
+
+            <pre><code class="language-python">name = "Python"
+greeting = 'Привіт, ' + name
+multiline = """Це багаторядковий
+текстовий блок."""
+
+# f-рядки для форматування
+age = 20
+info = f"Ім'я: {name}, Вік: {age}"
+print(info)  # Виведе: Ім'я: Python, Вік: 20</code></pre>
+
+            <p class="note"><b>Порада:</b> Рядки в Python є <b>незмінними (immutable)</b>. Ви не можете змінити окремий символ у рядку за індексом.</p>
+        </section>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+</body>
+
+</html>

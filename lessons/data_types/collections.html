@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="uk">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Python - основні колекції</title>
+    <link rel="stylesheet" href="https://unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-mocha.css">
+    <link rel="stylesheet" href="../assets/css/theory.css">
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+        }
+        th, td {
+            border-bottom: 1px solid var(--line);
+            padding: 11px 12px;
+            text-align: left;
+        }
+        th {
+            background: #f1f5f9;
+            color: #0f172a;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="wrap hero">
+            <div>
+                <h1>Python - основні колекції</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <section class="card" id="collections">
+            <h2>Основні колекції</h2>
+            <p class="intro-text">Python має зручні вбудовані структури даних:</p>
+
+            <table>
+                <tr>
+                    <th>Тип</th>
+                    <th>Синтаксис</th>
+                    <th>Змінність</th>
+                    <th>Опис</th>
+                </tr>
+                <tr>
+                    <td><code>list</code></td>
+                    <td><code>[1, 2, "a"]</code></td>
+                    <td>Змінний (mutable)</td>
+                    <td>Упорядкована послідовність</td>
+                </tr>
+                <tr>
+                    <td><code>tuple</code></td>
+                    <td><code>(1, 2, "a")</code></td>
+                    <td>Незмінний (immutable)</td>
+                    <td>Незмінна послідовність</td>
+                </tr>
+                <tr>
+                    <td><code>set</code></td>
+                    <td><code>{1, 2, 3}</code></td>
+                    <td>Змінний</td>
+                    <td>Неупорядкована множина унікальних елементів</td>
+                </tr>
+                <tr>
+                    <td><code>dict</code></td>
+                    <td><code>{"key": "value"}</code></td>
+                    <td>Змінний</td>
+                    <td>Словник (пари ключ: значення)</td>
+                </tr>
+            </table>
+        </section>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+</body>
+
+</html>

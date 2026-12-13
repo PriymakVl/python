@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="uk">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Python - визначення типу та розміру об'єкта</title>
+    <link rel="stylesheet" href="https://unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-mocha.css">
+    <link rel="stylesheet" href="../assets/css/theory.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="wrap hero">
+            <div>
+                <h1>Python - визначення типу та розміру об'єкта</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <section class="card" id="type-func">
+            <h2>Визначення типу та розміру об'єкта</h2>
+            <p class="intro-text">За допомогою <code>type()</code> ви дізнаєтесь тип об'єкта, а через модуль <code>sys</code> та функцію <code>getsizeof()</code> — скільки байтів він займає у пам'яті.</p>
+
+            <pre><code class="language-python">import sys
+
+a = 10
+b = "Привіт!"
+c = [1, 2, 3, 4, 5]
+
+print(type(a))                   # &lt;class 'int'&gt;
+print(sys.getsizeof(a), "bytes") # Розмір у байтах
+print(sys.getsizeof(b), "bytes")
+print(sys.getsizeof(c), "bytes")</code></pre>
+        </section>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+</body>
+
+</html>

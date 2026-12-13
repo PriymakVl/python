@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="uk">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Python - логічний тип (bool)</title>
+    <link rel="stylesheet" href="https://unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-mocha.css">
+    <link rel="stylesheet" href="../assets/css/theory.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="wrap hero">
+            <div>
+                <h1>Python - логічний тип (bool)</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <section class="card" id="booleans">
+            <h2>Логічний тип (bool)</h2>
+            <p class="intro-text">Тип <code>bool</code> має два значення: <code>True</code> та <code>False</code> (пишуться з великої літери!).</p>
+
+            <pre><code class="language-python">is_active = True
+is_admin = False
+
+# Будь-яке порожнє значення оцінюється як False:
+print(bool(0))        # False
+print(bool(""))       # False
+print(bool([]))       # False
+print(bool(100))      # True</code></pre>
+        </section>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+</body>
+
+</html>

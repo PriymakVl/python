@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="uk">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Python - класифікація типів даних</title>
+    <link rel="stylesheet" href="https://unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-mocha.css">
+    <link rel="stylesheet" href="../assets/css/theory.css">
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+        }
+        th, td {
+            border-bottom: 1px solid var(--line);
+            padding: 11px 12px;
+            text-align: left;
+        }
+        th {
+            background: #f1f5f9;
+            color: #0f172a;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="wrap hero">
+            <div>
+                <h1>Python - класифікація типів даних</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <section class="card" id="intro">
+            <h2>Класифікація типів даних у Python</h2>
+            <p class="intro-text">У Python <b>все є об'єктом</b>. Змінна не прив'язана до конкретного типу даних — вона зберігає лише посилання на об'єкт у пам'яті.</p>
+
+            <table>
+                <tr>
+                    <th>Категорія</th>
+                    <th>Типи Python</th>
+                    <th>Опис та приклад</th>
+                </tr>
+                <tr>
+                    <td><b>Цілочисельні</b></td>
+                    <td><code>int</code></td>
+                    <td>Цілі числа будь-якої довжини (<code>10</code>, <code>-42</code>)</td>
+                </tr>
+                <tr>
+                    <td><b>Дійсні (дробові)</b></td>
+                    <td><code>float</code></td>
+                    <td>Числа з плаваючою крапкою (<code>3.14</code>, <code>-0.001</code>)</td>
+                </tr>
+                <tr>
+                    <td><b>Комплексні</b></td>
+                    <td><code>complex</code></td>
+                    <td>Числа з уявною частиною (<code>3 + 4j</code>)</td>
+                </tr>
+                <tr>
+                    <td><b>Текстові</b></td>
+                    <td><code>str</code></td>
+                    <td>Рядки символів у лапках (<code>"Привіт"</code>, <code>'Python'</code>)</td>
+                </tr>
+                <tr>
+                    <td><b>Логічні</b></td>
+                    <td><code>bool</code></td>
+                    <td>Значення істинності: <code>True</code> або <code>False</code></td>
+                </tr>
+                <tr>
+                    <td><b>Послідовності</b></td>
+                    <td><code>list</code>, <code>tuple</code>, <code>range</code></td>
+                    <td>Списки, кортежі та діапазони</td>
+                </tr>
+                <tr>
+                    <td><b>Словники та множини</b></td>
+                    <td><code>dict</code>, <code>set</code></td>
+                    <td>Пари ключ-значення та множини унікальних елементів</td>
+                </tr>
+            </table>
+
+            <p class="note"><b>Пам'ятай:</b> Python — це мова з <b>динамічною типізацією</b>. Вказувати тип змінної при оголошенні не потрібно.</p>
+        </section>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+</body>
+
+</html>
