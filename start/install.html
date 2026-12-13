@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Установка Python</title>
+    <link rel="stylesheet" href="https://unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-mocha.css">
+    <link rel="stylesheet" href="assets/start.css">
+
+</head>
+
+<body>
+
+    <header>
+        <div class="wrap hero">
+            <div>
+                <h1>Установка Python</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <!-- Блок 1: Пошаговая установка -->
+        <section class="card" id="install">
+            <h2>Пошаговая инструкция по установке</h2>
+            <p class="intro-text">
+                Чтобы начать писать и запускать программы на <b>Python</b>, необходимо установить на компьютер официальный интерпретатор языка.
+            </p>
+
+            <ul class="simple-steps install-steps">
+                <li>
+                    <span class="badge">1</span>
+                    <div>
+                        <strong>Загрузка интерпретатора</strong>
+                        <p>Для работы с языком нужно загрузить на компьютер специальную программу — интерпретатор Python.</p>
+                    </div>
+                </li>
+                <li>
+                    <span class="badge">2</span>
+                    <div>
+                        <strong>Официальный сайт</strong>
+                        <p>Скачать актуальную версию программы можно бесплатно с официального сайта <a href="https://www.python.org/" target="_blank" rel="noopener">python.org (Homepage)</a> в разделе <b>Downloads</b>.</p>
+                    </div>
+                </li>
+                <li>
+                    <span class="badge">3</span>
+                    <div>
+                        <strong>Запуск установщика</strong>
+                        <p>Запустите скачанный исполнительный файл установки (например, <code>python-3.x.x.exe</code> или <code>python.exe</code>).</p>
+                    </div>
+                </li>
+                <li>
+                    <span class="badge">4</span>
+                    <div>
+                        <strong>Настройка переменной PATH</strong>
+                        <p>При установке обязательно отметьте галочкой пункт <span class="path-highlight">Add python.exe to PATH</span> — добавление пути к файлу в переменную окружения Windows <code>PATH</code>.</p>
+                    </div>
+                </li>
+            </ul>
+
+            <p class="note note-warning">
+                <b>Важно:</b> Галочка <code>Add python.exe to PATH</code> находится в самом низу первого окна установщика. Если её не поставить, система не сможет запускать <code>python</code> из командной строки без указания полного пути к папке установки.
+            </p>
+        </section>
+
+        <!-- Блок 2: Проверка установки -->
+        <section class="card" id="verify">
+            <h2>Проверка успешной установки</h2>
+            <p class="intro-text">
+                После завершения работы установщика убедитесь, что система видит интерпретатор: откройте командную строку (<code>Win + R</code> → <code>cmd</code>) и выполните команду:
+            </p>
+
+            <div class="verify-box">
+                <div><span class="prompt">&gt; </span>python --version</div>
+                <div class="output">Python 3.13.0</div>
+            </div>
+
+            <p class="note">
+                <b>Готово!</b> Если в ответ отобразился номер версии Python, установка прошла успешно и можно переходить к написанию первой программы.
+            </p>
+        </section>
+
+    </main>
+
+</body>
+
+</html>

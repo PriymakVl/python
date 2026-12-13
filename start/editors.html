@@ -1,0 +1,263 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Редакторы и IDE для работы с Python</title>
+    <link rel="stylesheet" href="assets/start.css">
+    <style>
+        /* Стили для страницы редакторов Python */
+        .editors-catalog {
+            list-style: none;
+            margin: 0;
+            padding: 0;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 12px;
+        }
+
+        .editors-catalog li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #f8fafc;
+            border: 1px solid var(--line);
+            border-radius: 12px;
+            padding: 12px 16px;
+            font-size: 15px;
+            color: #0f172a;
+        }
+
+        .editors-catalog .badge {
+            margin-top: 0;
+        }
+
+        .editors-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+            margin-top: 16px;
+        }
+
+        .editor-card {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .editor-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .editor-header h3 {
+            margin: 0;
+        }
+
+        .license-badge {
+            font-size: 12px;
+            font-weight: 600;
+            padding: 3px 9px;
+            border-radius: 999px;
+            white-space: nowrap;
+        }
+
+        .license-badge.free {
+            background: #dcfce7;
+            color: #166534;
+            border: 1px solid #bbf7d0;
+        }
+
+        .license-badge.mixed {
+            background: #eef6fc;
+            color: var(--accent);
+            border: 1px solid #bfdbfe;
+        }
+
+        .editor-section-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: #1e293b;
+            margin: 10px 0 6px 0;
+        }
+
+        .editor-footer {
+            margin-top: auto;
+            padding-top: 14px;
+            border-top: 1px solid var(--line);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .platform-label {
+            font-size: 13.5px;
+            font-weight: 600;
+            color: #475569;
+        }
+
+        .editor-footer .tools-list {
+            margin-top: 0;
+        }
+
+        @media (max-width: 900px) {
+            .editors-catalog {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .editors-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 560px) {
+            .editors-catalog {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="wrap hero">
+            <div>
+                <h1>Редакторы и IDE для работы с Python</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <!-- Блок 1: Общий перечень редакторов -->
+        <section class="card" id="editors-list">
+            <h2>Перечень редакторов для работы с Python</h2>
+            <p class="intro-text">
+                Писать код на Python можно как в простых текстовых редакторах с подсветкой синтаксиса, так и в
+                полноценных средах разработки (IDE) с отладчиком и управлением проектами.
+            </p>
+
+            <ol class="editors-catalog">
+                <li><span class="badge">1</span><strong>IDLE</strong></li>
+                <li><span class="badge">2</span><strong>Visual Studio Code (VS Code)</strong></li>
+                <li><span class="badge">3</span><strong>PyCharm</strong></li>
+                <li><span class="badge">4</span><strong>Jupyter Notebook</strong></li>
+                <li><span class="badge">5</span><strong>Atom</strong></li>
+                <li><span class="badge">6</span><strong>Spyder</strong></li>
+                <li><span class="badge">7</span><strong>Thonny</strong></li>
+                <li><span class="badge">8</span><strong>Sublime Text</strong></li>
+                <li><span class="badge">9</span><strong>Vim / NeoVim</strong></li>
+            </ol>
+        </section>
+
+        <!-- Блок 2: Подробный разбор популярных сред -->
+        <section class="card" id="editors-details">
+            <h2>Подробный обзор популярных редакторов</h2>
+            <p class="intro-text">
+                Рассмотрим три наиболее востребованных инструмента для старта и повседневной разработки на Python:
+            </p>
+
+            <div class="editors-grid">
+                <!-- IDLE -->
+                <article class="domain-item editor-card">
+                    <div class="editor-header">
+                        <h3>IDLE</h3>
+                        <span class="license-badge free">Бесплатен</span>
+                    </div>
+                    <p>Стандартная IDE, поставляемая вместе с официальным дистрибутивом Python.</p>
+
+                    <div class="editor-section-title">Особенности:</div>
+                    <ul class="sub-list">
+                        <li>лёгкость в использовании — ничего не нужно дополнительно устанавливать;</li>
+                        <li>подсветка синтаксиса;</li>
+                        <li>встроенная интерактивная консоль для выполнения кода.</li>
+                    </ul>
+
+                    <div class="editor-footer">
+                        <span class="platform-label">Платформа:</span>
+                        <div class="tools-list">
+                            <code>Windows</code>
+                            <code>macOS</code>
+                            <code>Linux</code>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Visual Studio Code -->
+                <article class="domain-item editor-card">
+                    <div class="editor-header">
+                        <h3>Visual Studio Code (VS Code)</h3>
+                        <span class="license-badge free">Бесплатен</span>
+                    </div>
+                    <p>Лёгкий и гибкий редактор кода от Microsoft. Для полноценной работы требуется установка
+                        соответствующих расширений.</p>
+
+                    <div class="editor-section-title">Особенности:</div>
+                    <ul class="sub-list">
+                        <li>плагин Python добавляет функции автодополнения, подсветки синтаксиса и отладки;</li>
+                        <li>встроенная интеграция с Git;</li>
+                        <li>отличная поддержка виртуальных окружений.</li>
+                    </ul>
+
+                    <div class="editor-footer">
+                        <span class="platform-label">Платформа:</span>
+                        <div class="tools-list">
+                            <code>Windows</code>
+                            <code>macOS</code>
+                            <code>Linux</code>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- PyCharm -->
+                <article class="domain-item editor-card">
+                    <div class="editor-header">
+                        <h3>PyCharm</h3>
+                        <span class="license-badge mixed">Community / Pro</span>
+                    </div>
+                    <p>Мощная IDE от JetBrains, специально созданная для Python-разработки. Поддерживает автодополнение,
+                        отладку, управление проектами, тестирование и работу с фреймворками.</p>
+
+                    <div class="editor-section-title">Особенности:</div>
+                    <ul class="sub-list">
+                        <li>интеграция с системами контроля версий;</li>
+                        <li>удобное управление виртуальными окружениями;</li>
+                        <li>расширяемость через плагины.</li>
+                    </ul>
+
+                    <div class="editor-section-title">Версии:</div>
+                    <ul class="sub-list">
+                        <li><b>Community</b> — бесплатная версия для базовой разработки на Python;</li>
+                        <li><b>Professional</b> — платная версия с расширенной поддержкой веб-фреймворков и баз данных.
+                        </li>
+                    </ul>
+
+                    <div class="editor-footer">
+                        <span class="platform-label">Платформа:</span>
+                        <div class="tools-list">
+                            <code>Windows</code>
+                            <code>macOS</code>
+                            <code>Linux</code>
+                        </div>
+                    </div>
+                </article>
+            </div>
+
+            <p class="note">
+                <b>С чего начать:</b> для первых шагов и небольших учебных скриптов достаточно встроенного <b>IDLE</b>
+                или простого <b>Thonny</b>, а для более крупных проектов удобно перейти на <b>VS Code</b> или
+                <b>PyCharm</b>.
+            </p>
+        </section>
+
+    </main>
+
+</body>
+
+</html>

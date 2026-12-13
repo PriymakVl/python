@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Создание и запуск первого файла в Visual Studio Code</title>
+    <link rel="stylesheet" href="https://unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-mocha.css">
+    <link rel="stylesheet" href="assets/start.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="wrap hero">
+            <div>
+                <h1>Создание и запуск первого файла в Visual Studio Code</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <!-- Выбор интерпретатора и первый запуск -->
+        <section class="card" id="first-run">
+            <h2>Выбор интерпретатора и запуск первого файла</h2>
+            <p class="intro-text">
+                В VS Code удобнее всего работать не с одиночными файлами, а с целой папкой проекта. После открытия папки укажите редактору, какой версией Python запускать код.
+            </p>
+
+            <div class="domains-grid">
+                <div class="domain-item">
+                    <h3>Шаг 1. Откройте папку проекта</h3>
+                    <p>Выберите в верхнем меню <code>File → Open Folder...</code> (или <code>Ctrl + K</code>, затем <code>Ctrl + O</code>) и укажите папку, где будут храниться ваши скрипты.</p>
+                    <p>На панели проводника слева нажмите значок нового файла и создайте файл <code>main.py</code>.</p>
+                </div>
+
+                <div class="domain-item">
+                    <h3>Шаг 2. Выберите интерпретатор Python</h3>
+                    <p>Откройте палитру команд клавишами <code>Ctrl + Shift + P</code> и начните вводить команду:</p>
+                    <div class="tools-list">
+                        <code>Python: Select Interpreter</code>
+                    </div>
+                    <p style="margin-top: 10px;">Нажмите <code>Enter</code> и выберите в списке установленную версию Python (например, <code>Python 3.13</code>).</p>
+                </div>
+
+                <div class="domain-item">
+                    <h3>Шаг 3. Напишите и запустите код</h3>
+                    <p>Введите в файл <code>main.py</code> простую команду вывода текста и нажмите кнопку треугольника <b>Run Python File</b> в правом верхнем углу окна редактора.</p>
+                    <div class="verify-box">
+                        <div><span class="prompt">&gt;&gt;&gt;</span> print("Привет, VS Code!")</div>
+                        <div class="output">Привет, VS Code!</div>
+                    </div>
+                </div>
+
+                <div class="domain-item">
+                    <h3>Шаг 4. Настройте автосохранение</h3>
+                    <p>Чтобы не забывать нажимать <code>Ctrl + S</code> перед каждым запуском программы, включите автоматическое сохранение файлов:</p>
+                    <ul class="sub-list">
+                        <li>откройте меню <code>File</code> в верхней строке;</li>
+                        <li>поставьте галочку напротив пункта <code>Auto Save</code>.</li>
+                    </ul>
+                </div>
+            </div>
+
+            <p class="note">
+                <b>Совет:</b> Убедиться, что интерпретатор выбран правильно, можно по нижней синей/тёмной статусной строке VS Code — справа внизу будет отображаться номер активной версии Python.
+            </p>
+        </section>
+
+    </main>
+
+</body>
+
+</html>
