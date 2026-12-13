@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Python — методы работы со списком (list)</title>
+    <link rel="stylesheet" href="https://unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-mocha.css">
+    <link rel="stylesheet" href="../../assets/css/theory.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="wrap hero">
+            <div>
+                <h1>Python — методы работы со списком (list)</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <section class="card" id="list-methods-overview">
+            <h2>Основные методы и операции со списком</h2>
+            <p class="intro-text">Методы списка позволяют добавлять, удалять, искать и упорядочивать элементы прямо в существующем списке.</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Категория</th>
+                        <th>Метод / операция</th>
+                        <th>Описание действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><b>Добавление</b></td>
+                        <td><code>lst.append(x)</code></td>
+                        <td>Добавляет один элемент <code>x</code> в конец списка.</td>
+                    </tr>
+                    <tr>
+                        <td><b>Добавление</b></td>
+                        <td><code>lst.insert(i, x)</code></td>
+                        <td>Вставляет элемент <code>x</code> на позицию с индексом <code>i</code>, сдвигая остальные вправо.</td>
+                    </tr>
+                    <tr>
+                        <td><b>Добавление</b></td>
+                        <td><code>lst.extend(items)</code></td>
+                        <td>Добавляет в конец списка все элементы из другой коллекции (например, другого списка).</td>
+                    </tr>
+                    <tr>
+                        <td><b>Удаление</b></td>
+                        <td><code>lst.remove(x)</code></td>
+                        <td>Удаляет первый найденный элемент со значением <code>x</code>.</td>
+                    </tr>
+                    <tr>
+                        <td><b>Удаление</b></td>
+                        <td><code>lst.pop()</code></td>
+                        <td>Удаляет и возвращает последний элемент списка.</td>
+                    </tr>
+                    <tr>
+                        <td><b>Удаление</b></td>
+                        <td><code>lst.pop(i)</code></td>
+                        <td>Удаляет и возвращает элемент по указанному индексу <code>i</code>.</td>
+                    </tr>
+                    <tr>
+                        <td><b>Удаление</b></td>
+                        <td><code>lst.clear()</code></td>
+                        <td>Полностью очищает список, делая его пустым (<code>[]</code>).</td>
+                    </tr>
+                    <tr>
+                        <td><b>Поиск</b></td>
+                        <td><code>lst.index(x)</code></td>
+                        <td>Возвращает индекс первого вхождения элемента <code>x</code> в списке.</td>
+                    </tr>
+                    <tr>
+                        <td><b>Поиск</b></td>
+                        <td><code>lst.count(x)</code></td>
+                        <td>Подсчитывает, сколько раз элемент <code>x</code> встречается в списке.</td>
+                    </tr>
+                    <tr>
+                        <td><b>Поиск</b></td>
+                        <td><code>x in lst</code></td>
+                        <td>Проверяет наличие элемента <code>x</code> в списке (возвращает <code>True</code> или <code>False</code>).</td>
+                    </tr>
+                    <tr>
+                        <td><b>Сортировка</b></td>
+                        <td><code>lst.sort()</code></td>
+                        <td>Сортирует элементы списка по возрастанию (изменяет сам список).</td>
+                    </tr>
+                    <tr>
+                        <td><b>Сортировка</b></td>
+                        <td><code>lst.sort(reverse=True)</code></td>
+                        <td>Сортирует элементы списка по убыванию.</td>
+                    </tr>
+                    <tr>
+                        <td><b>Сортировка</b></td>
+                        <td><code>lst.reverse()</code></td>
+                        <td>Разворачивает порядок элементов в списке на обратный.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Пример использования методов</h3>
+            <pre><code class="language-python"># --- СОЗДАНИЕ ---
+lst = [1, 2, 3]
+
+# --- ДОБАВЛЕНИЕ ---
+lst.append(4)        # добавить в конец -> [1, 2, 3, 4]
+lst.insert(1, 10)    # вставить по индексу -> [1, 10, 2, 3, 4]
+lst.extend([5, 6])   # добавить несколько элементов -> [1, 10, 2, 3, 4, 5, 6]
+
+# --- УДАЛЕНИЕ ---
+lst.remove(10)       # удалить первое совпадение -> [1, 2, 3, 4, 5, 6]
+lst.pop()            # удалить последний -> [1, 2, 3, 4, 5]
+lst.pop(0)           # удалить по индексу -> [2, 3, 4, 5]
+lst.clear()          # очистить список -> []
+
+# --- ПОИСК ---
+lst = [2, 3, 4, 3, 5]
+lst.index(3)         # индекс элемента -> 1
+lst.count(3)         # количество повторений -> 2
+3 in lst             # проверка наличия (True/False) -> True
+
+# --- СОРТИРОВКА ---
+lst.sort()               # сортировка по возрастанию -> [2, 3, 3, 4, 5]
+lst.sort(reverse=True)   # по убыванию -> [5, 4, 3, 3, 2]
+lst.reverse()            # перевернуть список -> [2, 3, 3, 4, 5]</code></pre>
+
+            <p class="note"><b>Запомни:</b> методы <code>append()</code>, <code>insert()</code>, <code>extend()</code>, <code>remove()</code>, <code>clear()</code>, <code>sort()</code> и <code>reverse()</code> изменяют сам исходный список на месте и возвращают <code>None</code> — не нужно писать <code>lst = lst.sort()</code>.</p>
+        </section>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+</body>
+
+</html>

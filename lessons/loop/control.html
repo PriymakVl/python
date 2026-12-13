@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="uk">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Python - інструкції break та continue</title>
+    <link rel="stylesheet" href="https://unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-mocha.css">
+    <link rel="stylesheet" href="../assets/css/theory.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="wrap hero">
+            <div>
+                <h1>Python - інструкції break та continue</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <section class="card" id="control">
+            <h2>Інструкції break та continue</h2>
+            <p class="intro-text">У Python немає циклу <code>do-while</code>, проте перериванням та пропуском ітерацій можна керувати спеціальними інструкціями:</p>
+
+            <ul class="func-rules">
+                <li><code>break</code> — повністю та достроково зупиняє виконання циклу.</li>
+                <li><code>continue</code> — пропускає залишок поточної ітерації та одразу переходить до наступного кроку.</li>
+            </ul>
+
+            <pre><code class="language-python"># break — достроково завершує цикл
+while True:
+    password = input("Введіть пароль: ")
+    if password == "1234":
+        print("Доступ дозволено!")
+        break  # Вихід з циклу
+
+# continue — пропускає залишок поточного кроку та переходить до наступного
+for i in range(1, 6):
+    if i == 3:
+        continue  # Число 3 буде пропущено
+    print("Число:", i)</code></pre>
+
+            <p class="note"><b>Запам'ятай:</b> Інструкція <code>break</code> виводить програму за межі циклу, тоді як <code>continue</code> лише перериває поточне повторення та повертає керування на початок наступної ітерації.</p>
+        </section>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+</body>
+
+</html>

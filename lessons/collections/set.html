@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Python — множество (set)</title>
+    <link rel="stylesheet" href="https://unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-mocha.css">
+    <link rel="stylesheet" href="../assets/css/theory.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="wrap hero">
+            <div>
+                <h1>Python — множество (set)</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <section class="card" id="collection-set">
+            <h2>Множество (set)</h2>
+
+            <ul class="func-rules">
+                <li>Неупорядоченное изменяемое множество уникальных элементов.</li>
+                <li>Создаётся с помощью фигурных скобок <code>{}</code> (пустое множество — через <code>set()</code>).</li>
+                <li>Все дубликаты автоматически удаляются при создании и добавлении элементов.</li>
+                <li>Не поддерживает обращение по индексу, так как порядок элементов не фиксирован.</li>
+            </ul>
+
+            <h3>Пример: Удаление дубликатов и добавление элементов</h3>
+            <pre><code class="language-python"># Повторяющиеся числа автоматически удалятся
+unique_numbers = {1, 2, 2, 3, 3, 3}
+
+# Добавление нового элемента
+unique_numbers.add(4)
+
+print("Множество:", unique_numbers)</code></pre>
+
+            <p class="note"><b>Запомни:</b> <code>set</code> удобен, когда нужно быстро убрать повторяющиеся значения из набора данных.</p>
+        </section>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+</body>
+
+</html>

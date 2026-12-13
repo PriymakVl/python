@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="uk">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Python - цикл FOR та функція range()</title>
+    <link rel="stylesheet" href="https://unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-mocha.css">
+    <link rel="stylesheet" href="../assets/css/theory.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="wrap hero">
+            <div>
+                <h1>Python - цикл FOR та функція range()</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <section class="card" id="for">
+            <h2>Цикл FOR та функція range()</h2>
+            <p class="intro-text">Цикл <code>for</code> використовується для послідовного перебору елементів. Найчастіше його поєднують із функцією <code>range()</code>, яка генерує послідовність чисел.</p>
+
+            <ul class="func-rules">
+                <li>Замість фігурних дужок <code>{ }</code> у Python використовуються <b>відступи (4 пробіли)</b>.</li>
+                <li>Тіло циклу виділяється відступами після двокрапки <code>:</code>.</li>
+                <li>Верхня межа <code>stop</code> у <code>range()</code> <b>ніколи не включається</b> у діапазон.</li>
+            </ul>
+
+            <h3>Синтаксис range(stop):</h3>
+            <pre><code class="language-python"># Згенерує числа від 0 до 4 (5 не включається)
+for i in range(5):
+    print("Крок:", i)</code></pre>
+
+            <h3>Синтаксис range(start, stop, step):</h3>
+            <pre><code class="language-python"># Числа від 10 до 1 у зворотному порядку з кроком -2
+for i in range(10, 0, -2):
+    print("Зворотний відлік:", i)</code></pre>
+
+            <p class="note"><b>Запам'ятай:</b> Якщо потрібно згенерувати числа включно з верхньою межею (наприклад, від 10 до 20), вказуй значення на одиницю більше: <code>range(10, 21)</code>.</p>
+        </section>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+</body>
+
+</html>

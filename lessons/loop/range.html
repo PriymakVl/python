@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Python — функция range()</title>
+    <link rel="stylesheet" href="https://unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-mocha.css">
+    <link rel="stylesheet" href="../assets/css/theory.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="wrap hero">
+            <div>
+                <h1>Python — функция range()</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <section class="card" id="range">
+            <h2>Функция range() в Python</h2>
+            <p class="intro-text">Функция <code>range()</code> используется для генерации числовых последовательностей и позволяет удобно задавать диапазоны чисел.</p>
+
+            <ul class="func-rules">
+                <li>Используется для создания последовательности чисел.</li>
+                <li>Чаще всего применяется в цикле <code>for</code>.</li>
+                <li>Возвращает объект последовательности, а не список <code>list</code>.</li>
+                <li>Может принимать до <b>3 аргументов</b>:
+                    <ul>
+                        <li><b>1-й аргумент</b> — начало диапазона (<code>start</code>);</li>
+                        <li><b>2-й аргумент</b> — конец диапазона (<code>stop</code>);</li>
+                        <li><b>3-й аргумент</b> — шаг изменения чисел (<code>step</code>).</li>
+                    </ul>
+                </li>
+                <li>Начальное значение <b>включается</b> в диапазон.</li>
+                <li>Конечное значение <b>никогда не включается</b> в диапазон.</li>
+                <li>Шаг определяет, на сколько изменяется каждое следующее число.</li>
+            </ul>
+
+            <h3>1. Один аргумент: <code>range(stop)</code></h3>
+            <ul class="func-rules">
+                <li>Аргумент указывает конец диапазона (числа генерируются до <code>stop - 1</code>).</li>
+                <li>Диапазон по умолчанию начинается с <code>0</code>.</li>
+                <li>Шаг по умолчанию равен <code>1</code>.</li>
+            </ul>
+            <pre><code class="language-python">for i in range(5):
+    print(i)
+# Вывод: 0 1 2 3 4</code></pre>
+
+            <h3>2. Два аргумента: <code>range(start, stop)</code></h3>
+            <ul class="func-rules">
+                <li>Первый аргумент — начало диапазона (включается).</li>
+                <li>Второй аргумент — конец диапазона (числа генерируются до <code>stop - 1</code>).</li>
+                <li>Шаг по умолчанию равен <code>1</code>.</li>
+            </ul>
+            <pre><code class="language-python">for i in range(2, 6):
+    print(i)
+# Вывод: 2 3 4 5</code></pre>
+
+            <h3>3. Три аргумента: <code>range(start, stop, step)</code></h3>
+            <ul class="func-rules">
+                <li>Первый аргумент — начало диапазона (включается).</li>
+                <li>Второй аргумент — конец диапазона (не включается; при шаге <code>2</code> от <code>0</code> последнее число будет <code>10 - 2 = 8</code>).</li>
+                <li>Третий аргумент — шаг, на который изменяется число на каждой итерации.</li>
+            </ul>
+            <pre><code class="language-python">for i in range(0, 10, 2):
+    print(i)
+# Вывод: 0 2 4 6 8</code></pre>
+
+            <p class="note"><b>Совет:</b> Если нужно получить из <code>range()</code> обычный список чисел, оберните вызов в функцию <code>list()</code>, например: <code>list(range(0, 10, 2))</code> &rarr; <code>[0, 2, 4, 6, 8]</code>.</p>
+        </section>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+</body>
+
+</html>

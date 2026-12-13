@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Python — кортеж (tuple)</title>
+    <link rel="stylesheet" href="https://unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-mocha.css">
+    <link rel="stylesheet" href="../assets/css/theory.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="wrap hero">
+            <div>
+                <h1>Python — кортеж (tuple)</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <section class="card" id="collection-tuple">
+            <h2>Кортеж (tuple)</h2>
+
+            <ul class="func-rules">
+                <li>Упорядоченное неизменяемое хранилище элементов.</li>
+                <li>Создаётся с помощью круглых скобок <code>()</code>.</li>
+                <li>После создания кортежа нельзя добавить, удалить или заменить его элементы.</li>
+                <li>Доступ к элементам выполняется по индексу, как и в списке.</li>
+            </ul>
+
+            <h3>Пример: Хранение неизменяемых данных</h3>
+            <pre><code class="language-python"># Создание кортежа с координатами
+coordinates = (50.45, 30.52)
+
+print("Кортеж:", coordinates)
+print("Широта:", coordinates[0])
+print("Долгота:", coordinates[1])</code></pre>
+
+            <p class="note"><b>Запомни:</b> используй <code>tuple</code>, когда нужно защитить набор данных от случайного изменения.</p>
+        </section>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+</body>
+
+</html>

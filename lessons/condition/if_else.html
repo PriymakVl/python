@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="uk">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Python — Умовний оператор (if, elif, else)</title>
+    <link rel="stylesheet" href="https://unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-mocha.css">
+    <link rel="stylesheet" href="../assets/css/theory.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="wrap hero">
+            <div>
+                <h1>Python — Умовний оператор (if, elif, else)</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <section class="card" id="intro">
+            <h2>Що таке умовний оператор?</h2>
+
+            <p class="intro-text"><b>Умовний оператор (галуження)</b> дозволяє програмі приймати рішення: виконувати один блок коду чи інший залежно від того, чи є умова істинною (<code>True</code>) або хибною (<code>False</code>).</p>
+
+            <ul class="func-rules">
+                <li>Умови записуються за допомогою ключових слів <code>if</code>, <code>elif</code> та <code>else</code>.</li>
+                <li>Після кожної умови та після <code>else</code> обов’язково ставиться двокрапка <code>:</code>.</li>
+                <li>Усі блоки коду всередині умов визначаються <b>відступами (4 пробіли)</b>, а не фігурними дужками <code>{}</code>.</li>
+            </ul>
+
+            <h3>Синтаксис неповної форми</h3>
+            <pre><code class="language-python">if умова:
+    # блок коду, якщо умова True</code></pre>
+
+            <h3>Синтаксис повної форми</h3>
+            <pre><code class="language-python">if умова:
+    # блок коду, якщо умова True
+else:
+    # блок коду, якщо умова False</code></pre>
+
+            <h3>Приклад повної форми</h3>
+            <pre><code class="language-python">age = int(input("Введіть ваш вік: "))
+
+if age >= 18:
+    print("Доступ дозволено")
+else:
+    print("Доступ обмежено")</code></pre>
+
+            <h3>Множинне розгалуження (if — elif — else)</h3>
+            <p class="intro-text">Якщо потрібно перевірити кілька умов по черзі, використовується ключове слово <code>elif</code> (скорочення від <i>else if</i>):</p>
+            <pre><code class="language-python">score = int(input("Введіть ваш бал (1-12): "))
+
+if score >= 10:
+    print("Відмінно")
+elif score >= 7:
+    print("Добре")
+elif score >= 4:
+    print("Задовільно")
+else:
+    print("Потрібно попрацювати")</code></pre>
+
+            <p class="note"><b>Запам'ятай:</b> У конструкції <code>if — elif — else</code> умови перевіряються зверху вниз. Щойно одна з них виявляється істинною (<code>True</code>), виконується її блок, а решта перевірок пропускається.</p>
+        </section>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+</body>
+
+</html>

@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="uk">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Python — Конструкція match-case</title>
+    <link rel="stylesheet" href="https://unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-mocha.css">
+    <link rel="stylesheet" href="../assets/css/theory.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="wrap hero">
+            <div>
+                <h1>Python — Конструкція match-case</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <section class="card" id="match">
+            <h2>Конструкція match-case</h2>
+
+            <p class="intro-text">Починаючи з Python 3.10, для перевірки значення змінної замість багатьох <code>elif</code> можна використовувати зіставлення з шаблоном <code>match-case</code>.</p>
+
+            <ul class="func-rules">
+                <li>Після ключового слова <code>match</code> вказується змінна або вираз та ставиться двокрапка <code>:</code>.</li>
+                <li>Кожен варіант перевірки описується за допомогою <code>case значення:</code> з відступом.</li>
+                <li>Символ підкреслення <code>case _:</code> використовується як варіант за замовчуванням (аналог <code>else</code>), якщо жоден шаблон не підійшов.</li>
+            </ul>
+
+            <h3>Приклад: Визначення дня тижня</h3>
+            <pre><code class="language-python">day = 3
+
+match day:
+    case 1:
+        print("Понеділок")
+    case 2:
+        print("Вівторок")
+    case 3:
+        print("Середа")
+    case _:
+        print("Некоректний день")  # '_' означає варіант за замовчуванням (default)</code></pre>
+
+            <p class="note"><b>Зверніть увагу:</b> На відміну від C++, у Python конструкція <code>match-case</code> не потребує оператора <code>break</code> — виконується лише один відповідний блок.</p>
+        </section>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+</body>
+
+</html>

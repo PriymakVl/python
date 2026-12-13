@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Python — словарь (dict)</title>
+    <link rel="stylesheet" href="https://unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-mocha.css">
+    <link rel="stylesheet" href="../../assets/css/theory.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="wrap hero">
+            <div>
+                <h1>Python — словарь (dict)</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <section class="card" id="collection-dict">
+            <h2>Словарь (dict)</h2>
+
+            <ul class="func-rules">
+                <li>Хранилище пар <code>ключ: значение</code> с быстрым доступом по ключу.</li>
+                <li>Создаётся с помощью фигурных скобок <code>{}</code>.</li>
+                <li>Ключи в словаре должны быть уникальными и неизменяемыми, а значения могут быть любыми и свободно меняться.</li>
+            </ul>
+
+            <h3>Пример: Карточка ученика</h3>
+            <pre><code class="language-python"># Создание словаря
+student = {
+    "name": "Алексей",
+    "age": 12,
+    "course": "Python"
+}
+
+# Изменение значения и добавление новой пары
+student["age"] = 13
+student["city"] = "Каменское"
+
+print("Словарь:", student)
+print("Имя ученика:", student["name"])</code></pre>
+
+            <p class="note"><b>Запомни:</b> в словаре данные ищут не по числовому индексу, а по понятному ключу — например, <code>student["name"]</code>.</p>
+        </section>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+</body>
+
+</html>

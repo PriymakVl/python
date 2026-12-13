@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Python — функции для работы со списком</title>
+    <link rel="stylesheet" href="https://unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-mocha.css">
+    <link rel="stylesheet" href="../../assets/css/theory.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="wrap hero">
+            <div>
+                <h1>Python — функции для работы со списком</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <section class="card" id="list-functions">
+            <h2>Встроенные функции для списков</h2>
+
+            <ul class="func-rules">
+                <li><code>len(lst)</code> — возвращает количество элементов в списке (его длину).</li>
+                <li><code>min(lst)</code> — находит и возвращает наименьший элемент списка.</li>
+                <li><code>max(lst)</code> — находит и возвращает наибольший элемент списка.</li>
+                <li><code>sum(lst)</code> — вычисляет и возвращает сумму всех числовых элементов списка.</li>
+            </ul>
+
+            <h3>Пример: Использование функций со списком чисел</h3>
+            <pre><code class="language-python">numbers = [15, 4, 23, 8, 42, 16]
+
+# Основные встроенные функции
+print("Длина списка:", len(numbers))       # 6
+print("Минимум:", min(numbers))            # 4
+print("Максимум:", max(numbers))           # 42
+print("Сумма элементов:", sum(numbers))    # 108</code></pre>
+
+            <p class="note"><b>Запомни:</b> функции <code>min()</code> и <code>max()</code> работают только со списками, элементы которых можно сравнить между собой (например, только числа или только строки), а <code>sum()</code> требует, чтобы все элементы были числами.</p>
+        </section>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+</body>
+
+</html>

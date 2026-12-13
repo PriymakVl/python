@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="uk">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Python - цикл із передумовою (WHILE)</title>
+    <link rel="stylesheet" href="https://unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-mocha.css">
+    <link rel="stylesheet" href="../assets/css/theory.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="wrap hero">
+            <div>
+                <h1>Python - цикл із передумовою (WHILE)</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <section class="card" id="while">
+            <h2>Цикл із передумовою (WHILE)</h2>
+            <p class="intro-text">Цикл виконується <b>поки</b> умова є істинною (<code>True</code>). Умова перевіряється перед кожною ітерацією.</p>
+
+            <ul class="func-rules">
+                <li>Умова записується після ключового слова <code>while</code>, а рядок завершується двокрапкою <code>:</code>.</li>
+                <li>Усередині циклу необхідно змінювати змінну умови, інакше цикл стане нескінченним.</li>
+                <li>Увесь код усередині циклу пишеться з <b>відступом (4 пробіли)</b>.</li>
+            </ul>
+
+            <pre><code class="language-python">i = 1
+while i &lt;= 5:
+    print("i =", i)
+    i += 1  # Змінюємо змінну умови, інакше цикл стане нескінченним!</code></pre>
+
+            <p class="note"><b>Запам'ятай:</b> Якщо умова від початку хибна (<code>False</code>), тіло циклу <b>жодного разу</b> не виконається!</p>
+        </section>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+</body>
+
+</html>

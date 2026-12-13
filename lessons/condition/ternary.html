@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="uk">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Python — Тернарний оператор</title>
+    <link rel="stylesheet" href="https://unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-mocha.css">
+    <link rel="stylesheet" href="../assets/css/theory.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="wrap hero">
+            <div>
+                <h1>Python — Тернарний оператор</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <section class="card" id="ternary">
+            <h2>Тернарний вираз (скорочений if-else)</h2>
+
+            <p class="intro-text">Тернарний оператор дозволяє записати просту конструкцію <code>if-else</code> в один рядок і одразу повернути потрібне значення. У Python він пишеться природно і близько до розмовної мови.</p>
+
+            <ul class="func-rules">
+                <li>Складається з трьох частин: значення при істинній умові, самої умови після <code>if</code> та значення після <code>else</code>.</li>
+                <li>Обидві гілки (<code>if</code> та <code>else</code>) у тернарному виразі є обов’язковими.</li>
+                <li>Двокрапки <code>:</code> у тернарному виразі не ставляться.</li>
+            </ul>
+
+            <h3>Синтаксис</h3>
+            <pre><code class="language-python">результат = значення_якщо_True if умова else значення_якщо_False</code></pre>
+
+            <h3>Приклад: Пошук більшого з двох чисел</h3>
+            <pre><code class="language-python">a = 10
+b = 25
+
+max_num = a if a > b else b
+print("Більше число:", max_num)</code></pre>
+
+            <p class="note"><b>Запам'ятай:</b> Використовуй тернарний оператор лише для коротких і простих умов. Якщо перевірок багато або всередині виконуються складні дії — краще застосувати звичайний блок <code>if — elif — else</code>.</p>
+        </section>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+</body>
+
+</html>

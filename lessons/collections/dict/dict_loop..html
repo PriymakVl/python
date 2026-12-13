@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Python — перебор словаря в цикле</title>
+    <link rel="stylesheet" href="https://unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-mocha.css">
+    <link rel="stylesheet" href="../../assets/css/theory.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="wrap hero">
+            <div>
+                <h1>Python — перебор словаря в цикле</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <section class="card" id="dict-loop">
+            <h2>Перебор словаря (dict) в цикле</h2>
+
+            <ul class="func-rules">
+                <li>Словарь можно перебирать в цикле <code>for</code> по ключам, по значениям или по парам «ключ — значение».</li>
+                <li>По умолчанию цикл <code>for</code> по словарю проходит только по его ключам.</li>
+                <li>Для получения значений используется метод <code>.values()</code>.</li>
+                <li>Для одновременного получения ключа и значения применяется метод <code>.items()</code>.</li>
+            </ul>
+
+            <h3>Ключи</h3>
+            <pre><code class="language-python">for key in user:
+    print(key)</code></pre>
+
+            <h3>Значения</h3>
+            <pre><code class="language-python">for value in user.values():
+    print(value)</code></pre>
+
+            <h3>Ключ и значение</h3>
+            <pre><code class="language-python">for key, value in user.items():
+    print(key, value)</code></pre>
+
+            <p class="note"><b>Запомни:</b> метод <code>.items()</code> — самый удобный способ обхода словаря, когда в теле цикла нужны и сам ключ, и связанное с ним значение.</p>
+        </section>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+</body>
+
+</html>
+```[cite: 1, 2]

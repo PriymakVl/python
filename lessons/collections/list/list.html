@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Python — список (list)</title>
+    <link rel="stylesheet" href="https://unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-mocha.css">
+    <link rel="stylesheet" href="../../assets/css/theory.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="wrap hero">
+            <div>
+                <h1>Python — список (list)</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <section class="card" id="collection-list">
+            <h2>Список (list)</h2>
+
+            <ul class="func-rules">
+                <li>Упорядоченное изменяемое хранилище элементов, которое допускает дубликаты.</li>
+                <li>Создаётся с помощью квадратных скобок <code>[]</code>.</li>
+                <li>Элементы можно добавлять, изменять и удалять после создания списка.</li>
+                <li>Доступ к элементам выполняется по индексу (начиная с <code>0</code>).</li>
+            </ul>
+
+            <h3>Пример: Создание и изменение списка</h3>
+            <pre><code class="language-python"># Создание списка (допускаются одинаковые элементы)
+fruits = ["яблоко", "банан", "яблоко"]
+
+# Добавление и изменение элементов
+fruits.append("груша")
+fruits[1] = "апельсин"
+
+print("Список:", fruits)
+print("Первый элемент:", fruits[0])</code></pre>
+
+            <p class="note"><b>Запомни:</b> <code>list</code> — самая гибкая коллекция, когда порядок элементов важен и данные будут меняться во время работы программы.</p>
+        </section>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+</body>
+
+</html>

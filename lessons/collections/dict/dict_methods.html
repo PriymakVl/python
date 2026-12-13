@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Python — методы для работы со словарем (dict)</title>
+    <link rel="stylesheet" href="https://unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-mocha.css">
+    <link rel="stylesheet" href="../../assets/css/theory.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="wrap hero">
+            <div>
+                <h1>Python — методы для работы со словарем (dict)</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <section class="card" id="dict-methods-overview">
+            <h2>Основные методы и операции со словарем</h2>
+            <p class="intro-text">Методы словаря позволяют получать ключи, значения и пары «ключ–значение», обновлять данные, создавать копии и проверять наличие элементов.</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Категория</th>
+                        <th>Метод / операция</th>
+                        <th>Описание действия</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><b>Просмотр</b></td>
+                        <td><code>user.keys()</code></td>
+                        <td>Возвращает представление всех ключей словаря.</td>
+                    </tr>
+                    <tr>
+                        <td><b>Просмотр</b></td>
+                        <td><code>user.values()</code></td>
+                        <td>Возвращает представление всех значений словаря.</td>
+                    </tr>
+                    <tr>
+                        <td><b>Просмотр</b></td>
+                        <td><code>user.items()</code></td>
+                        <td>Возвращает представление всех пар <code>(ключ, значение)</code> в виде кортежей.</td>
+                    </tr>
+                    <tr>
+                        <td><b>Изменение</b></td>
+                        <td><code>user.update(other)</code></td>
+                        <td>Объединяет словарь с другим словарем <code>other</code> (добавляет новые ключи и обновляет существующие).</td>
+                    </tr>
+                    <tr>
+                        <td><b>Копирование</b></td>
+                        <td><code>user.copy()</code></td>
+                        <td>Создает и возвращает поверхностную копию словаря.</td>
+                    </tr>
+                    <tr>
+                        <td><b>Проверка</b></td>
+                        <td><code>key in user</code></td>
+                        <td>Проверяет наличие ключа <code>key</code> в словаре (возвращает <code>True</code> или <code>False</code>).</td>
+                    </tr>
+                    <tr>
+                        <td><b>Информация</b></td>
+                        <td><code>len(user)</code></td>
+                        <td>Возвращает количество пар «ключ–значение» (длину словаря).</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Пример использования методов</h3>
+            <pre><code class="language-python">user = {
+    "name": "Tom",
+    "age": 12
+}
+
+# ключи
+print(user.keys())      # dict_keys(['name', 'age'])
+
+# значения
+print(user.values())    # dict_values(['Tom', 12])
+
+# пары
+print(user.items())     # dict_items([('name', 'Tom'), ('age', 12)])
+
+# объединить
+user.update({"country": "Ukraine"})
+
+# копия
+new_user = user.copy()
+
+# Проверка ключа
+if "name" in user:
+    print("есть")
+
+# Длина словаря
+print(len(user))        # 3</code></pre>
+
+            <p class="note"><b>Запомни:</b> оператор <code>in</code> при работе со словарем по умолчанию ищет совпадение именно среди <b>ключей</b>, а не среди значений.</p>
+        </section>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+</body>
+
+</html>

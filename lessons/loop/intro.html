@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="uk">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Python - що таке цикл та порівняння FOR і WHILE</title>
+    <link rel="stylesheet" href="https://unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-mocha.css">
+    <link rel="stylesheet" href="../assets/css/theory.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="wrap hero">
+            <div>
+                <h1>Python - цикли та порівняння FOR і WHILE</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <section class="card" id="intro">
+            <h2>Що таке цикл?</h2>
+            <p class="intro-text"><b>Цикл</b> — це конструкція мови програмування, яка дозволяє багаторазово виконувати один і той самий блок коду.</p>
+
+            <div class="note">
+                <b>Запам'ятай:</b> У Python є 2 основні види циклів:
+                <ul class="func-rules" style="margin-top: 8px; margin-bottom: 0;">
+                    <li><code>for</code> — цикл для перебору елементів (послідовностей, діапазонів чи списків).</li>
+                    <li><code>while</code> — цикл із передумовою (виконується доти, доки умова залишається істинною).</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="card" id="compare">
+            <h2>Порівняння FOR та WHILE</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Цикл</th>
+                        <th>Коли використовувати</th>
+                        <th>Кількість повторів</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>for</code></td>
+                        <td>Відома кількість повторень або є послідовність/діапазон чисел</td>
+                        <td>Фіксована (0 або більше)</td>
+                    </tr>
+                    <tr>
+                        <td><code>while</code></td>
+                        <td>Кількість повторів невідома, виконуємо до настання умови</td>
+                        <td>Від 0 до нескінченності</td>
+                    </tr>
+                    <tr>
+                        <td><code>while True + break</code></td>
+                        <td>Потрібно виконати дію хоча б 1 раз (аналог do-while)</td>
+                        <td>Від 1 до нескінченності</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+</body>
+
+</html>

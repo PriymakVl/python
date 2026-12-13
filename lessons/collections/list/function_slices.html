@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Python — срезы списка</title>
+    <link rel="stylesheet" href="https://unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-mocha.css">
+    <link rel="stylesheet" href="../../assets/css/theory.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="wrap hero">
+            <div>
+                <h1>Python — срезы списка</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <section class="card" id="list-slices">
+            <h2>Срезы (Список)</h2>
+
+            <ul class="func-rules">
+                <li>Срезы позволяют получать часть списка.</li>
+                <li>С помощью срезов можно:
+                    <ul>
+                        <li>копировать элементы,</li>
+                        <li>изменять элементы,</li>
+                        <li>удалять элементы.</li>
+                    </ul>
+                </li>
+                <li>Срез не вызывает ошибку, если индексы выходят за границы.</li>
+                <li>Возвращает новый список.</li>
+            </ul>
+
+            <h3>Синтаксис</h3>
+            <pre><code class="language-python">list[start:stop:step]</code></pre>
+
+            <ul class="simple-steps">
+                <li>
+                    <span class="badge">1</span>
+                    <div>
+                        <strong><code>start</code></strong>
+                        <p>С какого индекса начать (включительно).</p>
+                    </div>
+                </li>
+                <li>
+                    <span class="badge">2</span>
+                    <div>
+                        <strong><code>stop</code></strong>
+                        <p>До какого индекса (НЕ включая).</p>
+                    </div>
+                </li>
+                <li>
+                    <span class="badge">3</span>
+                    <div>
+                        <strong><code>step</code></strong>
+                        <p>Шаг (по умолчанию <code>1</code>).</p>
+                    </div>
+                </li>
+            </ul>
+
+            <h3>Примеры</h3>
+            <pre><code class="language-python"># Список
+a = [0, 1, 2, 3, 4, 5]
+
+# Обычный срез
+print(a[1:4])  # [1, 2, 3]
+
+# Пропуск начала или конца
+print(a[:3])   # [0, 1, 2]
+print(a[3:])   # [3, 4, 5]
+
+# Копия списка
+b = a[:]       # полная копия
+
+# Шаг
+print(a[::2])  # [0, 2, 4]
+
+# Обратный список
+print(a[::-1]) # [5, 4, 3, 2, 1, 0]
+
+# Отрицательные индексы
+print(a[-3:])  # [3, 4, 5]
+print(a[:-2])  # [0, 1, 2, 3]
+
+# Изменение через срезы
+# Замена части списка
+a[1:3] = [10, 20]  # [0, 10, 20, 3, 4, 5]
+
+# Удаление элементов
+a[1:3] = []        # [0, 3, 4, 5]
+
+# Вставка элементов без удаления
+a[1:1] = [99, 88]  # [0, 99, 88, 1, 2, 3, 4, 5]</code></pre>
+
+            <p class="note"><b>Обрати внимание:</b> при вставке элементов через пустой срез <code>a[1:1] = [99, 88]</code> элементы вставляются перед указанным индексом без замены существующих значений (если применить к исходному списку <code>[0, 1, 2, 3, 4, 5]</code>, получится <code>[0, 99, 88, 1, 2, 3, 4, 5]</code>).</p>
+        </section>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+</body>
+
+</html>

@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="uk">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Python - перебір елементів списку циклом FOR</title>
+    <link rel="stylesheet" href="https://unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-mocha.css">
+    <link rel="stylesheet" href="../assets/css/theory.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="wrap hero">
+            <div>
+                <h1>Python - перебір елементів списку циклом FOR</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <section class="card" id="for-list">
+            <h2>Перебір елементів списку за допомогою циклу FOR</h2>
+            <p class="intro-text">У Python цикл <code>for</code> дозволяє проходити безпосередньо по всіх елементах списку по черзі, без потреби створювати лічильник вручну.</p>
+
+            <ul class="func-rules">
+                <li>На кожному кроці циклу змінна по черзі отримує значення наступного елемента зі списку.</li>
+                <li>Тіло циклу виділяється <b>відступами (4 пробіли)</b> після двокрапки <code>:</code>.</li>
+                <li>Якщо потрібно знати не лише значення елемента, а й його позицію, використовують функцію <code>enumerate()</code> або <code>range(len())</code>.</li>
+            </ul>
+
+            <h3>Прямий перебір елементів списку:</h3>
+            <pre><code class="language-python">fruits = ["яблуко", "банан", "вишня", "ківі"]
+
+# Змінна fruit по черзі приймає кожне значення зі списку
+for fruit in fruits:
+    print("Фрукт:", fruit)</code></pre>
+
+            <h3>Перебір елементів разом з індексами (enumerate):</h3>
+            <pre><code class="language-python">colors = ["червоний", "зелений", "синій"]
+
+# index отримує номер позиції (з 0), а color — сам елемент
+for index, color in enumerate(colors):
+    print(f"Індекс {index}: {color}")</code></pre>
+
+            <h3>Перебір за індексами через range(len()):</h3>
+            <pre><code class="language-python">numbers = [10, 20, 30, 40]
+
+# Зручно, коли потрібно змінювати елементи безпосередньо у списку
+for i in range(len(numbers)):
+    numbers[i] = numbers[i] * 2
+
+print("Оновлений список:", numbers)</code></pre>
+
+            <p class="note"><b>Запам'ятай:</b> Якщо тобі потрібно просто прочитати або вивести значення зі списку — використовуй прямий перебір <code>for item in my_list:</code>, він найпростіший та найзрозуміліший.</p>
+        </section>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+</body>
+
+</html>

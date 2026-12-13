@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Python — коллекции</title>
+    <link rel="stylesheet" href="https://unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-mocha.css">
+    <link rel="stylesheet" href="../assets/css/theory.css">
+    <style>
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 16px 0;
+        }
+        th, td {
+            border-bottom: 1px solid var(--line);
+            padding: 11px 12px;
+            text-align: left;
+        }
+        th {
+            background: #f1f5f9;
+            color: #0f172a;
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="wrap hero">
+            <div>
+                <h1>Python — коллекции</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <section class="card" id="collections">
+            <h2>Основные коллекции Python</h2>
+            <p class="intro-text"><b>Коллекция</b> — позволяет хранить несколько значений в одной переменной.</p>
+
+            <table>
+                <tr>
+                    <th>Коллекция</th>
+                    <th>Назначение</th>
+                </tr>
+                <tr>
+                    <td><code>list</code></td>
+                    <td>Упорядоченное изменяемое хранилище элементов, допускает дубликаты</td>
+                </tr>
+                <tr>
+                    <td><code>tuple</code></td>
+                    <td>Упорядоченное неизменяемое хранилище элементов</td>
+                </tr>
+                <tr>
+                    <td><code>set</code></td>
+                    <td>Неупорядоченное изменяемое множество уникальных элементов</td>
+                </tr>
+                <tr>
+                    <td><code>frozenset</code></td>
+                    <td>Неупорядоченное неизменяемое множество уникальных элементов</td>
+                </tr>
+                <tr>
+                    <td><code>dict</code></td>
+                    <td>Хранилище пар «ключ–значение» с быстрым доступом по ключу</td>
+                </tr>
+            </table>
+        </section>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+</body>
+
+</html>
