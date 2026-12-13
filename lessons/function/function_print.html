@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="uk">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Python - функція виведення даних print()</title>
+    <link rel="stylesheet" href="https://unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-mocha.css">
+    <link rel="stylesheet" href="../assets/css/theory.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="wrap hero">
+            <div>
+                <h1>Python - функція виведення даних print()</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <section class="card" id="print-function">
+            <h2>1. Функція виведення даних print()</h2>
+
+            <ul class="func-rules">
+                <li>Використовується для виведення тексту, чисел або значень змінних на екран (у консоль).</li>
+                <li>Дані передаються всередині круглих дужок <code>()</code>.</li>
+                <li>Звичайний текст обов'язково береться у лапки — одинарні <code>'...'</code> або подвійні <code>"..."</code>.</li>
+                <li>Кілька елементів можна вивести одночасно, розділивши їх комою <code>,</code>.</li>
+            </ul>
+
+            <pre><code class="language-python">print("Текст у лапках")
+print(значення_змінної)</code></pre>
+
+            <h3>Приклад: Виведення тексту та результату обчислень</h3>
+            <pre><code class="language-python"># Виведення простого текстового повідомлення
+print("Привіт, світе!")
+
+# Виведення тексту разом зі значенням змінної
+name = "Олена"
+age = 15
+print("Ім'я:", name, "| Вік:", age)
+
+# Виведення результату математичної дії
+print("Сума чисел:", 12 + 8)</code></pre>
+
+            <p class="note"><b>Запам'ятай:</b> Якщо написати слово без лапок, наприклад <code>print(Привіт)</code>, Python
+                сприйме його як назву змінної та видасть помилку, якщо такої змінної не існує.</p>
+        </section>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+</body>
+
+</html>

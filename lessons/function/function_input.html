@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="uk">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Python - функція введення даних input()</title>
+    <link rel="stylesheet" href="https://unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-mocha.css">
+    <link rel="stylesheet" href="../assets/css/theory.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="wrap hero">
+            <div>
+                <h1>Python - функція введення даних input()</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <section class="card" id="input-function">
+            <h2>1. Функція введення даних input()</h2>
+
+            <ul class="func-rules">
+                <li>Використовується для отримання даних від користувача з клавіатури під час роботи програми.</li>
+                <li>У круглих дужках <code>()</code> можна вказати текст-підказку у лапках, яка з'явиться на екрані.</li>
+                <li>Отримане значення зазвичай зберігають у змінну за допомогою знака <code>=</code>.</li>
+                <li>Функція <code>input()</code> <b>завжди</b> повертає дані у вигляді рядка (тип <code>str</code>), навіть якщо введено цифри.</li>
+            </ul>
+
+            <pre><code class="language-python">змінна = input("Текст-підказка для користувача: ")</code></pre>
+
+            <h3>Приклад: Введення імені та числа</h3>
+            <pre><code class="language-python"># Введення звичайного тексту (рядка)
+name = input("Як тебе звати? ")
+print("Привіт,", name)
+
+# Щоб працювати з числами, результат input() потрібно перетворити за допомогою int() або float()
+age = int(input("Скільки тобі років? "))
+print("Наступного року тобі виповниться:", age + 1)</code></pre>
+
+            <p class="note"><b>Запам'ятай:</b> Якщо не перетворити введені дані у число через <code>int()</code> (для цілих) або
+                <code>float()</code> (для дробових), Python сприйме їх як текст і не зможе виконати математичні обчислення.</p>
+        </section>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+</body>
+
+</html>

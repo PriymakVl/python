@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="uk">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Python - повернення результату (return)</title>
+    <link rel="stylesheet" href="https://unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-mocha.css">
+    <link rel="stylesheet" href="../assets/css/theory.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="wrap hero">
+            <div>
+                <h1>Python - повернення результату (return)</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <section class="card" id="return">
+            <h2>Ключове слово return</h2>
+
+            <ul class="func-rules">
+                <li>Ключове слово <code>return</code> повертає результат роботи функції в місце її виклику.</li>
+                <li>Отримане значення можна зберегти у змінну або використати в інших обчисленнях.</li>
+                <li>Виконання <code>return</code> <b>миттєво завершує</b> роботу функції — код після нього не виконується.</li>
+                <li>Якщо у функції немає <code>return</code>, вона автоматично повертає <code>None</code>.</li>
+            </ul>
+
+            <h3>Приклад: Функція повернення суми двох чисел</h3>
+            <pre><code class="language-python"># Оголошення функції, яка повертає результат
+def calculate_sum(a, b):
+    return a + b
+
+# Зберігаємо повернутий результат у змінну
+result = calculate_sum(5, 7)
+print("Сума чисел:", result)</code></pre>
+
+            <p class="note"><b>Запам'ятай:</b> Не плутай <code>print()</code> та <code>return</code>. Команда <code>print()</code> лише виводить текст на екран, а <code>return</code> віддає значення програмі для подальшої роботи</p>
+        </section>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+</body>
+
+</html>

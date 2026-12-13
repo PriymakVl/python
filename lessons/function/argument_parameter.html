@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="uk">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Python - параметри та аргументи функцій</title>
+    <link rel="stylesheet" href="https://unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-mocha.css">
+    <link rel="stylesheet" href="../assets/css/theory.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="wrap hero">
+            <div>
+                <h1>Python - параметри та аргументи функцій</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <section class="card" id="arguments">
+            <h2>Параметри та аргументи функцій</h2>
+
+            <ul class="func-rules">
+                <li><b>Параметри</b> — це змінні в круглих дужках під час <b>створення</b> функції (<code>def</code>). Вони чекають на дані.</li>
+                <li><b>Аргументи</b> — це реальні значення, які ми передаємо у дужках під час <b>виклику</b> функції.</li>
+                <li>Якщо параметрів кілька, їх записують через кому: <code>(a, b)</code>.</li>
+                <li>Кількість переданих аргументів має збігатися з кількістю параметрів.</li>
+            </ul>
+
+            <h3>Приклад: Функція обчислення суми двох чисел</h3>
+            <pre><code class="language-python"># a і b — це параметри функції
+def calculate_sum(a, b):
+    print("Сума чисел:", a + b)
+
+# 15 і 25 — це аргументи, які підставляться замість a і b
+calculate_sum(15, 25)
+
+# Можна викликати з іншими аргументами
+calculate_sum(100, 50)</code></pre>
+
+            <p class="note"><b>Запам'ятай:</b> Параметри працюють як порожні коробки під час створення функції, а аргументи — це речі, які ти кладеш у ці коробки під час її запуску.</p>
+        </section>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+</body>
+
+</html>
