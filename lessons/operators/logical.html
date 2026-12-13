@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="uk">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Python - Логічні оператори</title>
+    <link rel="stylesheet" href="https://unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-mocha.css">
+    <link rel="stylesheet" href="../assets/css/theory.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="wrap hero">
+            <div>
+                <h1>Python - Логічні оператори</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <section class="card" id="logical">
+            <h2>Логічні оператори</h2>
+            <p class="intro-text">Використовуються для поєднання декількох умов. На відміну від багатьох інших мов, Python використовує зрозумілі слова замість символів.</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Оператор</th>
+                        <th>Назва</th>
+                        <th>Опис</th>
+                        <th>Приклад</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>and</code></td>
+                        <td>Логічне І (AND)</td>
+                        <td>Повертає <code>True</code>, тільки якщо <b>обидва</b> операнди є <code>True</code></td>
+                        <td><code>age &gt;= 18 and has_license</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>or</code></td>
+                        <td>Логічне АБО (OR)</td>
+                        <td>Повертає <code>True</code>, якщо <b>хоча б один</b> з операндів є <code>True</code></td>
+                        <td><code>is_weekend or is_holiday</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>not</code></td>
+                        <td>Логічне НЕ (NOT)</td>
+                        <td>Змінює значення на протилежне (інверсія)</td>
+                        <td><code>not (x &gt; 5)</code></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Приклад використання</h3>
+            <pre><code class="language-python">age = 20
+has_license = True
+
+if age &gt;= 18 and has_license:
+    print("Ви можете водити авто!")</code></pre>
+        </section>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+</body>
+
+</html>

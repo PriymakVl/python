@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="uk">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Python - Пріоритет операторів</title>
+    <link rel="stylesheet" href="https://unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-mocha.css">
+    <link rel="stylesheet" href="../assets/css/theory.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="wrap hero">
+            <div>
+                <h1>Python - Пріоритет операторів</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <section class="card" id="precedence">
+            <h2>Пріоритет операторів</h2>
+            <p class="intro-text">Оператори виконуються у певному порядку від найвищого пріоритету до найнижчого:</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Пріоритет</th>
+                        <th>Оператори</th>
+                        <th>Опис</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>1 (найвищий)</td>
+                        <td><code>()</code></td>
+                        <td>Дужки</td>
+                    </tr>
+                    <tr>
+                        <td>2</td>
+                        <td><code>**</code></td>
+                        <td>Піднесення до степеня</td>
+                    </tr>
+                    <tr>
+                        <td>3</td>
+                        <td><code>+x</code>, <code>-x</code></td>
+                        <td>Унарний плюс та мінус</td>
+                    </tr>
+                    <tr>
+                        <td>4</td>
+                        <td><code>*</code>, <code>/</code>, <code>//</code>, <code>%</code></td>
+                        <td>Множення, ділення, цілочисельне ділення, остача</td>
+                    </tr>
+                    <tr>
+                        <td>5</td>
+                        <td><code>+</code>, <code>-</code></td>
+                        <td>Додавання та віднімання</td>
+                    </tr>
+                    <tr>
+                        <td>6</td>
+                        <td><code>==</code>, <code>!=</code>, <code>&gt;</code>, <code>&gt;=</code>, <code>&lt;</code>, <code>&lt;=</code>, <code>is</code>, <code>is not</code>, <code>in</code>, <code>not in</code></td>
+                        <td>Порівняння, тотожність, належність</td>
+                    </tr>
+                    <tr>
+                        <td>7</td>
+                        <td><code>not</code></td>
+                        <td>Логічне НЕ</td>
+                    </tr>
+                    <tr>
+                        <td>8</td>
+                        <td><code>and</code></td>
+                        <td>Логічне І</td>
+                    </tr>
+                    <tr>
+                        <td>9</td>
+                        <td><code>or</code></td>
+                        <td>Логічне АБО</td>
+                    </tr>
+                    <tr>
+                        <td>10 (найнижчий)</td>
+                        <td><code>=</code>, <code>+=</code>, <code>-=</code>, <code>*=</code>, <code>/=</code>, <code>//=</code>, <code>%=</code>, <code>**=</code></td>
+                        <td>Оператори присвоєння</td>
+                    </tr>
+                </tbody>
+            </table>
+        </section>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+</body>
+
+</html>

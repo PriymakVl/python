@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="uk">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Python - Символи та правила в назві змінної</title>
+    <link rel="stylesheet" href="https://unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-mocha.css">
+    <link rel="stylesheet" href="../assets/css/theory.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="wrap hero">
+            <div>
+                <h1>Python - Символи та правила в назві змінної</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <section class="card" id="naming">
+            <h2>Символи та правила в назві змінної</h2>
+
+            <p class="intro-text">Ім'я змінної (ідентифікатор) підпорядковується чітким правилам мови Python:</p>
+
+            <table>
+                <tr>
+                    <th>Що можна використовувати</th>
+                    <th>Приклади дозволених імен</th>
+                </tr>
+                <tr>
+                    <td>
+                        <ul class="func-rules" style="margin-bottom: 0;">
+                            <li>Латинські літери: <code>a-z</code>, <code>A-Z</code></li>
+                            <li>Цифри: <code>0-9</code> (але <b>НЕ</b> на початку!)</li>
+                            <li>Знак підкреслення: <code>_</code></li>
+                        </ul>
+                    </td>
+                    <td>
+                        <code>user_age</code>, <code>score2</code>, <code>_total</code>, <code>player_health</code>
+                    </td>
+                </tr>
+            </table>
+
+            <h3>Критичні правила та обмеження:</h3>
+            <ol class="func-rules">
+                <li><b>Не можна починати з цифри:</b> <code>1player</code> — <b>ПОМИЛКА</b>! (Правильно: <code>player1</code>).</li>
+                <li><b>Спеціальні символи заборонені:</b> Пробіли, дефіси, розділові знаки, знаки <code>$</code>, <code>%</code>, <code>@</code>, <code>#</code>, <code>!</code> — <b>НЕ МОЖНА</b>. (<code>user-age</code> — помилка, використовуйте <code>user_age</code>).</li>
+                <li><b>Стиль найменування:</b> У Python прийнято використовувати стиль <code>snake_case</code> (слова малими літерами через підкреслення).</li>
+                <li><b>Чутливість до регістру:</b> <code>speed</code>, <code>Speed</code> та <code>SPEED</code> — це три <b>різні</b> змінні!</li>
+                <li><b>Зарезервовані слова:</b> Не можна називати змінну <code>for</code>, <code>if</code>, <code>import</code>, <code>class</code>, <code>def</code>, <code>return</code> тощо.</li>
+            </ol>
+
+            <p class="note"><b>Запам'ятай:</b> Для правильного оформлення коду за стандартом PEP8 завжди використовуйте <code>snake_case</code> та осмислені назви змінних.</p>
+        </section>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+</body>
+
+</html>

@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="uk">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Python - Як вставити змінну в рядок</title>
+    <link rel="stylesheet" href="https://unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-mocha.css">
+    <link rel="stylesheet" href="../assets/css/theory.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="wrap hero">
+            <div>
+                <h1>Python - Як вставити змінну в рядок</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <section class="card" id="embed">
+            <h2>Як вставити змінну в рядок</h2>
+
+            <p class="intro-text">У Python є кілька зручних способів виведення змінних разом із текстом та поєднання їх у єдиний рядок.</p>
+
+            <h3>Спосіб 1: f-рядки (Formatted String Literals — Сучасний стандарт Python 3.6+)</h3>
+            <p>Найзручніший та найпопулярніший спосіб. Перед лапками ставиться літера <code>f</code>, а змінні вставляються у фігурні дужки <code>{}</code>:</p>
+            <pre><code class="language-python">name = "Анна"
+age = 16
+score = 98.5
+
+# Вставка змінних напряму в рядок
+print(f"Привіт, мене звати {name}, мені {age} років!")
+print(f"Мій бал: {score} зі 100.")</code></pre>
+
+            <h3>Спосіб 2: Метод <code>.format()</code></h3>
+            <p>Використовуються фігурні дужки <code>{}</code> як заповнювачі, а значення передаються в метод після рядка:</p>
+            <pre><code class="language-python">item = "Яблуко"
+count = 3
+
+text = "Ви купили {} шт. товару: {}.".format(count, item)
+print(text)</code></pre>
+
+            <h3>Спосіб 3: Конкатенація (з'єднання через <code>+</code>)</h3>
+            <p>З'єднує декілька текстових рядків. Якщо вставляється число, його потрібно явним чином перетворити на рядок за допомогою <code>str()</code>:</p>
+            <pre><code class="language-python">name = "Іван"
+level = 5
+
+# Для додавання числа до str обов'язково потрібне перетворення str(level)
+message = "Гравець " + name + " досяг рівня " + str(level) + "!"
+print(message)</code></pre>
+
+            <p class="note"><b>Зверніть увагу:</b> У Python не можна просто складати текст і число через <code>+</code> (наприклад, <code>"Рівень " + 5</code> викличе помилку <code>TypeError</code>). Обов'язково обгортайте число у <code>str()</code>!</p>
+        </section>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+</body>
+
+</html>

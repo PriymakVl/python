@@ -203,6 +203,23 @@ pre code.hljs .hljs-comment {
     font-style: italic;
 }
 
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 16px 0;
+}
+
+th, td {
+    border-bottom: 1px solid var(--line);
+    padding: 12px;
+    text-align: left;
+}
+
+th {
+    background: #f8fafc;
+    color: #0f172a;
+}
+
 /* Адаптивність для планшетів і телефонів */
 @media (max-width: 900px) {
     .simple-steps {

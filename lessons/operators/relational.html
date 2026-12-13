@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="uk">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Python - Оператори порівняння</title>
+    <link rel="stylesheet" href="https://unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-mocha.css">
+    <link rel="stylesheet" href="../assets/css/theory.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="wrap hero">
+            <div>
+                <h1>Python - Оператори порівняння</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <section class="card" id="relational">
+            <h2>Оператори порівняння (відношення)</h2>
+            <p class="intro-text">Використовуються для порівняння двох значень. Результатом завжди є логічне значення: <code>True</code> або <code>False</code>.</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Оператор</th>
+                        <th>Значення</th>
+                        <th>Приклад</th>
+                        <th>Результат (якщо x = 5)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>==</code></td>
+                        <td>Рівно</td>
+                        <td><code>x == 5</code></td>
+                        <td><code>True</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>!=</code></td>
+                        <td>Не дорівнює</td>
+                        <td><code>x != 5</code></td>
+                        <td><code>False</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>&gt;</code></td>
+                        <td>Більше</td>
+                        <td><code>x &gt; 3</code></td>
+                        <td><code>True</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;</code></td>
+                        <td>Менше</td>
+                        <td><code>x &lt; 10</code></td>
+                        <td><code>True</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>&gt;=</code></td>
+                        <td>Більше або дорівнює</td>
+                        <td><code>x &gt;= 5</code></td>
+                        <td><code>True</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;=</code></td>
+                        <td>Менше або дорівнює</td>
+                        <td><code>x &lt;= 4</code></td>
+                        <td><code>False</code></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p class="note"><b>Типова помилка початківців:</b> Плутанина між <code>=</code> (присвоєння) та <code>==</code> (перевірка на рівність). Спроба написати <code>if x = 5:</code> у Python викличе синтаксичну помилку <code>SyntaxError</code>!</p>
+        </section>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+</body>
+
+</html>

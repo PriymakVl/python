@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="uk">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Python - Арифметичні оператори</title>
+    <link rel="stylesheet" href="https://unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-mocha.css">
+    <link rel="stylesheet" href="../assets/css/theory.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="wrap hero">
+            <div>
+                <h1>Python - Арифметичні оператори</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <section class="card" id="arithmetic">
+            <h2>Арифметичні оператори</h2>
+            <p class="intro-text">Арифметичні оператори виконують математичні обчислення над значеннями (операндами).</p>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Оператор</th>
+                        <th>Назва</th>
+                        <th>Приклад</th>
+                        <th>Результат (якщо a = 10, b = 3)</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>+</code></td>
+                        <td>Додавання</td>
+                        <td><code>a + b</code></td>
+                        <td>13</td>
+                    </tr>
+                    <tr>
+                        <td><code>-</code></td>
+                        <td>Віднімання</td>
+                        <td><code>a - b</code></td>
+                        <td>7</td>
+                    </tr>
+                    <tr>
+                        <td><code>*</code></td>
+                        <td>Множення</td>
+                        <td><code>a * b</code></td>
+                        <td>30</td>
+                    </tr>
+                    <tr>
+                        <td><code>/</code></td>
+                        <td>Звичайне ділення</td>
+                        <td><code>a / b</code></td>
+                        <td>3.3333... <i>(завжди повертає float)</i></td>
+                    </tr>
+                    <tr>
+                        <td><code>//</code></td>
+                        <td>Цілочисельне ділення</td>
+                        <td><code>a // b</code></td>
+                        <td>3 <i>(відкидає дробову частину)</i></td>
+                    </tr>
+                    <tr>
+                        <td><code>%</code></td>
+                        <td>Остача від ділення</td>
+                        <td><code>a % b</code></td>
+                        <td>1 <i>(10 = 3 * 3 + 1)</i></td>
+                    </tr>
+                    <tr>
+                        <td><code>**</code></td>
+                        <td>Піднесення до степеня</td>
+                        <td><code>a ** b</code></td>
+                        <td>1000 <i>(10 у ступені 3)</i></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p class="note"><b>Зверніть увагу!</b> У Python оператор <code>/</code> <b>завжди повертає число з плаваючою крапкою (float)</b>, навіть якщо числа діляться без остачі (наприклад, <code>6 / 2</code> дасть <code>3.0</code>). Для отримання цілого числа використовуйте <code>//</code>.</p>
+        </section>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+</body>
+
+</html>

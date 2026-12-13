@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="uk">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Python - Оператори належності та тотожності</title>
+    <link rel="stylesheet" href="https://unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-mocha.css">
+    <link rel="stylesheet" href="../assets/css/theory.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="wrap hero">
+            <div>
+                <h1>Python - Оператори належності та тотожності</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <section class="card" id="membership-identity">
+            <h2>Оператори належності та тотожності</h2>
+            <p class="intro-text">Специфічні оператори Python для роботи з послідовностями та об'єктами в пам'яті.</p>
+
+            <h3>Оператори належності (Membership Operators)</h3>
+            <p>Перевіряють, чи міститься значення у послідовності (рядку, списку, кортежі тощо):</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Оператор</th>
+                        <th>Опис</th>
+                        <th>Приклад</th>
+                        <th>Результат</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>in</code></td>
+                        <td>Повертає <code>True</code>, якщо значення є в послідовності</td>
+                        <td><code>"a" in "apple"</code></td>
+                        <td><code>True</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>not in</code></td>
+                        <td>Повертає <code>True</code>, якщо значення немає в послідовності</td>
+                        <td><code>5 not in [1, 2, 3]</code></td>
+                        <td><code>True</code></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Оператори тотожності (Identity Operators)</h3>
+            <p>Порівнюють, чи посилаються дві змінні на <b>один і той самий об'єкт у пам'яті</b> (а не просто мають однакові значення):</p>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Оператор</th>
+                        <th>Опис</th>
+                        <th>Приклад</th>
+                        <th>Примітка</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>is</code></td>
+                        <td>Повертає <code>True</code>, якщо обидва операнди є одним об'єктом</td>
+                        <td><code>a is b</code></td>
+                        <td>Перевіряє <code>id(a) == id(b)</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>is not</code></td>
+                        <td>Повертає <code>True</code>, якщо операнди є різними об'єктами</td>
+                        <td><code>a is not b</code></td>
+                        <td>Перевіряє <code>id(a) != id(b)</code></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p class="note"><b>Пам'ятайте:</b> Оператор <code>==</code> порівнює <b>значення</b> об'єктів, а оператор <code>is</code> порівнює їхні <b>адреси в пам'яті</b>.</p>
+        </section>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+</body>
+
+</html>
