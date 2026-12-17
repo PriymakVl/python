@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="uk">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Python - модулі: створення</title>
+    <link rel="stylesheet" href="https://unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-mocha.css">
+    <link rel="stylesheet" href="../assets/css/theory.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="wrap hero">
+            <div>
+                <h1>Python - модулі: створення</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <section class="card" id="modules-custom">
+            <h2>Створення власного модуля</h2>
+            <p class="intro-text">Створити свій модуль дуже просто — достатньо зберегти потрібні функції в окремому
+                файлі та підключити його з основної програми.</p>
+
+            <ul class="simple-steps">
+                <li>
+                    <span class="badge">1</span>
+                    <div>
+                        <strong>Створи файл модуля</strong>
+                        <p>Наприклад, <code>my_math.py</code> і запиши в нього потрібні функції або змінні.</p>
+                    </div>
+                </li>
+                <li>
+                    <span class="badge">2</span>
+                    <div>
+                        <strong>Поклади поруч</strong>
+                        <p>Основний файл <code>main.py</code> і <code>my_math.py</code> мають бути в одній папці.</p>
+                    </div>
+                </li>
+                <li>
+                    <span class="badge">3</span>
+                    <div>
+                        <strong>Підключи через import</strong>
+                        <p>У <code>main.py</code> напиши <code>import my_math</code> і викликай функції через крапку.</p>
+                    </div>
+                </li>
+            </ul>
+
+            <h3>Файл 1: my_math.py (наш модуль)</h3>
+            <pre><code class="language-python"># Функції, які ми хочемо використовувати в інших файлах
+def add(a, b):
+    return a + b
+
+def square(x):
+    return x * x
+
+PI = 3.14159</code></pre>
+
+            <h3>Файл 2: main.py (основна програма)</h3>
+            <pre><code class="language-python"># Підключаємо власний модуль (без .py)
+import my_math
+
+print("Сума:", my_math.add(5, 7))
+print("Квадрат числа 4:", my_math.square(4))
+print("Значення PI:", my_math.PI)</code></pre>
+
+            <p class="note"><b>Зверни увагу:</b> Не називай свої файли так само, як вбудовані модулі (наприклад,
+                <code>math.py</code> або <code>random.py</code>). Інакше Python підключить твій файл замість
+                стандартного модуля, і програма може видати помилку.</p>
+        </section>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+</body>
+
+</html>
+```[cite: 2]

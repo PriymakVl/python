@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="uk">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Python - модулі: призначення</title>
+    <link rel="stylesheet" href="https://unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-mocha.css">
+    <link rel="stylesheet" href="../assets/css/theory.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="wrap hero">
+            <div>
+                <h1>Python - модулі: призначення</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <section class="card" id="modules-purpose">
+            <h2>Що таке модуль і для чого він потрібен?</h2>
+            <p class="intro-text"><strong>Модуль</strong> — це звичайний файл із розширенням <code>.py</code>, у якому
+                зберігається готовий код: функції, змінні або класи, які можна підключати до інших програм.</p>
+
+            <ul class="func-rules">
+                <li><strong>Повторне використання коду:</strong> не потрібно переписувати одну й ту саму функцію в різних
+                    програмах.</li>
+                <li><strong>Порядок у проєкті:</strong> велику програму зручно розбити на кілька невеликих файлів за
+                    темами (наприклад, розрахунки, робота з текстом, графіка).</li>
+                <li><strong>Готові інструменти:</strong> Python вже має сотні вбудованих модулів, які вирішують типові
+                    задачі (математика, випадкові числа, дата й час).</li>
+            </ul>
+
+            <p class="note"><b>Запам'ятай:</b> Назва модуля збігається з назвою файлу без розширення <code>.py</code>.
+                Наприклад, файл <code>math_tools.py</code> підключається як модуль <code>math_tools</code>.</p>
+        </section>
+
+        <section class="card" id="modules-vs-libraries">
+            <h2>Модуль і бібліотека: у чому схожість та різниця?</h2>
+            <p class="intro-text">Часто слова <strong>модуль</strong> і <strong>бібліотека</strong> використовують як
+                синоніми, адже вони виконують одну й ту саму задачу. Проте між ними є різниця в масштабі.</p>
+
+            <h3>Чим вони схожі?</h3>
+            <ul class="func-rules">
+                <li><strong>Призначення:</strong> і модуль, і бібліотека містять готовий код (функції, змінні, класи),
+                    який можна повторно використовувати у своїх програмах.</li>
+                <li><strong>Спосіб підключення:</strong> у Python вони підключаються до програми однаково — за допомогою
+                    ключового слова <code>import</code>.</li>
+            </ul>
+
+            <h3>Чим вони відрізняються?</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Ознака</th>
+                        <th>Модуль</th>
+                        <th>Бібліотека</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Що це?</strong></td>
+                        <td>Один окремий файл із розширенням <code>.py</code>.</td>
+                        <td>Набір пов'язаних модулів (і пакетів), об'єднаних для вирішення великої задачі.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Аналогія</strong></td>
+                        <td>Одна книга або один інструмент (наприклад, викрутка).</td>
+                        <td>Ціла книжкова шафа або ящик з інструментами.</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Приклади в Python</strong></td>
+                        <td><code>math</code>, <code>random</code>, власний файл <code>math_tools.py</code>.</td>
+                        <td>Стандартна бібліотека Python, <code>NumPy</code>, <code>Pygame</code>, <code>Pandas</code>.</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p class="note"><b>Запам'ятай:</b> Якщо код поміщається в один файл — це <strong>модуль</strong>. Коли
+                проєкт або набір інструментів розростається на багато файлів і папок — це вже <strong>бібліотека</strong>.</p>
+        </section>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+</body>
+
+</html>

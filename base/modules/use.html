@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="uk">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Python - модулі: використання</title>
+    <link rel="stylesheet" href="https://unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-mocha.css">
+    <link rel="stylesheet" href="../assets/css/theory.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="wrap hero">
+            <div>
+                <h1>Python - модулі: використання</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <section class="card" id="modules-usage">
+            <h2>Як використовувати модулі (імпорт)</h2>
+            <ul class="func-rules">
+                <li>Щоб підключити модуль, використовують ключове слово <code>import</code> на початку програми.</li>
+                <li>Після імпорту до функцій модуля звертаються через крапку: <code>назва_модуля.функція()</code>.</li>
+                <li>Можна підключити лише одну потрібну функцію за допомогою <code>from ... import ...</code>.</li>
+                <li>Довгу назву модуля можна скоротити псевдонімом через <code>as</code>.</li>
+            </ul>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th>Спосіб імпорту</th>
+                        <th>Приклад</th>
+                        <th>Як викликати</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Весь модуль</td>
+                        <td><code>import math</code></td>
+                        <td><code>math.sqrt(25)</code></td>
+                    </tr>
+                    <tr>
+                        <td>Окрема функція</td>
+                        <td><code>from math import sqrt</code></td>
+                        <td><code>sqrt(25)</code></td>
+                    </tr>
+                    <tr>
+                        <td>З псевдонімом</td>
+                        <td><code>import random as rnd</code></td>
+                        <td><code>rnd.randint(1, 10)</code></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Приклад: Використання вбудованих модулів math та random</h3>
+            <pre><code class="language-python"># Підключення стандартних модулів
+import math
+import random
+
+# Квадратний корінь із числа 16
+result = math.sqrt(16)
+print("Корінь з 16:", result)
+
+# Випадкове число від 1 до 10
+number = random.randint(1, 10)
+print("Випадкове число:", number)</code></pre>
+        </section>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+</body>
+
+</html>
