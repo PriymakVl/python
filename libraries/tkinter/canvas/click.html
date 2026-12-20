@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Python (Tkinter) - Обработка событий на Canvas</title>
+    <link rel="stylesheet" href="https://unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-mocha.css">
+    <link rel="stylesheet" href="../../assets/theory.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="wrap hero">
+            <div>
+                <h1>Python (Tkinter) - Виджет Canvas</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <section class="card" id="canvas-events">
+            <h2>Обработка событий</h2>
+            <p class="intro-text">Виджет <code>Canvas</code> позволяет реагировать на действия пользователя — клики мыши, движение курсора или нажатия клавиш — с помощью привязки функций-обработчиков.</p>
+
+            <h3>Основные правила обработки событий</h3>
+            <ol class="func-rules">
+                <li>Для привязки события к функции используется метод <code>bind()</code>:
+                    <ul>
+                        <li><code>event_name</code> — строка с названием события (например, <code>"&lt;Button-1&gt;"</code> для левой кнопки мыши).</li>
+                        <li><code>handler</code> — имя функции, которая выполнится при наступлении события.</li>
+                    </ul>
+                </li>
+                <li>Функция-обработчик обязательно принимает один аргумент (обычно его называют <code>event</code>), который содержит данные о событии, включая координаты клика <code>event.x</code> и <code>event.y</code>.</li>
+            </ol>
+
+            <h3>Пример кода</h3>
+            <pre><code class="language-python">import tkinter as tk
+
+# Создание главного окна
+root = tk.Tk()
+root.title("Обработка событий на Canvas")
+
+# Создание холста
+canvas = tk.Canvas(root, width=400, height=300, bg="white")
+canvas.pack()
+
+# Функция-обработчик клика мыши
+def on_click(event):
+    print(f"Клик по координатам: {event.x}, {event.y}")
+
+# Привязка левой кнопки мыши (ЛКМ) к холсту
+canvas.bind("<Button-1>", on_click)
+
+# Запуск главного цикла
+root.mainloop()</code></pre>
+
+            <h3>Популярные события мыши</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Событие</th>
+                        <th>Описание</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>&lt;Button-1&gt;</code></td>
+                        <td>Нажатие левой кнопки мыши (ЛКМ)</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;Button-2&gt;</code></td>
+                        <td>Нажатие средней кнопки (колёсика) мыши</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;Button-3&gt;</code></td>
+                        <td>Нажатие правой кнопки мыши (ПКМ)</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;B1-Motion&gt;</code></td>
+                        <td>Перемещение мыши с зажатой ЛКМ</td>
+                    </tr>
+                    <tr>
+                        <td><code>&lt;Motion&gt;</code></td>
+                        <td>Любое движение курсора над холстом</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Дополнительные настройки</h3>
+            <p class="intro-text">С помощью координат <code>event.x</code> и <code>event.y</code> можно сразу рисовать объекты в месте клика:</p>
+
+            <ul class="func-rules">
+                <li><strong>Рисование круга по клику мыши</strong>:</li>
+            </ul>
+            <pre><code class="language-python">def draw_dot(event):
+    r = 5  # Радиус точки
+    canvas.create_oval(
+        event.x - r, event.y - r,
+        event.x + r, event.y + r,
+        fill="red"
+    )
+
+canvas.bind("<Button-1>", draw_dot)</code></pre>
+
+            <p class="note"><b>Запомни:</b> При передаче функции в <code>canvas.bind()</code> указывайте только её имя <strong>без круглых скобок</strong> (<code>on_click</code>, а не <code>on_click()</code>), иначе она выполнится сразу при запуске программы.</p>
+        </section>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+</body>
+
+</html>

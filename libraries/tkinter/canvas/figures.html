@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Python (Tkinter) - Рисование фигур</title>
+    <link rel="stylesheet" href="https://unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-mocha.css">
+    <link rel="stylesheet" href="../../assets/theory.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="wrap hero">
+            <div>
+                <h1>Python (Tkinter) - Рисование фигур</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <section class="card" id="drawing-shapes">
+            <h2>Рисование фигур на Canvas</h2>
+            <p class="intro-text">Виджет <code>Canvas</code> предоставляет специальные методы для создания базовых графических примитивов: прямоугольников, овалов, линий и многоугольников. Все координаты на холсте задаются в <strong>пикселях</strong> относительно верхнего левого угла <code>(0, 0)</code>.</p>
+
+            <h3>1. Прямоугольник (<code>create_rectangle</code>)</h3>
+            <ul class="func-rules">
+                <li><code>50, 50</code> — координаты верхнего левого угла (<code>x1, y1</code>).</li>
+                <li><code>150, 150</code> — координаты нижнего правого угла (<code>x2, y2</code>).</li>
+                <li><code>fill</code> — цвет заливки фигуры.</li>
+                <li><code>outline</code> — цвет границы (контура).</li>
+            </ul>
+            <pre><code class="language-python">canvas.create_rectangle(50, 50, 150, 150, fill="blue", outline="black")</code></pre>
+
+            <h3>2. Овал (<code>create_oval</code>)</h3>
+            <ul class="func-rules">
+                <li>Координаты <code>x1, y1, x2, y2</code> описывают невидимый прямоугольник, в который вписывается овал. Если ширина и высота этого прямоугольника равны, получится круг.</li>
+                <li><code>fill</code> — цвет заливки овала.</li>
+            </ul>
+            <pre><code class="language-python">canvas.create_oval(50, 50, 150, 150, fill="green")</code></pre>
+
+            <h3>3. Линия (<code>create_line</code>)</h3>
+            <ul class="func-rules">
+                <li>Первая пара чисел <code>(0, 0)</code> — координаты начальной точки.</li>
+                <li>Вторая пара <code>(200, 100)</code> — координаты конечной точки.</li>
+                <li><code>fill</code> — цвет линии.</li>
+                <li><code>width</code> — толщина линии в пикселях (в примере — 3 пикселя).</li>
+            </ul>
+            <pre><code class="language-python">canvas.create_line(0, 0, 200, 100, fill="red", width=3)</code></pre>
+
+            <h3>4. Многоугольник (<code>create_polygon</code>)</h3>
+            <ul class="func-rules">
+                <li>Перечисляются координаты всех вершин фигуры последовательно: <code>x1, y1, x2, y2, x3, y3, ...</code></li>
+                <li>Последняя вершина автоматически соединяется с первой, образуя замкнутый контур (в примере рисуется треугольник).</li>
+            </ul>
+            <pre><code class="language-python">canvas.create_polygon(50, 50, 150, 50, 100, 150, fill="yellow", outline="black")</code></pre>
+
+            <h3>Шпаргалка по методам и параметрам</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Метод / Параметр</th>
+                        <th>Описание</th>
+                        <th>Пример</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>create_rectangle()</code></td>
+                        <td>Рисует прямоугольник по двум противоположным углам</td>
+                        <td><code>create_rectangle(50, 50, 150, 150)</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>create_oval()</code></td>
+                        <td>Рисует овал, вписанный в указанный прямоугольник</td>
+                        <td><code>create_oval(50, 50, 150, 150)</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>create_line()</code></td>
+                        <td>Рисует прямую линию между заданными точками</td>
+                        <td><code>create_line(0, 0, 200, 100)</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>create_polygon()</code></td>
+                        <td>Рисует замкнутый многоугольник по координатам вершин</td>
+                        <td><code>create_polygon(50, 50, 150, 50, 100, 150)</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>fill</code></td>
+                        <td>Цвет заливки фигуры (или цвет самой линии)</td>
+                        <td><code>fill="blue"</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>outline</code></td>
+                        <td>Цвет границы (рамки) фигуры</td>
+                        <td><code>outline="black"</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>width</code></td>
+                        <td>Толщина линии или границы в пикселях</td>
+                        <td><code>width=3</code></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p class="note"><b>Запомни:</b> На холсте <code>Canvas</code> ось <strong>X</strong> направлена вправо, а ось <strong>Y</strong> — <strong>вниз</strong>. Точка с координатами <code>(0, 0)</code> всегда находится в верхнем левом углу холста.</p>
+        </section>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+</body>
+
+</html>
+```[cite: 1, 2]

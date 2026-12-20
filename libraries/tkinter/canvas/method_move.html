@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Python (Tkinter) - Перемещение объектов на Canvas</title>
+    <link rel="stylesheet" href="https://unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-mocha.css">
+    <link rel="stylesheet" href="../../assets/theory.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="wrap hero">
+            <div>
+                <h1>Python (Tkinter) - Виджет Canvas</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <section class="card" id="canvas-move">
+            <h2>Перемещение объектов</h2>
+            <p class="intro-text">Любые графические объекты, текст и изображения на виджете <code>Canvas</code> можно перемещать и анимировать прямо во время работы программы.</p>
+
+            <h3>Основные правила перемещения</h3>
+            <ol class="func-rules">
+                <li>Объекты на <code>Canvas</code> можно перемещать с помощью метода <code>move()</code>:
+                    <ul>
+                        <li><code>item_id</code> — переменная с идентификатором объекта (например, <code>rect</code>).</li>
+                        <li><code>dx</code> — смещение по горизонтали в пикселях (положительное значение двигает вправо, отрицательное — влево).</li>
+                        <li><code>dy</code> — смещение по вертикали в пикселях (положительное значение двигает вниз, отрицательное — вверх).</li>
+                    </ul>
+                </li>
+                <li>Для плавной анимации используется метод <code>root.after(ms, func)</code>, который повторно вызывает функцию движения через заданное количество миллисекунд.</li>
+            </ol>
+
+            <h3>Пример кода</h3>
+            <pre><code class="language-python">import tkinter as tk
+
+# Создание главного окна
+root = tk.Tk()
+root.title("Перемещение объектов на Canvas")
+
+# Создание холста
+canvas = tk.Canvas(root, width=400, height=300, bg="white")
+canvas.pack()
+
+# Создание прямоугольника и сохранение его идентификатора
+rect = canvas.create_rectangle(50, 50, 100, 100, fill="blue")
+
+# Функция для перемещения прямоугольника
+def move_rect():
+    canvas.move(rect, 5, 0)     # Двигаем на 5 пикселей вправо
+    root.after(50, move_rect)   # Повторяем через 50 мс
+
+# Запуск анимации
+move_rect()
+
+# Запуск главного цикла
+root.mainloop()</code></pre>
+
+            <h3>Объяснение параметров move()</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Параметр</th>
+                        <th>Описание</th>
+                        <th>Пример</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>item_id</code></td>
+                        <td>Идентификатор перемещаемого объекта (или его тег)</td>
+                        <td><code>rect</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>dx</code></td>
+                        <td>Смещение по оси X (в пикселях)</td>
+                        <td><code>5</code> (вправо)</td>
+                    </tr>
+                    <tr>
+                        <td><code>dy</code></td>
+                        <td>Смещение по оси Y (в пикселях)</td>
+                        <td><code>0</code> (без смещения)</td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Дополнительные настройки</h3>
+            <p class="intro-text">Если нужно перемещать объект по разным направлениям или остановить анимацию, достаточно изменять значения <code>dx</code>, <code>dy</code> или добавлять проверку условия:</p>
+
+            <ul class="func-rules">
+                <li><strong>Движение до границы холста</strong>:</li>
+            </ul>
+            <pre><code class="language-python">def move_rect():
+    # Получаем текущие координаты (x1, y1, x2, y2)
+    coords = canvas.coords(rect)
+    if coords[2] < 400:         # Пока правый край не дошёл до 400 px
+        canvas.move(rect, 5, 0)
+        root.after(50, move_rect)</code></pre>
+
+            <p class="note"><b>Запомни:</b> Для анимации в <code>tkinter</code> всегда используйте <code>root.after()</code> вместо цикла <code>while</code> и <code>time.sleep()</code>, иначе окно программы зависнет.</p>
+        </section>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+</body>
+
+</html>

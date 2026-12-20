@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Python (Tkinter) - Canvas</title>
+    <link rel="stylesheet" href="https://unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-mocha.css">
+    <link rel="stylesheet" href="../../assets/theory.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="wrap hero">
+            <div>
+                <h1>Python (Tkinter) - Виджет Canvas</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <section class="card" id="canvas-widget">
+            <h2>Создание Canvas</h2>
+            <p class="intro-text">Виджет <code>Canvas</code> (холст) в библиотеке <code>tkinter</code> используется для рисования графических примитивов (линий, прямоугольников, овалов), отображения изображений и создания сложных интерактивных элементов.</p>
+
+            <h3>Основные правила создания и размещения</h3>
+            <ol class="func-rules">
+                <li>Для начала создаётся объект <code>Canvas</code> и привязывается к главному окну (<code>root</code>) или контейнеру (<code>Frame</code>).</li>
+                <li>При создании можно указать основные параметры холста:
+                    <ul>
+                        <li><code>root</code> — родительский элемент (окно или фрейм), в котором размещается холст.</li>
+                        <li><code>width</code> и <code>height</code> — ширина и высота холста в пикселях.</li>
+                        <li><code>bg</code> — цвет фона холста.</li>
+                    </ul>
+                </li>
+                <li>Для отображения холста в окне вызывается менеджер геометрии, например метод <code>pack()</code>.</li>
+            </ol>
+
+            <h3>Пример кода</h3>
+            <pre><code class="language-python">import tkinter as tk
+
+# Создание главного окна
+root = tk.Tk()
+root.title("Пример Canvas")
+
+# Создание объекта Canvas и добавление его в главное окно
+canvas = tk.Canvas(
+    root,          # Родительский элемент (окно или Frame)
+    width=400,     # Ширина холста в пикселях
+    height=300,    # Высота холста в пикселях
+    bg="white"     # Цвет фона холста
+)
+
+# Размещение холста в окне
+canvas.pack()
+
+# Запуск главного цикла обработки событий
+root.mainloop()</code></pre>
+
+            <h3>Объяснение параметров Canvas</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Параметр</th>
+                        <th>Описание</th>
+                        <th>Пример</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>width</code></td>
+                        <td>Ширина холста (в пикселях)</td>
+                        <td><code>width=400</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>height</code></td>
+                        <td>Высота холста (в пикселях)</td>
+                        <td><code>height=300</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>bg</code> (background)</td>
+                        <td>Цвет фона холста</td>
+                        <td><code>bg="white"</code></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Дополнительные настройки</h3>
+            <p class="intro-text">Содержимое и свойства уже созданного холста можно изменять в любой момент работы программы с помощью метода <code>config()</code>:</p>
+
+            <ul class="func-rules">
+                <li><strong>Изменение размеров и цвета фона холста</strong>:</li>
+            </ul>
+            <pre><code class="language-python">canvas.config(width=500, height=400, bg="lightgray")  # Новые размеры и фон</code></pre>
+
+            <p class="note"><b>Запомни:</b> В отличие от виджета <code>Button</code>, где размеры задаются в символах, у <code>Canvas</code> параметры <code>width</code> и <code>height</code> всегда указываются в <strong>пикселях</strong>.</p>
+        </section>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+</body>
+
+</html>
+```[cite: 2]

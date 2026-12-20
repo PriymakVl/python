@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Python (Tkinter) - Текст на Canvas</title>
+    <link rel="stylesheet" href="https://unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-mocha.css">
+    <link rel="stylesheet" href="../../assets/theory.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="wrap hero">
+            <div>
+                <h1>Python (Tkinter) - Виджет Canvas</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <section class="card" id="canvas-text">
+            <h2>Текст</h2>
+            <p class="intro-text">В виджете <code>Canvas</code> библиотеки <code>tkinter</code> можно размещать текстовые надписи, настраивать их шрифт, размер, цвет и изменять содержимое прямо во время работы программы.</p>
+
+            <h3>Основные правила добавления текста</h3>
+            <ol class="func-rules">
+                <li>Для добавления текста используется метод <code>create_text()</code>:
+                    <ul>
+                        <li><code>200, 50</code> — координаты центра текста (<code>x</code> и <code>y</code> в пикселях).</li>
+                        <li><code>text</code> — строка, которая будет отображена на холсте.</li>
+                        <li><code>font</code> — кортеж, задающий название шрифта и его размер.</li>
+                        <li><code>fill</code> — цвет текста.</li>
+                    </ul>
+                </li>
+            </ol>
+
+            <h3>Пример кода</h3>
+            <pre><code class="language-python">import tkinter as tk
+
+# Создание главного окна
+root = tk.Tk()
+root.title("Текст на Canvas")
+
+# Создание холста
+canvas = tk.Canvas(root, width=400, height=300, bg="white")
+canvas.pack()
+
+# Добавление текста на холст
+canvas.create_text(
+    200,                     # Координата X
+    50,                      # Координата Y
+    text="Привет, Canvas!",  # Отображаемый текст
+    font=("Arial", 16),      # Шрифт и размер
+    fill="purple"            # Цвет текста
+)
+
+# Запуск главного цикла
+root.mainloop()</code></pre>
+
+            <h3>Объяснение параметров create_text()</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Параметр</th>
+                        <th>Описание</th>
+                        <th>Пример</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>x, y</code></td>
+                        <td>Координаты точки привязки текста (в пикселях)</td>
+                        <td><code>200, 50</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>text</code></td>
+                        <td>Строка с содержимым надписи</td>
+                        <td><code>text="Привет, Canvas!"</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>font</code></td>
+                        <td>Шрифт и его размер в виде кортежа</td>
+                        <td><code>font=("Arial", 16)</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>fill</code></td>
+                        <td>Цвет заливки (цвет букв)</td>
+                        <td><code>fill="purple"</code></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Дополнительные настройки</h3>
+            <p class="intro-text">Содержимое текста можно изменять в любой момент работы программы. Для этого сохраните идентификатор элемента в переменную и используйте метод <code>itemconfig()</code>:</p>
+
+            <ul class="func-rules">
+                <li><strong>Изменение текста, шрифта и цвета</strong>:</li>
+            </ul>
+            <pre><code class="language-python"># Сохраняем созданный текст в переменную text_id
+text_id = canvas.create_text(200, 50, text="Привет, Canvas!", font=("Arial", 16), fill="purple")
+
+# Изменяем содержимое и внешний вид текста
+canvas.itemconfig(text_id, text="Новый текст!", fill="blue", font=("Arial", 20))</code></pre>
+
+            <p class="note"><b>Запомни:</b> По умолчанию координаты <code>x</code> и <code>y</code> в методе <code>create_text()</code> указывают на <strong>центр</strong> надписи, а не на её левый верхний угол.</p>
+        </section>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+</body>
+
+</html>

@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Python (Tkinter) - Изображение на Canvas</title>
+    <link rel="stylesheet" href="https://unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-mocha.css">
+    <link rel="stylesheet" href="../../assets/theory.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="wrap hero">
+            <div>
+                <h1>Python (Tkinter) - Виджет Canvas</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <section class="card" id="canvas-image">
+            <h2>Изображение</h2>
+            <p class="intro-text">В виджете <code>Canvas</code> библиотеки <code>tkinter</code> можно отображать изображения (например, в форматах PNG и GIF), загружая их в память и размещая по заданным координатам.</p>
+
+            <h3>Основные правила вставки изображения</h3>
+            <ol class="func-rules">
+                <li>Для вставки изображения используйте метод <code>create_image()</code>.</li>
+                <li>Для этого сначала нужно загрузить изображение через <code>tk.PhotoImage()</code>:
+                    <ul>
+                        <li><code>file</code> — путь к файлу изображения.</li>
+                        <li><code>200, 150</code> — координаты центра изображения (<code>x</code> и <code>y</code> в пикселях).</li>
+                        <li><code>image</code> — переменная с загруженным объектом <code>PhotoImage</code>.</li>
+                    </ul>
+                </li>
+            </ol>
+
+            <h3>Пример кода</h3>
+            <pre><code class="language-python">import tkinter as tk
+
+# Создание главного окна
+root = tk.Tk()
+root.title("Изображение на Canvas")
+
+# Создание холста
+canvas = tk.Canvas(root, width=400, height=300, bg="white")
+canvas.pack()
+
+# Загрузка изображения
+image = tk.PhotoImage(file="example.png")
+
+# Вставка изображения на холст
+canvas.create_image(
+    200,          # Координата X
+    150,          # Координата Y
+    image=image   # Объект изображения
+)
+
+# Запуск главного цикла
+root.mainloop()</code></pre>
+
+            <h3>Объяснение параметров create_image()</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Параметр</th>
+                        <th>Описание</th>
+                        <th>Пример</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>x, y</code></td>
+                        <td>Координаты точки привязки изображения (в пикселях)</td>
+                        <td><code>200, 150</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>image</code></td>
+                        <td>Объект изображения, созданный через <code>PhotoImage</code></td>
+                        <td><code>image=image</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>anchor</code></td>
+                        <td>Точка привязки изображения (по умолчанию <code>"center"</code>)</td>
+                        <td><code>anchor="nw"</code></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Дополнительные настройки</h3>
+            <p class="intro-text">Как и другие элементы холста, изображение можно заменить в любой момент работы программы с помощью метода <code>itemconfig()</code>:</p>
+
+            <ul class="func-rules">
+                <li><strong>Замена изображения на холсте</strong>:</li>
+            </ul>
+            <pre><code class="language-python"># Загружаем новое изображение и сохраняем ID элемента
+new_image = tk.PhotoImage(file="other.png")
+img_id = canvas.create_image(200, 150, image=image)
+
+# Меняем отображаемую картинку
+canvas.itemconfig(img_id, image=new_image)</code></pre>
+
+            <p class="note"><b>Запомни:</b> Стандартный класс <code>tk.PhotoImage</code> поддерживает форматы <strong>PNG</strong> и <strong>GIF</strong>. Если изображение не отображается внутри функции, убедитесь, что ссылка на переменную <code>image</code> сохраняется (например, в глобальной переменной или атрибуте виджета), иначе сборщик мусора Python удалит его.</p>
+        </section>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+</body>
+
+</html>
