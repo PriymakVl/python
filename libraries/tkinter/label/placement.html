@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Python (Tkinter) - Размещение метки</title>
+    <link rel="stylesheet" href="https://unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-mocha.css">
+    <link rel="stylesheet" href="../../assets/theory.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="wrap hero">
+            <div>
+                <h1>Python (Tkinter) - Размещение метки</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <section class="card" id="label-placement">
+            <h2>Способы размещения метки (Label)</h2>
+            <p class="intro-text">После создания метки (виджета <code>Label</code>) она не появится в окне сама по себе. Чтобы отобразить её на экране, нужно использовать один из трёх <b>менеджеров геометрии</b> (методов размещения): <code>pack()</code>, <code>grid()</code> или <code>place()</code>.</p>
+
+            <h3>Три основных метода</h3>
+            <ul class="simple-steps">
+                <li>
+                    <span class="badge">1</span>
+                    <div>
+                        <strong>Метод pack()</strong>
+                        <p>Автоматически размещает элементы один за другим (сверху вниз, снизу вверх или в ряд). Самый простой способ для быстрого создания интерфейса.</p>
+                    </div>
+                </li>
+                <li>
+                    <span class="badge">2</span>
+                    <div>
+                        <strong>Метод grid(row, column)</strong>
+                        <p>Используется для размещения элементов в виде таблицы (сетки), где каждый виджет попадает в указанную строку и столбец.</p>
+                    </div>
+                </li>
+                <li>
+                    <span class="badge">3</span>
+                    <div>
+                        <strong>Метод place(x, y)</strong>
+                        <p>Указывает точные координаты верхнего левого угла метки в пикселях относительно окна. Подходит для точного позиционирования.</p>
+                    </div>
+                </li>
+            </ul>
+
+            <h3>Пример кода</h3>
+            <pre><code class="language-python">import tkinter as tk
+
+root = tk.Tk()
+root.title("Размещение меток")
+root.geometry("400x250")
+
+# 1. Метод place() — точное размещение по координатам
+label_place = tk.Label(root, text="Метка через place (x=100, y=50)", bg="#dbeafe")
+label_place.place(x=100, y=50)
+
+# 2. Метод pack() — автоматическое размещение
+label_pack = tk.Label(root, text="Метка через pack()", bg="#dcfce7")
+label_pack.pack(pady=10)
+
+# 3. Метод grid() — размещение в виде таблицы
+label_grid = tk.Label(root, text="Метка в ячейке (0, 0)", bg="#fef9c3")
+label_grid.grid(row=0, column=0, padx=10, pady=10)
+
+root.mainloop()</code></pre>
+
+            <h3>Сравнение методов размещения</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Метод</th>
+                        <th>Принцип работы</th>
+                        <th>Основные параметры</th>
+                        <th>Пример</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>pack()</code></td>
+                        <td>Упаковывает виджеты блоками вдоль краёв окна</td>
+                        <td><code>side</code>, <code>padx</code>, <code>pady</code>, <code>fill</code></td>
+                        <td><code>label.pack(pady=20)</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>grid()</code></td>
+                        <td>Раскладывает виджеты по ячейкам таблицы</td>
+                        <td><code>row</code> (строка), <code>column</code> (столбец), <code>sticky</code></td>
+                        <td><code>label.grid(row=0, column=1)</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>place()</code></td>
+                        <td>Размещает по точным координатам</td>
+                        <td><code>x</code>, <code>y</code> (в пикселях), <code>relx</code>, <code>rely</code></td>
+                        <td><code>label.place(x=100, y=50)</code></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>На что обратить внимание</h3>
+            <ul class="func-rules">
+                <li><b>pack():</b> Отлично подходит, если нужно просто вывести несколько надписей или кнопок одну под другой.</li>
+                <li><b>grid(row, column):</b> Нумерация строк (<code>row</code>) и столбцов (<code>column</code>) всегда начинается с <code>0</code>. Удобно для форм ввода (например, «Логин» — в столбце 0, поле ввода — в столбце 1).</li>
+                <li><b>place(x, y):</b> Точка отсчёта <code>(0, 0)</code> находится в верхнем левом углу окна. При увеличении <code>x</code> метка сдвигается вправо, при увеличении <code>y</code> — вниз.</li>
+            </ul>
+
+            <p class="note"><b>Запомни:</b> Нельзя смешивать <code>pack()</code> и <code>grid()</code> внутри одного и того же окна (или фрейма) — это вызовет ошибку. Выберите для контейнера один из этих методов. Метод <code>place()</code> можно использовать отдельно или комбинировать, но при изменении размера окна элементы с <code>place()</code> не сдвигаются автоматически.</p>
+        </section>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+</body>
+
+</html>

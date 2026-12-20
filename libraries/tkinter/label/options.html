@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Python (Tkinter) - Настройка метки (Label)</title>
+    <link rel="stylesheet" href="https://unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-mocha.css">
+    <link rel="stylesheet" href="../../assets/theory.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="wrap hero">
+            <div>
+                <h1>Python (Tkinter) - Настройка метки (Label)</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <section class="card" id="label-widget">
+            <h2>Настройка вида метки</h2>
+            <p class="intro-text">Виджет <code>Label</code> в библиотеке <code>tkinter</code> используется для отображения текста или изображений на экране. С помощью его параметров можно гибко настроить шрифт, цвета, внутренние отступы и рамку.</p>
+
+            <h3>Пример кода</h3>
+            <pre><code class="language-python">import tkinter as tk
+
+root = tk.Tk()
+root.title("Пример метки")
+root.geometry("400x200")
+
+# Создание метки
+label = tk.Label(
+    root,                       # Указание родительского элемента
+    text="Привет, Tkinter!",    # Текст метки
+    font=("Arial", 18, "bold"), # Шрифт (название, размер, стиль)
+    fg="blue",                  # Цвет текста
+    bg="lightyellow",           # Цвет фона метки
+    padx=20,                    # Отступы по горизонтали
+    pady=10,                    # Отступы по вертикали
+    borderwidth=2,              # Толщина границы
+    relief="solid"              # Стиль границы: flat, raised, sunken, groove, ridge, solid
+)
+
+# Размещение метки в окне
+label.pack(pady=20)             # Автоматическое размещение с отступом сверху/снизу
+
+root.mainloop()</code></pre>
+
+            <h3>Пошаговое объяснение параметров</h3>
+            <ul class="func-rules">
+                <li><b>Родительский элемент (<code>root</code>):</b> первый аргумент всегда указывает окно или контейнер (например, <code>Frame</code>), внутри которого будет находиться метка.</li>
+                <li><b><code>text</code>:</b> строка с текстом, который отображается внутри метки. Для переноса строки можно использовать символ <code>\n</code>.</li>
+                <li><b><code>font</code>:</b> кортеж, задающий параметры шрифта:
+                    <ul>
+                        <li>название шрифта (например, <code>"Arial"</code>, <code>"Times New Roman"</code>);</li>
+                        <li>размер букв (например, <code>18</code>);</li>
+                        <li>стиль текста (например, <code>"bold"</code> — жирный, <code>"italic"</code> — курсив, или <code>"bold italic"</code>).</li>
+                    </ul>
+                </li>
+                <li><b><code>fg</code> (foreground):</b> цвет текста. Можно указать название цвета на английском (<code>"blue"</code>) или HEX-код (например, <code>"#FF5733"</code>).</li>
+                <li><b><code>bg</code> (background):</b> цвет фона метки. Также поддерживает названия цветов и HEX-коды.</li>
+                <li><b><code>padx</code> и <code>pady</code>:</b> внутренние отступы в пикселях между текстом и границами самой метки (по горизонтали и по вертикали соответственно).</li>
+                <li><b><code>borderwidth</code> (или <code>bd</code>):</b> толщина рамки вокруг метки в пикселях.</li>
+                <li><b><code>relief</code>:</b> стиль (рельеф) границы. Без него рамка может быть незаметной, даже если задан <code>borderwidth</code>.</li>
+            </ul>
+
+            <h3>Основные параметры настройки Label</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Параметр</th>
+                        <th>Описание</th>
+                        <th>Пример</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>text</code></td>
+                        <td>Текст, отображаемый на метке</td>
+                        <td><code>text="Привет, мир!"</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>font</code></td>
+                        <td>Кортеж вида <code>(шрифт, размер, стиль)</code></td>
+                        <td><code>font=("Verdana", 14, "italic")</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>fg</code></td>
+                        <td>Цвет текста (название или HEX-код)</td>
+                        <td><code>fg="#FF5733"</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>bg</code></td>
+                        <td>Цвет фона метки (название или HEX-код)</td>
+                        <td><code>bg="lightyellow"</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>padx</code> / <code>pady</code></td>
+                        <td>Внутренние отступы по горизонтали и вертикали</td>
+                        <td><code>padx=20, pady=10</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>borderwidth</code></td>
+                        <td>Ширина рамки вокруг метки</td>
+                        <td><code>borderwidth=2</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>relief</code></td>
+                        <td>Стиль границы (<code>flat</code>, <code>raised</code>, <code>sunken</code>, <code>groove</code>, <code>ridge</code>, <code>solid</code>)</td>
+                        <td><code>relief="solid"</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>justify</code></td>
+                        <td>Выравнивание многострочного текста (<code>left</code>, <code>center</code>, <code>right</code>)</td>
+                        <td><code>justify="left"</code></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p class="note"><b>Запомни:</b> Создание виджета (<code>tk.Label(...)</code>) ещё не отображает его на экране. Чтобы метка появилась в окне, обязательно вызови один из менеджеров геометрии — например, <code>label.pack(pady=20)</code>, где <code>pady</code> задаёт уже <b>внешний</b> отступ от других элементов и краёв окна.</p>
+        </section>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+</body>
+
+</html>

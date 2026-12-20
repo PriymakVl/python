@@ -1,0 +1,97 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Python (Tkinter) - Метка (Label)</title>
+    <link rel="stylesheet" href="https://unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-mocha.css">
+    <link rel="stylesheet" href="../../assets/theory.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="wrap hero">
+            <div>
+                <h1>Python (Tkinter) – Label</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <section class="card" id="label-widget">
+            <h2>Виджет Label (Метка)</h2>
+            <p class="intro-text">Виджет <code>Label</code> используется для отображения статичного текста или изображений в окне приложения. Если текст метки нужно обновить во время работы программы, для этого применяется метод <code>config()</code> (или его полный аналог <code>configure()</code>).</p>
+
+            <h3>Пример кода</h3>
+            <pre><code class="language-python">import tkinter as tk
+
+# Создание главного окна
+root = tk.Tk()
+root.title("Работа с Label")
+root.geometry("350x180")
+
+# Создание текстовой метки и её размещение
+label = tk.Label(root, text="Старый текст")
+label.pack(pady=20)
+
+# Изменение текста метки с помощью метода config
+label.config(text="Новый текст")
+
+# Запуск главного цикла обработки событий
+root.mainloop()</code></pre>
+
+            <h3>Пошаговое объяснение кода</h3>
+            <ul class="func-rules">
+                <li><b>Импорт и создание окна:</b> <code>import tkinter as tk</code> подключает библиотеку, а <code>root = tk.Tk()</code> создаёт главное окно приложения.</li>
+                <li><b>Создание метки:</b> <code>tk.Label(root, text="Старый текст")</code> создаёт виджет метки, привязанный к окну <code>root</code>, и задаёт ему начальный текст.</li>
+                <li><b>Размещение в окне:</b> <code>label.pack()</code> (или <code>label.pack(pady=20)</code> для отступа) отображает созданную метку внутри окна. Без вызова упаковщика элемент не появится на экране.</li>
+                <li><b>Изменение параметров:</b> <code>label.config(text="Новый текст")</code> обновляет текст существующей метки без необходимости создавать её заново.</li>
+                <li><b>Запуск цикла:</b> <code>root.mainloop()</code> оставляет окно открытым и обрабатывает события.</li>
+            </ul>
+
+            <h3>Полезные параметры метода config() для Label</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Параметр</th>
+                        <th>Описание</th>
+                        <th>Пример</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>text</code></td>
+                        <td>Изменяет текст, отображаемый в метке</td>
+                        <td><code>label.config(text="Готово!")</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>fg</code></td>
+                        <td>Меняет цвет текста</td>
+                        <td><code>label.config(fg="red")</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>bg</code></td>
+                        <td>Меняет цвет фона под текстом</td>
+                        <td><code>label.config(bg="#e2e8f0")</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>font</code></td>
+                        <td>Задаёт шрифт и его размер</td>
+                        <td><code>label.config(font=("Arial", 14, "bold"))</code></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p class="note"><b>Запомни:</b> Метод <code>config()</code> позволяет менять сразу несколько свойств одной строкой — например: <code>label.config(text="Успех", fg="green")</code>. В вашем примере строка с <code>config()</code> выполняется сразу при запуске, поэтому пользователь увидит уже обновлённый текст (<code>"Новый текст"</code>). Чаще всего этот метод вызывают внутри функций — например, при нажатии на кнопку.</p>
+        </section>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+</body>
+
+</html>

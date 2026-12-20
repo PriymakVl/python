@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Python (Tkinter) - Button</title>
+    <link rel="stylesheet" href="https://unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-mocha.css">
+    <link rel="stylesheet" href="../assets/theory.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="wrap hero">
+            <div>
+                <h1>Python (Tkinter) - Виджет Button</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <section class="card" id="button-widget">
+            <h2>Создание кнопки (Button)</h2>
+            <p class="intro-text">Виджет <code>Button</code> в библиотеке <code>tkinter</code> используется для создания интерактивных кнопок, которые выполняют определённое действие (вызывают функцию) при нажатии.</p>
+
+            <h3>Основные правила создания и размещения</h3>
+            <ol class="func-rules">
+                <li>Сначала описывается функция, которая будет выполняться при клике на кнопку (обработчик события).</li>
+                <li>Для создания кнопки используется класс <code>Button</code>:
+                    <ul>
+                        <li><code>root</code> — родительский элемент (окно или фрейм), в котором создаётся кнопка.</li>
+                        <li><code>command</code> — имя функции (<strong>без круглых скобок</strong>), которая вызовется при нажатии.</li>
+                    </ul>
+                </li>
+                <li>Для размещения кнопки в окне используется метод <code>pack()</code> с внешними отступами (например, <code>pady=50</code>).</li>
+            </ol>
+
+            <h3>Пример кода</h3>
+            <pre><code class="language-python">import tkinter as tk
+
+# Функция, которая выполняется при нажатии кнопки
+def on_button_click():
+    print("Кнопка нажата!")
+
+# Создание главного окна
+root = tk.Tk()
+root.title("Пример Button")
+root.geometry("400x200")
+
+# Создание кнопки
+button = tk.Button(
+    root,                    # Указание родительского элемента
+    text="Нажми меня",       # Текст кнопки
+    font=("Arial", 14),      # Шрифт текста
+    fg="white",              # Цвет текста
+    bg="blue",               # Цвет фона кнопки
+    padx=20,                 # Отступы по горизонтали внутри кнопки
+    pady=10,                 # Отступы по вертикали внутри кнопки
+    command=on_button_click  # Связывание кнопки с функцией
+)
+
+# Размещение кнопки в окне
+button.pack(pady=50)         # Отступ сверху/снизу
+
+# Запуск главного цикла обработки событий
+root.mainloop()</code></pre>
+
+            <h3>Объяснение параметров кнопки</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Параметр</th>
+                        <th>Описание</th>
+                        <th>Пример</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>text</code></td>
+                        <td>Текст, который отображается на кнопке</td>
+                        <td><code>text="Нажми меня"</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>font</code></td>
+                        <td>Настройка шрифта (название шрифта, размер, стиль)</td>
+                        <td><code>font=("Arial", 14, "bold")</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>fg</code> (foreground)</td>
+                        <td>Цвет текста кнопки</td>
+                        <td><code>fg="white"</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>bg</code> (background)</td>
+                        <td>Цвет фона кнопки</td>
+                        <td><code>bg="blue"</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>padx</code> и <code>pady</code></td>
+                        <td>Внутренние отступы внутри кнопки (по горизонтали и вертикали)</td>
+                        <td><code>padx=20, pady=10</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>command</code></td>
+                        <td>Функция, которая вызывается при нажатии кнопки</td>
+                        <td><code>command=on_button_click</code></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Дополнительные настройки</h3>
+            <p class="intro-text">Свойства уже созданной кнопки можно менять в любой момент работы программы с помощью метода <code>config()</code>:</p>
+
+            <ul class="func-rules">
+                <li><strong>Изменение размеров кнопки</strong> (устанавливается в символах):</li>
+            </ul>
+            <pre><code class="language-python">button.config(width=15, height=2)  # Установка размеров (в символах)</code></pre>
+
+            <ul class="func-rules">
+                <li><strong>Отключение и включение кнопки</strong>:</li>
+            </ul>
+            <pre><code class="language-python">button.config(state="disabled")  # Отключить кнопку
+button.config(state="normal")    # Включить кнопку</code></pre>
+
+            <p class="note"><b>Запомни:</b> При передаче функции в параметр <code>command</code> круглые скобки не ставятся! Пишите <code>command=on_button_click</code>, а не <code>command=on_button_click()</code>. Иначе функция выполнится сразу при создании окна, а не при нажатии на кнопку.</p>
+        </section>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+</body>
+
+</html>

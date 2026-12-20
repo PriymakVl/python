@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Python (Tkinter) - Label</title>
+    <link rel="stylesheet" href="https://unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-mocha.css">
+    <link rel="stylesheet" href="../../assets/theory.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="wrap hero">
+            <div>
+                <h1>Python (Tkinter) - Виджет Label</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <section class="card" id="label-widget">
+            <h2>Текстовая метка (Label)</h2>
+            <p class="intro-text">Виджет <code>Label</code> в библиотеке <code>tkinter</code> используется для отображения статического текста (надписей, заголовков, подсказок) или изображений внутри окна приложения.</p>
+
+            <h3>Основные правила создания и размещения</h3>
+            <ol class="func-rules">
+                <li>Для создания метки используется класс <code>Label</code>:
+                    <ul>
+                        <li><code>root</code> — родительский элемент (окно или фрейм), в котором создаётся метка.</li>
+                        <li><code>text</code> — текст, который будет отображаться на метке.</li>
+                    </ul>
+                </li>
+                <li>Для размещения метки в окне используется метод <code>pack()</code>:
+                    <ul>
+                        <li><code>pady</code> — внешние отступы по вертикали (сверху и снизу в пикселях).</li>
+                    </ul>
+                </li>
+            </ol>
+
+            <h3>Пример кода</h3>
+            <pre><code class="language-python">import tkinter as tk
+
+# Создание главного окна
+root = tk.Tk()
+root.title("Пример Label")
+root.geometry("400x200")
+
+# Создание метки
+label = tk.Label(
+    root,
+    text="Привет, Tkinter!",
+)
+
+# Размещение метки в окне
+label.pack(pady=20)
+
+# Запуск главного цикла обработки событий
+root.mainloop()</code></pre>
+
+            <h3>Полезные параметры Label и pack()</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Параметр</th>
+                        <th>Где используется</th>
+                        <th>Описание</th>
+                        <th>Пример</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>text</code></td>
+                        <td><code>Label()</code></td>
+                        <td>Задаёт текст метки</td>
+                        <td><code>text="Привет!"</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>font</code></td>
+                        <td><code>Label()</code></td>
+                        <td>Шрифт, размер и начертание текста</td>
+                        <td><code>font=("Arial", 16, "bold")</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>fg</code></td>
+                        <td><code>Label()</code></td>
+                        <td>Цвет текста (название или HEX-код)</td>
+                        <td><code>fg="#1e293b"</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>bg</code></td>
+                        <td><code>Label()</code></td>
+                        <td>Цвет фона самой метки</td>
+                        <td><code>bg="lightblue"</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>pady</code> / <code>padx</code></td>
+                        <td><code>pack()</code></td>
+                        <td>Внешний отступ по вертикали / горизонтали</td>
+                        <td><code>label.pack(pady=15, padx=10)</code></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p class="note"><b>Запомни:</b> Создание виджета (<code>tk.Label(...)</code>) и его размещение (<code>label.pack(...)</code>) — это два разных шага. Если забыть вызвать метод <code>pack()</code> (или другой менеджер геометрии), метка не появится в окне.</p>
+        </section>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+</body>
+
+</html>

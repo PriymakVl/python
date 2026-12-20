@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Python (Tkinter) - Создание главного окна</title>
+    <link rel="stylesheet" href="https://unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-mocha.css">
+    <link rel="stylesheet" href="../assets/theory.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="wrap hero">
+            <div>
+                <h1>Python (Tkinter) - Создание главного окна</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <section class="card" id="main-window">
+            <h2>Создание главного окна</h2>
+            <p class="intro-text">Работа с графическим интерфейсом в библиотеке <code>tkinter</code> всегда начинается с создания главного (корневого) окна приложения, в котором впоследствии размещаются все остальные элементы — кнопки, поля ввода, надписи и списки.</p>
+
+            <h3>Пример кода</h3>
+            <pre><code class="language-python">import tkinter as tk
+
+# Создание главного окна
+root = tk.Tk()
+
+# Настройка параметров окна
+root.title("Мое первое окно")       # Установка заголовка
+root.geometry("400x300")            # Размер окна (ширина x высота)
+root.resizable(False, False)        # Запрет изменения размера окна
+
+# Установка цвета фона
+root.configure(bg="yellow")
+
+# Запуск главного цикла обработки событий
+root.mainloop()</code></pre>
+
+            <h3>Пошаговое объяснение кода</h3>
+            <ul class="func-rules">
+                <li><b>Импорт библиотеки:</b> <code>import tkinter as tk</code> подключает модуль и задаёт короткий псевдоним <code>tk</code> для удобного обращения к его классам и методам.</li>
+                <li><b>Создание окна:</b> <code>root = tk.Tk()</code> создаёт экземпляр главного окна приложения. Переменную обычно называют <code>root</code> или <code>window</code>.</li>
+                <li><b>Настройка заголовка:</b> <code>title("...")</code> задаёт текст, который отображается в верхней строке окна.</li>
+                <li><b>Настройка размеров:</b> <code>geometry("ширинаxвысота")</code> устанавливает начальные размеры окна в пикселях (между числами ставится латинская буква <code>x</code>).</li>
+                <li><b>Запрет изменения размеров:</b> <code>resizable(False, False)</code> блокирует изменение размера окна пользователем по ширине и по высоте.</li>
+                <li><b>Цвет фона:</b> <code>configure(bg="...")</code> (или <code>config(bg="...")</code>) меняет цвет фона окна. Можно указывать название цвета на английском или HEX-код (например, <code>"#f0f0f0"</code>).</li>
+                <li><b>Запуск главного цикла:</b> <code>root.mainloop()</code> запускает бесконечный цикл обработки событий (кликов, нажатий клавиш), благодаря которому окно остаётся открытым.</li>
+            </ul>
+
+            <h3>Полезные методы настройки окна</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Метод</th>
+                        <th>Описание</th>
+                        <th>Пример</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>title(текст)</code></td>
+                        <td>Устанавливает заголовок окна</td>
+                        <td><code>root.title("Калькулятор")</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>geometry("ШxВ+X+Y")</code></td>
+                        <td>Задаёт размер окна и его начальную позицию на экране</td>
+                        <td><code>root.geometry("400x300+200+100")</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>resizable(w, h)</code></td>
+                        <td>Разрешает (<code>True</code>) или запрещает (<code>False</code>) менять ширину и высоту</td>
+                        <td><code>root.resizable(True, False)</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>minsize(w, h)</code> / <code>maxsize(w, h)</code></td>
+                        <td>Ограничивает минимальный и максимальный размер окна</td>
+                        <td><code>root.minsize(300, 200)</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>configure(bg=цвет)</code></td>
+                        <td>Меняет цвет фона окна</td>
+                        <td><code>root.configure(bg="#e2e8f0")</code></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p class="note"><b>Запомни:</b> Все виджеты и настройки главного окна должны находиться <b>до</b> вызова <code>root.mainloop()</code>. Код, написанный после этой строки, выполнится только после закрытия окна пользователем.</p>
+        </section>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+</body>
+
+</html>
