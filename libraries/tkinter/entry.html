@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Python (Tkinter) - Entry</title>
+    <link rel="stylesheet" href="https://unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-mocha.css">
+    <link rel="stylesheet" href="../assets/theory.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="wrap hero">
+            <div>
+                <h1>Python (Tkinter) - Виджет Entry</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <section class="card" id="entry-widget">
+            <h2>Однострочный ввод текста (Entry)</h2>
+            <p class="intro-text">Поле для ввода текста в библиотеке <code>tkinter</code> можно создать при помощи виджетов <code>Entry</code> и <code>Text</code>. Виджет <code>Entry</code> используется именно для <strong>однострочного</strong> ввода текста (например, логина, имени или числа).</p>
+
+            <h3>Основные правила работы</h3>
+            <ol class="func-rules">
+                <li>Поле создаётся как объект <code>Entry</code> и привязывается к главному окну (<code>root</code>) или контейнеру.</li>
+                <li>Ширина поля задаётся параметром <code>width</code> (в символах).</li>
+                <li>Для отображения виджета в окне вызывается менеджер геометрии, например <code>pack()</code>.</li>
+                <li>Для извлечения введённого текста используется метод <code>get()</code> — в виджете <code>Entry</code> он вызывается <strong>без аргументов</strong>.</li>
+            </ol>
+
+            <h3>Пример кода</h3>
+            <pre><code class="language-python">import tkinter as tk
+
+def get_entry_text():
+    # Извлекаем текст без аргументов
+    entered_text = entry.get()
+    print(f"Вы ввели: {entered_text}")
+
+# Создаем основное окно
+root = tk.Tk()
+root.title("Однострочное текстовое поле")
+
+# Создаем текстовое поле
+entry = tk.Entry(root, width=30)
+entry.pack(pady=10)
+
+# Кнопка для вывода введенного текста
+button = tk.Button(root, text="Получить текст", command=get_entry_text)
+button.pack(pady=10)
+
+# Запуск главного цикла
+root.mainloop()</code></pre>
+
+            <h3>Объяснение основных элементов</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Элемент</th>
+                        <th>Описание</th>
+                        <th>Пример</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>Entry</code></td>
+                        <td>Виджет для однострочного ввода текста</td>
+                        <td><code>tk.Entry(root, width=30)</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>width</code></td>
+                        <td>Ширина текстового поля (в символах)</td>
+                        <td><code>width=30</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>get()</code></td>
+                        <td>Метод для извлечения введённого текста (без аргументов)</td>
+                        <td><code>entry.get()</code></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p class="note"><b>Запомни:</b> Метод <code>get()</code> у виджета <code>Entry</code> всегда вызывается <strong>без аргументов</strong> и возвращает строку со всем содержимым поля.</p>
+        </section>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+</body>
+
+</html>

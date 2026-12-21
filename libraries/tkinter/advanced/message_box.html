@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Python (Tkinter) - Модуль messagebox</title>
+    <link rel="stylesheet" href="https://unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-mocha.css">
+    <link rel="stylesheet" href="../../assets/theory.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="wrap hero">
+            <div>
+                <h1>Python (Tkinter) - Модуль messagebox</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <section class="card" id="messagebox-module">
+            <h2>Модуль messagebox</h2>
+            <p class="intro-text">Модуль <code>messagebox</code> в библиотеке <code>tkinter</code> позволяет создавать стандартные всплывающие сообщения для взаимодействия с пользователем. Он импортируется отдельно с помощью конструкции <code>from tkinter import messagebox</code>.</p>
+
+            <h3>Основные особенности модуля</h3>
+            <ol class="func-rules">
+                <li>Создаёт всплывающие диалоговые окна поверх главного окна приложения.</li>
+                <li>Содержит готовые диалоговые окна для:
+                    <ul>
+                        <li>уведомлений;</li>
+                        <li>подтверждений;</li>
+                        <li>предупреждений;</li>
+                        <li>ошибок.</li>
+                    </ul>
+                </li>
+                <li>Имеет фиксированный системный стиль оформления, который автоматически подстраивается под операционную систему.</li>
+            </ol>
+
+            <h3>Основные методы messagebox</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Метод</th>
+                        <th>Описание</th>
+                        <th>Возвращаемое значение</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>showinfo(title, message)</code></td>
+                        <td>Отображает информационное сообщение. <code>title</code> — заголовок окна, <code>message</code> — текст сообщения.</td>
+                        <td><code>'ok'</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>showwarning(title, message)</code></td>
+                        <td>Отображает предупреждение.</td>
+                        <td><code>'ok'</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>showerror(title, message)</code></td>
+                        <td>Отображает сообщение об ошибке.</td>
+                        <td><code>'ok'</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>askquestion(title, message)</code></td>
+                        <td>Диалоговое окно с кнопками «Да» и «Нет».</td>
+                        <td>Строка <code>'yes'</code> или <code>'no'</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>askokcancel(title, message)</code></td>
+                        <td>Диалоговое окно с кнопками «ОК» и «Отмена».</td>
+                        <td><code>True</code> или <code>False</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>askyesno(title, message)</code></td>
+                        <td>Диалоговое окно с кнопками «Да» и «Нет».</td>
+                        <td><code>True</code> или <code>False</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>askretrycancel(title, message)</code></td>
+                        <td>Диалоговое окно с кнопками «Повторить» и «Отмена».</td>
+                        <td><code>True</code> или <code>False</code></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h3>Пример кода</h3>
+            <pre><code class="language-python">import tkinter as tk
+from tkinter import messagebox
+
+
+# Функции для показа сообщений
+def show_message():
+    # Пример информационного сообщения
+    messagebox.showinfo("Информация", "Это информационное сообщение!")
+
+
+def show_warning():
+    # Пример предупреждения
+    messagebox.showwarning("Предупреждение", "Будьте осторожны!")
+
+
+def show_error():
+    # Пример ошибки
+    messagebox.showerror("Ошибка", "Произошла ошибка!")
+
+
+def ask_question():
+    # Пример вопроса (возвращает строку 'yes' или 'no')
+    result = messagebox.askquestion("Подтверждение", "Вы уверены?")
+    if result == 'yes':
+        print("Пользователь нажал 'Да'")
+    else:
+        print("Пользователь нажал 'Нет'")
+
+
+def ask_ok_cancel():
+    # Пример запроса подтверждения (возвращает True или False)
+    result = messagebox.askokcancel("Подтверждение", "Продолжить выполнение?")
+    if result:
+        print("Пользователь нажал 'ОК'")
+    else:
+        print("Пользователь нажал 'Отмена'")
+
+
+# Основное окно приложения
+root = tk.Tk()
+root.title("Пример MessageBox")
+
+# Кнопки для вызова различных типов сообщений
+tk.Button(root, text="Показать информацию", command=show_message).pack(pady=5)
+tk.Button(root, text="Показать предупреждение", command=show_warning).pack(pady=5)
+tk.Button(root, text="Показать ошибку", command=show_error).pack(pady=5)
+tk.Button(root, text="Спросить (Да/Нет)", command=ask_question).pack(pady=5)
+tk.Button(root, text="Спросить (ОК/Отмена)", command=ask_ok_cancel).pack(pady=5)
+
+# Запуск основного цикла
+root.mainloop()</code></pre>
+
+            <p class="note"><b>Запомни:</b> Обратите внимание на разницу между <code>askquestion()</code> и <code>askyesno()</code>: оба метода показывают кнопки «Да» и «Нет», но первый возвращает строку (<code>'yes'</code> / <code>'no'</code>), а второй — логическое значение (<code>True</code> / <code>False</code>).</p>
+        </section>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+</body>
+
+</html>

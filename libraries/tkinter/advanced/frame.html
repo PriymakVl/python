@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Python (Tkinter) - Frame</title>
+    <link rel="stylesheet" href="https://unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-mocha.css">
+    <link rel="stylesheet" href="../../assets/theory.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="wrap hero">
+            <div>
+                <h1>Python (Tkinter) - Контейнер Frame</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <section class="card" id="frame-widget">
+            <h2>Контейнер (Frame)</h2>
+            <p class="intro-text">Виджет <code>Frame</code> (рамка) в библиотеке <code>tkinter</code> является родительским элементом (контейнером) для других виджетов, таких как метки (<code>Label</code>), кнопки (<code>Button</code>) и др.</p>
+
+            <h3>Пример кода</h3>
+            <pre><code class="language-python">import tkinter as tk
+
+# Создаем основное окно приложения
+root = tk.Tk()
+root.title("Пример Frame")
+root.geometry("400x300")  # Устанавливаем размер окна
+
+# Создаем Frame (рамку) и настраиваем его
+frame = tk.Frame(root, bg="lightblue", width=300, height=200)
+frame.pack_propagate(False)  # Отключаем автоматическую подгонку размера по содержимому
+frame.pack(padx=20, pady=20)  # Размещаем рамку с отступами
+
+# Добавляем элементы в Frame
+label = tk.Label(frame, text="Это метка внутри рамки", bg="lightblue")
+label.pack(pady=10)
+
+button = tk.Button(frame, text="Кнопка внутри рамки")
+button.pack(pady=10)
+
+# Запуск основного цикла приложения
+root.mainloop()</code></pre>
+
+            <h3>Объяснение</h3>
+            <ol class="func-rules">
+                <li><strong>Создание окна:</strong> мы создаем основное окно приложения с помощью <code>tk.Tk()</code>.</li>
+                <li><strong>Создание Frame:</strong> <code>frame = tk.Frame(root, bg="lightblue", width=300, height=200)</code> создает рамку, задавая ей цвет фона и размеры.</li>
+                <li><strong>Отключение изменения размера:</strong> <code>frame.pack_propagate(False)</code> предотвращает изменение размера рамки в зависимости от содержимого.</li>
+                <li><strong>Размещение Frame:</strong> <code>frame.pack(padx=20, pady=20)</code> размещает рамку в окне с отступами от края.</li>
+                <li><strong>Добавление элементов:</strong> внутри рамки можно добавить различные виджеты, такие как метки (<code>Label</code>) и кнопки (<code>Button</code>).</li>
+            </ol>
+
+            <p class="note"><b>Итог:</b> этот пример создаст окно с рамкой, в которой находятся метка и кнопка.</p>
+        </section>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+</body>
+
+</html>

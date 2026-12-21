@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="ru">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>Python (Tkinter) - Text</title>
+    <link rel="stylesheet" href="https://unpkg.com/@catppuccin/highlightjs@1.0.1/css/catppuccin-mocha.css">
+    <link rel="stylesheet" href="../assets/theory.css">
+</head>
+
+<body>
+
+    <header>
+        <div class="wrap hero">
+            <div>
+                <h1>Python (Tkinter) - Виджет Text</h1>
+            </div>
+        </div>
+    </header>
+
+    <main class="wrap">
+
+        <section class="card" id="text-widget">
+            <h2>Многострочный ввод текста (Text)</h2>
+            <p class="intro-text">Поле для ввода текста в библиотеке <code>tkinter</code> можно создать при помощи виджетов <code>Entry</code> и <code>Text</code>. Виджет <code>Text</code> позволяет вводить <strong>многострочные</strong> тексты (например, комментарии, заметки или описания).</p>
+
+            <h3>Основные правила работы</h3>
+            <ol class="func-rules">
+                <li>Поле создаётся как объект <code>Text</code> и привязывается к главному окну (<code>root</code>) или контейнеру.</li>
+                <li>Размеры задаются параметрами <code>width</code> (ширина в символах) и <code>height</code> (высота в строках).</li>
+                <li>Для отображения виджета в окне вызывается менеджер геометрии, например <code>pack()</code>.</li>
+                <li>Для извлечения текста используется метод <code>get()</code> — в виджете <code>Text</code> нужно обязательно <strong>указать диапазон</strong> (начало и конец).</li>
+            </ol>
+
+            <h3>Пример кода</h3>
+            <pre><code class="language-python">import tkinter as tk
+
+def get_text():
+    # Получаем текст с начала до конца
+    entered_text = text.get("1.0", tk.END).strip()
+    print(f"Вы ввели:\n{entered_text}")
+
+# Создаем основное окно
+root = tk.Tk()
+root.title("Многострочное текстовое поле")
+
+# Создаем многострочное текстовое поле
+text = tk.Text(root, width=40, height=10)
+text.pack(pady=10)
+
+# Кнопка для вывода введенного текста
+button = tk.Button(root, text="Получить текст", command=get_text)
+button.pack(pady=10)
+
+# Запуск главного цикла
+root.mainloop()</code></pre>
+
+            <h3>Объяснение основных элементов</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Элемент</th>
+                        <th>Описание</th>
+                        <th>Пример</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><code>Text</code></td>
+                        <td>Виджет для многострочного ввода текста</td>
+                        <td><code>tk.Text(root, width=40, height=10)</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>width</code> / <code>height</code></td>
+                        <td>Ширина поля (в символах) и высота (в строках)</td>
+                        <td><code>width=40, height=10</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>get(start, end)</code></td>
+                        <td>Метод для извлечения текста в указанном диапазоне</td>
+                        <td><code>text.get("1.0", tk.END)</code></td>
+                    </tr>
+                    <tr>
+                        <td><code>.strip()</code></td>
+                        <td>Удаляет лишний перевод строки в конце, добавляемый <code>tk.END</code></td>
+                        <td><code>text.get("1.0", tk.END).strip()</code></td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <p class="note"><b>Запомни:</b> Индекс <code>"1.0"</code> означает <strong>1-я строка, 0-й символ</strong> (самое начало текста), а <code>tk.END</code> — конец всего введённого текста.</p>
+        </section>
+
+    </main>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>hljs.highlightAll();</script>
+</body>
+
+</html>
