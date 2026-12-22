@@ -1,51 +1,145 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<link rel="stylesheet" href="../../css/bootstrap.min.css">
-    <link rel="stylesheet" href="../../css/style.css">
-	<title>Change Bg Window - Python Task</title>
-</head>
-<body>
-    
-<div class="container">
-	<h1 class="text-center mt-3">Change Bg Window - Python Task</h1>
-	<div class="row">
-		<div class="col mx-auto">
-			<div class="screenshot-wrp">
-				<img src="screenshots/change_bg_window.png">
-			</div>
-		</div>
-	</div>
-	<div class="row">
-		<div class="col-8 mx-auto">
-			<h2 class="text-center">Задание</h2>
-			<ol class="task">
-				<li>
-					Используя библиотеку tkinter создайте окно
-					<ul>
-						<li>ширина окна  600px</li>
-						<li>высота окна 200px</li>
-						<li>запретить возможность изменять размеры окн</li>
-					</ul>
-				</li>
-				<li>По центру окна разместите две кнопки с текстом «red» и «green»</li>
-				<li>При клике по кнопкам менять цвет фона окна в соответствии с надписью на кнопке</li>
-			</ol>
-		</div>
-	</div>
-	<div class="row">
-		<div class="col-5 mx-auto">
-			<div class="list-group mt-3">
-				<a href="https://drive.google.com/file/d/1UxeuYEPZBssRcNhg0PjCO7RHoUXyPi_t/view?usp=sharing" class="list-group-item list-group-item-action list-group-item-secondary">Демо</a>
-				<a href="https://drive.google.com/file/d/1lANHcks_TBP35MYcXBG8f5FcObCwzZiw/view?usp=sharing" class="list-group-item list-group-item-action list-group-item-secondary">Шпаргалка</a>
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Задача по Python: Change Background Window</title>
 
-			</div>
-		</div>
-	</div>
-</div>
+    <!-- Подключение шрифта Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
 
-</body>
+    <!-- Подключение Highlight.js (тема atom-one-dark) -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+    <link rel="stylesheet" href="../../assets/tkinter.css" />
+  </head>
+  <body>
+    <!-- Шапка страницы -->
+    <header>
+      <div class="wrap hero">
+        <div>
+          <h1>Python: библиотека tkinter</h1>
+        </div>
+      </div>
+    </header>
+
+    <!-- Основное содержимое -->
+    <main class="wrap">
+      <article class="card" id="task-card">
+        <h2>Задание 2. Change Background Window</h2>
+
+        <div class="task-body">
+          <!-- Верхний ряд: условие и скриншот/демо на одном уровне -->
+          <div class="task-top">
+            <!-- Блок с условием задачи -->
+            <div class="condition">
+              <p>Условие задачи:</p>
+              <ol>
+                <li>
+                  Используя библиотеку <code>tkinter</code>, создайте окно:
+                  <ol>
+                    <li>ширина окна <code>600px</code></li>
+                    <li>высота окна <code>200px</code></li>
+                    <li>запретить возможность изменять размеры окна</li>
+                  </ol>
+                </li>
+                <li>
+                  По центру окна разместите две кнопки с текстом
+                  <strong>«red»</strong> и <strong>«green»</strong>.
+                </li>
+                <li>
+                  При клике по кнопкам меняйте цвет фона окна в соответствии с
+                  надписью на кнопке.
+                </li>
+              </ol>
+            </div>
+
+            <!-- Блок для отображения демо / скриншота результата -->
+            <div class="screenshot-box">
+              <p class="section-label">Демо:</p>
+              <img
+                src="screenshots/change_bg_window.png"
+                alt="Демо: окно с кнопками red и green"
+                class="screenshot-img"
+              />
+            </div>
+          </div>
+
+          <!-- Кнопка переключения видимости решения -->
+          <button
+            type="button"
+            class="btn-toggle-sol"
+            id="toggle-sol-btn"
+            onclick="toggleSolution()"
+          >
+            Показать решение
+          </button>
+
+          <!-- Скрытый блок с решением (код) -->
+          <div class="solution" id="solution-block">
+            <p class="section-label">Код решения (Python):</p>
+            <pre><code class="language-python">import tkinter as tk
+
+
+def change_bg(color):
+    root.configure(bg=color)
+
+
+# Создаем главное окно
+root = tk.Tk()
+# Заголовок
+root.title("Change Background Window")
+# Настраиваем размеры окна
+root.geometry("600x200")
+# Запрещаем изменение размеров окна
+root.resizable(False, False)
+
+# Контейнер для размещения кнопок по центру окна
+frame = tk.Frame(root)
+frame.pack(expand=True)
+
+# Создаем кнопки "red" и "green"
+btn_red = tk.Button(frame, text="red", width=10, command=lambda: change_bg("red"))
+btn_red.pack(side="left", padx=10)
+
+btn_green = tk.Button(frame, text="green", width=10, command=lambda: change_bg("green"))
+btn_green.pack(side="left", padx=10)
+
+# Запускаем главное окно
+root.mainloop()</code></pre>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      <div class="wrap">Учебные материалы по Python и библиотеке tkinter</div>
+    </footer>
+
+    <script>
+      // Инициализация подсветки синтаксиса Highlight.js
+      document.addEventListener("DOMContentLoaded", () => {
+        if (window.hljs) {
+          hljs.highlightAll();
+        }
+      });
+
+      // Показ и скрытие блока решения
+      function toggleSolution() {
+        const solution = document.getElementById("solution-block");
+        const btn = document.getElementById("toggle-sol-btn");
+        const isVisible = solution.classList.toggle("visible");
+        btn.textContent = isVisible ? "Скрыть решение" : "Показать решение";
+      }
+    </script>
+  </body>
 </html>

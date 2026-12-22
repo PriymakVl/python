@@ -1,44 +1,164 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<link rel="stylesheet" href="../../css/bootstrap.min.css">
-    <link rel="stylesheet" href="../../css/style.css">
-	<title>Change Color Text - Python Task</title>
-</head>
-<body>
-    
-<div class="container">
-	<h1 class="text-center mt-3">Change Color Text - Python Task</h1>
-	<div class="row">
-		<div class="col mx-auto">
-			<div class="screenshot-wrp">
-				<img src="screenshots/change_color_text.png">
-			</div>
-		</div>
-	</div>
-	<div class="row">
-		<div class="col-8 mx-auto">
-			<h2 class="text-center">Задание</h2>
-			<ol class="task">
-				<li>Используя библиотеку tkinter написать скрипт</li>
-				<li>Создать три кнопки «Red», «Blue», «Green»</li>
-				<li>При клике по кнопке менять цвет текста</li>
-			</ol>
-		</div>
-	</div>
-	<div class="row">
-		<div class="col-5 mx-auto">
-			<div class="list-group mt-3">
-				<a href="https://drive.google.com/file/d/1kYUEuHOM71s34y2e0TDaBuiXRbHk7O_L/view?usp=sharing" class="list-group-item list-group-item-action list-group-item-secondary">Демо</a>
-				<a href="https://drive.google.com/file/d/1ZbsufryrUZHgOtB3l6VVmrf3lBNVBIiN/view?usp=sharing" class="list-group-item list-group-item-action list-group-item-secondary">Шпаргалка</a>
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Python - Change Color Text | библиотека tkinter</title>
 
-			</div>
-		</div>
-	</div>
-</div>
+    <!-- Подключение шрифта Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
 
-</body>
+    <!-- Подключение Highlight.js (тема atom-one-dark) -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+    <link rel="stylesheet" href="../../assets/tkinter.css" />
+  </head>
+  <body>
+    <!-- Шапка страницы -->
+    <header>
+      <div class="wrap hero">
+        <div>
+          <h1>Python: библиотека tkinter</h1>
+        </div>
+      </div>
+    </header>
+
+    <!-- Основное содержимое -->
+    <main class="wrap">
+      <article class="card" id="task-card">
+        <h2>Python — Change Color Text (изменение цвета текста)</h2>
+
+        <div class="task-body">
+          <!-- Верхний ряд: условие и скриншот на одном уровне -->
+          <div class="task-top">
+            <!-- Блок с условием задачи -->
+            <div class="condition">
+              <p>Условие задачи:</p>
+              <ol>
+                <li>Используя библиотеку <code>tkinter</code>, написать скрипт.</li>
+                <li>
+                  Создать три кнопки: <strong>«Red»</strong>,
+                  <strong>«Blue»</strong>, <strong>«Green»</strong>.
+                </li>
+                <li>При клике по кнопке менять цвет текста.</li>
+              </ol>
+            </div>
+
+            <!-- Блок для отображения скриншота результата -->
+            <div class="screenshot-box">
+              <img
+                src="screenshots/change_color_text.png"
+                alt="Демо работы программы Change Color Text"
+                class="screenshot-img"
+              />
+            </div>
+          </div>
+
+          <!-- Кнопка переключения видимости решения -->
+          <button
+            type="button"
+            class="btn-toggle-sol"
+            id="toggle-sol-btn"
+            onclick="toggleSolution()"
+          >
+            Показать решение
+          </button>
+
+          <!-- Блок с решением (изначально скрыт) -->
+          <div class="solution" id="solution-block">
+            <p class="section-label">Код решения (Python):</p>
+            <pre><code class="language-python">import tkinter as tk
+
+
+def change_color(color):
+    label.config(fg=color)
+
+
+# Создаем основное окно
+root = tk.Tk()
+root.title("Изменение цвета текста")
+root.geometry("500x220")
+root.resizable(False, False)  # Запрещаем изменение размеров окна
+
+# Создаем метку с текстом
+label = tk.Label(
+    root,
+    text="Выберите цвет текста",
+    font=("Arial", 22, "bold"),
+    pady=30,
+)
+label.pack()
+
+# Контейнер для размещения кнопок в один ряд
+buttons_frame = tk.Frame(root)
+buttons_frame.pack(pady=10)
+
+# Создаем три кнопки
+btn_red = tk.Button(
+    buttons_frame,
+    text="Red",
+    font=("Arial", 13),
+    width=10,
+    command=lambda: change_color("red"),
+)
+btn_red.pack(side="left", padx=8)
+
+btn_blue = tk.Button(
+    buttons_frame,
+    text="Blue",
+    font=("Arial", 13),
+    width=10,
+    command=lambda: change_color("blue"),
+)
+btn_blue.pack(side="left", padx=8)
+
+btn_green = tk.Button(
+    buttons_frame,
+    text="Green",
+    font=("Arial", 13),
+    width=10,
+    command=lambda: change_color("green"),
+)
+btn_green.pack(side="left", padx=8)
+
+# Запускаем главный цикл обработки событий
+root.mainloop()</code></pre>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      <div class="wrap">Учебные материалы по Python и библиотеке tkinter</div>
+    </footer>
+
+    <script>
+      // Инициализация подсветки синтаксиса Highlight.js
+      document.addEventListener("DOMContentLoaded", () => {
+        if (window.hljs) {
+          hljs.highlightAll();
+        }
+      });
+
+      // Показ и скрытие блока решения
+      function toggleSolution() {
+        const solution = document.getElementById("solution-block");
+        const btn = document.getElementById("toggle-sol-btn");
+        const isVisible = solution.classList.toggle("visible");
+        btn.textContent = isVisible ? "Скрыть решение" : "Показать решение";
+      }
+    </script>
+  </body>
 </html>
+```[cite: 2]
+
+Файл `tkinter.css` менять не нужно — он уже полностью готов для такой работы[cite: 1].

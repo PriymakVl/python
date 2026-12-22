@@ -1,45 +1,143 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<link rel="stylesheet" href="../../css/bootstrap.min.css">
-    <link rel="stylesheet" href="../../css/style.css">
-	<title>Change Bg Block - Python Task</title>
-</head>
-<body>
-    
-<div class="container">
-	<h1 class="text-center mt-3">Change Bg Block - Python Task</h1>
-	<div class="row">
-		<div class="col mx-auto">
-			<div class="screenshot-wrp">
-				<img src="screenshots/change_bg_block.png">
-			</div>
-		</div>
-	</div>
-	<div class="row">
-		<div class="col-8 mx-auto">
-			<h2 class="text-center">Задание</h2>
-			<ol class="task">
-				<li>Используя библиотеку tkinter написать скрипт</li>
-				<li>При клике по кнопке «Red» менять фон квадрата на красный</li>
-				<li>При клике по кнопке «Blue» менять фон квадрата на голубой</li>
-				<li>Квадрат создать при помощи Frame</li>
-			</ol>
-		</div>
-	</div>
-	<div class="row">
-		<div class="col-5 mx-auto">
-			<div class="list-group mt-3">
-				<a href="https://drive.google.com/file/d/1PNiSjAjPAs74Cxkb5Lx7Wyx2oYjSW2Q3/view?usp=drive_link" class="list-group-item list-group-item-action list-group-item-secondary">Демо</a>
-				<a href="https://drive.google.com/file/d/1HBv---ivHVgSdt2j23vpaAlhGA5BskjE/view?usp=sharing" class="list-group-item list-group-item-action list-group-item-secondary">Шпаргалка</a>
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Задача по Python: Change Background Block (tkinter)</title>
 
-			</div>
-		</div>
-	</div>
-</div>
+    <!-- Подключение шрифта Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
 
-</body>
+    <!-- Подключение Highlight.js (тема atom-one-dark) -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+    <link rel="stylesheet" href="../../assets/tkinter.css" />
+  </head>
+  <body>
+    <!-- Шапка страницы -->
+    <header>
+      <div class="wrap hero">
+        <div>
+          <h1>Python: библиотека tkinter</h1>
+        </div>
+      </div>
+    </header>
+
+    <!-- Основное содержимое -->
+    <main class="wrap">
+      <article class="card" id="task-card">
+        <h2>Задание. Change Background Block</h2>
+
+        <div class="task-body">
+          <!-- Верхний ряд: условие и скриншот на одном уровне -->
+          <div class="task-top">
+            <!-- Блок с условием задачи -->
+            <div class="condition">
+              <p>Условие задачи:</p>
+              <ol>
+                <li>Используя библиотеку <code>tkinter</code>, написать скрипт.</li>
+                <li>
+                  При клике по кнопке <strong>«Red»</strong> менять фон квадрата
+                  на красный.
+                </li>
+                <li>
+                  При клике по кнопке <strong>«Blue»</strong> менять фон
+                  квадрата на голубой.
+                </li>
+                <li>Квадрат создать при помощи <code>Frame</code>.</li>
+              </ol>
+            </div>
+
+            <!-- Блок для отображения скриншота результата (Демо) -->
+            <div class="screenshot-box">
+              <p class="section-label">1. Демо</p>
+              <img
+                src="screenshots/change_bg_block.png"
+                alt="Демо работы Change Background Block"
+                class="screenshot-img"
+              />
+            </div>
+          </div>
+
+          <!-- Кнопка переключения видимости решения -->
+          <button
+            type="button"
+            class="btn-toggle-sol"
+            id="toggle-sol-btn"
+            onclick="toggleSolution()"
+          >
+            Показать решение
+          </button>
+
+          <!-- Скрытый блок с решением (код) -->
+          <div class="solution" id="solution-block">
+            <p class="section-label">Код решения (Python):</p>
+            <pre><code class="language-python">import tkinter as tk
+
+# Функции изменения цвета фона квадрата
+def set_red():
+    block.config(bg="red")
+
+def set_blue():
+    block.config(bg="lightblue")
+
+# Создаем главное окно
+root = tk.Tk()
+root.title("Change Background Block")
+root.geometry("350x300")
+root.resizable(False, False)
+
+# Создаем квадрат с помощью Frame
+block = tk.Frame(root, width=150, height=150, bg="gray", bd=2, relief="solid")
+block.pack(pady=20)
+
+# Контейнер для кнопок
+btn_frame = tk.Frame(root)
+btn_frame.pack(pady=10)
+
+# Создаем кнопки Red и Blue
+btn_red = tk.Button(btn_frame, text="Red", width=10, command=set_red)
+btn_blue = tk.Button(btn_frame, text="Blue", width=10, command=set_blue)
+
+# Размещаем кнопки рядом
+btn_red.pack(side=tk.LEFT, padx=10)
+btn_blue.pack(side=tk.LEFT, padx=10)
+
+# Запускаем главный цикл
+root.mainloop()</code></pre>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      <div class="wrap">Учебные материалы по Python и библиотеке tkinter</div>
+    </footer>
+
+    <script>
+      // Инициализация подсветки синтаксиса Highlight.js
+      document.addEventListener("DOMContentLoaded", () => {
+        if (window.hljs) {
+          hljs.highlightAll();
+        }
+      });
+
+      // Показ и скрытие блока решения
+      function toggleSolution() {
+        const solution = document.getElementById("solution-block");
+        const btn = document.getElementById("toggle-sol-btn");
+        const isVisible = solution.classList.toggle("visible");
+        btn.textContent = isVisible ? "Скрыть решение" : "Показать решение";
+      }
+    </script>
+  </body>
 </html>
