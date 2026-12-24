@@ -1,40 +1,153 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-	<link rel="stylesheet" href="../../css/bootstrap.min.css">
-    <link rel="stylesheet" href="../../css/style.css">
-	<title>Even Odd Number - Python Task</title>
-</head>
-<body>
-    
-<div class="container">
-	<h1 class="text-center mt-3">Even Odd Number - Python Task</h1>
-	<div class="row">
-		<div class="col mx-auto">
-			<div class="screenshot-wrp">
-				<img src="screenshots/even_odd_number.png">
-			</div>
-		</div>
-	</div>
-	<div class="row">
-		<div class="col-8 mx-auto">
-			<h2 class="text-center">Задание</h2>
-			<ol class="task">
-				<li>Пользователь вводит число → программа определяет чётное оно или нет.</li>
-			</ol>
-		</div>
-	</div>
-	<div class="row">
-		<div class="col-5 mx-auto">
-			<div class="list-group mt-3">
-				<a href="https://drive.google.com/file/d/1VyrZSCFindtQC7uNNGJOuUF3P0eJTjjw/view?usp=sharing" class="list-group-item list-group-item-action list-group-item-secondary">Конспект</a>
-			</div>
-		</div>
-	</div>
-</div>
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Задача по Python: библиотека tkinter</title>
 
-</body>
+    <!-- Подключение шрифта Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Подключение Highlight.js (тема atom-one-dark) -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css"
+    />
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/languages/python.min.js"></script>
+    <link rel="stylesheet" href="../../assets/tkinter.css" />
+  </head>
+  <body>
+    <!-- Шапка страницы -->
+    <header>
+      <div class="wrap hero">
+        <div>
+          <h1>Python: библиотека tkinter</h1>
+        </div>
+      </div>
+    </header>
+
+    <!-- Основное содержимое -->
+    <main class="wrap">
+      <article class="card" id="task-card">
+        <h2>Задание 4. Чётное и нечётное число (Even &amp; Odd Number)</h2>
+
+        <div class="task-body">
+          <!-- Верхний ряд: условие и скриншот на одном уровне -->
+          <div class="task-top">
+            <!-- Блок с условием задачи -->
+            <div class="condition">
+              <p>Условие задачи:</p>
+              <ol>
+                <li>
+                  Используя библиотеку <code>tkinter</code>, создайте окно:
+                  <ol>
+                    <li>заголовок окна <code>Проверка чётности</code></li>
+                    <li>размер окна <code>300x150</code></li>
+                  </ol>
+                </li>
+                <li>
+                  Разместите на окне элементы интерфейса:
+                  <ol>
+                    <li>поле ввода числа (<code>Entry</code>)</li>
+                    <li>кнопку <strong>«Проверить»</strong> (<code>Button</code>)</li>
+                    <li>надпись для вывода результата (<code>Label</code>)</li>
+                  </ol>
+                </li>
+                <li>
+                  Реализуйте логику проверки при нажатии на кнопку:
+                  <ol>
+                    <li>если введено чётное число — вывести <code>Чётное число</code> (цвет <code>green</code>)</li>
+                    <li>если введено нечётное число — вывести <code>Нечётное число</code> (цвет <code>blue</code>)</li>
+                    <li>если введено не число — вывести <code>Введите число!</code> (цвет <code>red</code>)</li>
+                  </ol>
+                </li>
+              </ol>
+            </div>
+
+            <!-- Блок для отображения скриншота результата -->
+            <div class="screenshot-box">
+              <img src="screenshots/even_odd_number.png" alt="Скриншот окна Проверка чётности" class="screenshot-img" />
+            </div>
+          </div>
+
+          <!-- Кнопка переключения видимости решения -->
+          <button
+            type="button"
+            class="btn-toggle-sol"
+            id="toggle-sol-btn"
+            onclick="toggleSolution()"
+          >
+            Показать решение
+          </button>
+
+          <!-- Скрытый блок с решением (код) -->
+          <div class="solution" id="solution-block">
+            <p class="section-label">Код решения (Python):</p>
+            <pre><code class="language-python">import tkinter as tk
+
+
+def check_number():
+    number_text = entry.get()
+    # Проверка: введено ли число
+    if number_text.lstrip('-').isdigit():
+        number = int(number_text)
+        if number % 2 == 0:
+            result_label.config(text="Чётное число", fg="green")
+        else:
+            result_label.config(text="Нечётное число", fg="blue")
+    else:
+        result_label.config(text="Введите число!", fg="red")
+
+
+# Создание окна
+root = tk.Tk()
+root.title("Проверка чётности")
+root.geometry("300x150")
+
+# Поле ввода
+entry = tk.Entry(root)
+entry.pack(pady=10)
+
+# Кнопка
+check_button = tk.Button(root, text="Проверить", command=check_number)
+check_button.pack(pady=5)
+
+# Результат
+result_label = tk.Label(root, text="")
+result_label.pack(pady=10)
+
+# Запуск приложения
+root.mainloop()</code></pre>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <footer>
+      <div class="wrap">Учебные материалы по Python и библиотеке tkinter</div>
+    </footer>
+
+    <script>
+      // Инициализация подсветки синтаксиса Highlight.js
+      document.addEventListener("DOMContentLoaded", () => {
+        if (window.hljs) {
+          hljs.highlightAll();
+        }
+      });
+
+      // Показ и скрытие блока решения
+      function toggleSolution() {
+        const solution = document.getElementById("solution-block");
+        const btn = document.getElementById("toggle-sol-btn");
+        const isVisible = solution.classList.toggle("visible");
+        btn.textContent = isVisible ? "Скрыть решение" : "Показать решение";
+      }
+    </script>
+  </body>
 </html>
